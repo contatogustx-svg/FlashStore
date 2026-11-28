@@ -582,7 +582,7 @@
 /* logos dos planos e das recargas: carregam logo de cara e nunca ficam sumidas */
 (function () {
   var SEL = '.card .lg img, .cats .mini img, .rt-lg img, .item .tile img';
-  var URLS = ['vivo.png', 'claro.png', 'tim.png', 'netflix.png', 'logodisney.png', 'primevideo.png', 'hbomax.png', 'spotify.svg', 'paramount-plus-logo.svg'];
+  var URLS = ['vivo.png', 'claro.png', 'tim.png', 'netflix.png', 'netflix-branco.png', 'logodisney.png', 'primevideo.png', 'hbomax.png', 'spotify.svg', 'paramount-plus-logo.svg'];
 
   /* 1) baixa e decodifica todas as logos de uma vez, antes do usuário rolar até elas */
   URLS.forEach(function (n) {
