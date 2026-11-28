@@ -1026,7 +1026,6 @@ header .logo.has-img{animation:wmIn .8s cubic-bezier(.2,.9,.3,1) both}
 /* ===== logos dos cards: contraste e estabilidade ===== */
 /* Netflix e Claro são vermelhos e o fundo do card também era vermelho: a logo "sumia".
    Agora o topo desses cards é escuro e a logo aparece com clareza. */
-.card.s.netflix .top{background:radial-gradient(circle at 50% 0,color-mix(in srgb,#e50914 16%,#232a44),#0a1020 88%)}
 .card.claro .top .lg img{border-radius:50%;box-shadow:0 0 0 3px #ffffffe6,0 8px 20px #000b}
 /* mesma correção na logo do carrinho */
 .item .tile[data-logo=netflix]{background:radial-gradient(circle at 50% 0,#2c3150,#0a0f20 92%);border-color:#ffffff26;box-shadow:0 8px 20px #0007,inset 0 1px 0 #ffffff25}
@@ -1041,34 +1040,34 @@ header .logo.has-img{animation:wmIn .8s cubic-bezier(.2,.9,.3,1) both}
   .s:hover .top .lg img,.card.vivo:hover .top .lg img,.card.claro:hover .top .lg img,.card.tim:hover .top .lg img{transform:none}
 }
 
-/* ===== celular/tablet: sem a borda que gira ===== */
-/* A borda brilhante girando (conic-gradient + máscara) repintava o card inteiro, logo incluída, o tempo todo.
-   No celular isso fazia as logos de Vivo, Claro e TIM sumirem ao deslizar os planos e ao recarregar a página.
-   Aqui o card mantém a borda colorida com brilho fixo (definidos acima); no computador a animação continua. */
-@media (max-width:900px),(hover:none){
-  #recargas .card::after,#streamings .card::after{display:none;animation:none}
+/* ===== celular/tablet: borda brilhante fixa (sem girar) ===== */
+/* No celular a borda não gira (girar repintava o card e a logo sumia), mas continua brilhando:
+   anel de luz fixo na cor de cada card, com o mesmo brilho externo. No computador a animação continua. */
+@media(max-width:900px),(hover:none){
+  #recargas .card::after,#streamings .card::after{animation:none;
+    background:conic-gradient(from 25deg,color-mix(in srgb,var(--glow) 60%,transparent),color-mix(in srgb,var(--glow) 78%,#fff) 14%,color-mix(in srgb,var(--glow) 45%,transparent) 32%,color-mix(in srgb,var(--glow) 50%,transparent) 55%,color-mix(in srgb,var(--glow) 82%,#fff) 70%,color-mix(in srgb,var(--glow) 60%,transparent) 100%)}
+  #recargas .card,#streamings .card{box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 35%,transparent),0 0 26px color-mix(in srgb,var(--glow) 42%,transparent),0 12px 30px #0006}
 }
 
-
-/* ===== rodapé: Atendimento em cartões de contato ===== */
+/* ===== rodapé: Atendimento (linhas limpas + botão do WhatsApp) ===== */
 .fgrid{grid-template-columns:1.4fr .7fr 1.3fr .95fr}
-footer .cx{gap:10px}
-footer .cx-i{--c:#62aaf0;position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:15px;color:#e6ecfb;text-decoration:none;
-  background:linear-gradient(135deg,#102048d9,#0a1230d9);
-  border:1px solid #22335f;box-shadow:inset 0 1px 0 #ffffff14;transition:transform .25s,border-color .25s,box-shadow .25s}
-footer .cx-i::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
-  background:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--c) 20%,transparent),transparent 62%)}
-footer .cx a.cx-i:hover,footer .cx a.cx-i:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 65%,#22335f);
-  box-shadow:0 12px 26px #0009,0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent),inset 0 1px 0 #ffffff1f;outline:none}
-footer .cx a.cx-i:hover::before,footer .cx a.cx-i:focus-visible::before{opacity:1}
-footer .cx-ic{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--c);
-  background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 28%,#13245a),#0b1432);
-  border:1px solid color-mix(in srgb,var(--c) 38%,#243764);box-shadow:0 0 16px color-mix(in srgb,var(--c) 24%,transparent),inset 0 1px 0 #ffffff1f}
+footer .cx{gap:0}
+footer .cx li{padding:13px 0;border-bottom:1px solid #ffffff14}
+footer .cx li:first-child{padding-top:2px}
+footer .cx li:last-child{border-bottom:0;padding-bottom:0}
+footer .cx .cx-row{display:flex;align-items:center;gap:14px;width:100%;color:inherit;text-decoration:none}
+footer .cx a.cx-row:hover{transform:none}
+footer .cx-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#8fd0ff;background:radial-gradient(circle at 30% 25%,#21408f,#0b1536);border:1px solid #2b4a8f;box-shadow:0 0 18px #2f7fe03d,inset 0 1px 0 #ffffff26;transition:border-color .25s,box-shadow .25s}
 footer .cx-ic .ic{width:19px;height:19px}
-footer .cx-t{position:relative;display:grid;gap:2px;min-width:0}
-footer .cx-t small{font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#7d8cb4}
-footer .cx-t b{font-size:13.5px;font-weight:500;line-height:1.3;color:#eef3ff;overflow-wrap:anywhere}
-footer .cx-i.wa{--c:#4ade80;background:linear-gradient(135deg,#0c2a2cd9,#0a1830d9);border-color:#1e4a47}
-footer .cx-i.wa .cx-t b{font-weight:600}
+footer .cx-t{display:grid;gap:2px;min-width:0}
+footer .cx-t small{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:#7f8fb8}
+footer .cx-t b{font-size:14px;font-weight:500;line-height:1.3;color:#f1f5ff;overflow-wrap:anywhere;transition:color .25s}
+footer .cx a.cx-row:hover .cx-ic,footer .cx a.cx-row:focus-visible .cx-ic{border-color:#62aaf0;box-shadow:0 0 24px #4aa3ff80,inset 0 1px 0 #ffffff33}
+footer .cx a.cx-row:hover .cx-t b,footer .cx a.cx-row:focus-visible .cx-t b{color:#9bd0ff}
+footer .cx-wa{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 16px;border-radius:14px;color:#052e16;text-decoration:none;background:linear-gradient(135deg,#3be585,#17a34a);box-shadow:0 8px 22px #22c55e40,inset 0 1px 0 #ffffff66;transition:transform .25s,box-shadow .25s,filter .25s}
+footer .cx-wa .ic{width:30px;height:30px;flex:none}
+footer .cx-wa span{display:grid;line-height:1.25;font-size:13px;font-weight:500}
+footer .cx-wa b{font-size:15px;font-weight:700}
+footer .cx-wa:hover,footer .cx-wa:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px #22c55e66,inset 0 1px 0 #ffffff77;filter:brightness(1.06);outline:none}
 @media(max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){footer .cx{max-width:420px}footer .cx-t b{font-size:14px}}
+@media(max-width:560px){footer .cx,footer .cx-wa{max-width:420px}footer .cx-t b{font-size:14.5px}}
