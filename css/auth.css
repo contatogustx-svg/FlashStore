@@ -294,3 +294,33 @@ body[data-page="login"] .auth-shell{align-items:center;padding-top:14px}
 .auth-top .logo-img.logo-lg{height:96px}
 @media(max-width:760px){.auth-top .logo-img.logo-lg{height:68px}}
 .auth-aside h2{text-wrap:balance}
+
+/* ===================================================================
+   TEMA: fundos refinados do login e do cadastro
+   =================================================================== */
+/* fundo em malha de luz (degradês no lugar dos blobs borrados e animados, que pesavam no celular).
+   No computador a luz se move devagar (transform); no celular fica parada. */
+body[data-page="login"],body[data-page="register"]{background-color:#050914;background-image:none}
+.auth-bg i{display:none}
+.auth-bg{background:linear-gradient(180deg,#070d24,#050914)}
+.auth-bg::before{content:"";position:absolute;inset:-6%;background:
+  radial-gradient(circle min(54vmax,640px) at 4% 6%,#2a74dc88,transparent 70%),
+  radial-gradient(circle min(44vmax,540px) at 100% 30%,#1fa0f066,transparent 70%),
+  radial-gradient(circle min(40vmax,480px) at 78% 66%,#4a2cb05c,transparent 70%),
+  radial-gradient(circle min(36vmax,440px) at 18% 54%,#2a74dc3c,transparent 70%),
+  radial-gradient(circle min(42vmax,500px) at 42% 102%,#14a0e84e,transparent 70%)}
+.auth-bg::after{content:"";position:absolute;inset:0;opacity:.6;background-image:radial-gradient(#9cc2ff26 1px,transparent 1.3px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(75% 62% at 50% 28%,#000,transparent);mask-image:radial-gradient(75% 62% at 50% 28%,#000,transparent)}
+@keyframes authdrift{to{transform:translate3d(-2%,2.5%,0) scale(1.06)}}
+@media(min-width:901px) and (hover:hover){.auth-bg::before{animation:authdrift 24s ease-in-out infinite alternate;will-change:transform}}
+
+/* cartão do formulário: vidro com brilho no topo e profundidade */
+.auth-card{background:linear-gradient(165deg,#142764e0 0%,#0d1838ec 46%,#09112af5 100%);border-color:#2c4590;
+  box-shadow:0 34px 80px #000c,0 0 70px #2f7fe02e,inset 0 1px 0 #ffffff24,inset 0 0 0 1px #ffffff06}
+.auth-card input{background:#050b1e;box-shadow:inset 0 2px 6px #00000066}
+.auth-card input:focus{background:#07102a;box-shadow:inset 0 2px 6px #00000055,0 0 0 4px #2f7fe033}
+.auth-tabs{background:#050b1e;box-shadow:inset 0 2px 6px #00000066}
+
+/* cartões da lateral (vantagens e streamings) */
+.feats li{background:linear-gradient(135deg,#112254d9,#0a1436d9);box-shadow:inset 0 1px 0 #ffffff12,0 10px 26px #00000044}
+.auth-aside .pill{background:linear-gradient(135deg,#142a66d9,#0c1840d9)}
