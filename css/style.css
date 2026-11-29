@@ -1088,9 +1088,6 @@ body[data-page="site"]::before{content:"";position:fixed;inset:-6%;z-index:-1;po
   radial-gradient(circle min(28vmax,340px) at 74% 2%,#d62a6a38,transparent 70%),
   radial-gradient(circle min(30vmax,360px) at 30% 70%,#4a2cb030,transparent 70%),
   linear-gradient(180deg,#070d20 0%,#050914 55%,#04070f 100%)}
-body[data-page="site"]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:radial-gradient(#9cc2ff26 1px,transparent 1.3px);background-size:28px 28px;
-  -webkit-mask-image:linear-gradient(#000,transparent 66%);mask-image:linear-gradient(#000,transparent 66%)}
 @keyframes bgdrift{to{transform:translate3d(-2%,2.5%,0) scale(1.06)}}
 @media(min-width:901px) and (hover:hover){body[data-page="site"]::before{animation:bgdrift 24s ease-in-out infinite alternate;will-change:transform}}
 
