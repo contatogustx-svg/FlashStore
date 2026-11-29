@@ -309,8 +309,6 @@ body[data-page="login"],body[data-page="register"]{background-color:#050914;back
   radial-gradient(circle min(40vmax,480px) at 78% 66%,#4a2cb05c,transparent 70%),
   radial-gradient(circle min(36vmax,440px) at 18% 54%,#2a74dc3c,transparent 70%),
   radial-gradient(circle min(42vmax,500px) at 42% 102%,#14a0e84e,transparent 70%)}
-.auth-bg::after{content:"";position:absolute;inset:0;opacity:.6;background-image:radial-gradient(#9cc2ff26 1px,transparent 1.3px);background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(75% 62% at 50% 28%,#000,transparent);mask-image:radial-gradient(75% 62% at 50% 28%,#000,transparent)}
 @keyframes authdrift{to{transform:translate3d(-2%,2.5%,0) scale(1.06)}}
 @media(min-width:901px) and (hover:hover){.auth-bg::before{animation:authdrift 24s ease-in-out infinite alternate;will-change:transform}}
 
