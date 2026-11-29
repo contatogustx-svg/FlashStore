@@ -371,6 +371,14 @@ function initSite() {
     st.textContent = state.verified ? 'E-mail confirmado' : 'Aguardando confirmação do e-mail';
     st.className = 'acc-badge ' + (state.verified ? 'ok' : 'wait');
     $('accVerifyRow').hidden = state.verified;
+    const sn = $('accSince');
+    if (sn) {
+      const t = u.metadata && u.metadata.creationTime ? new Date(u.metadata.creationTime) : null;
+      if (t && !isNaN(t)) { sn.textContent = 'Cliente desde ' + t.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); sn.hidden = false; }
+      else sn.hidden = true;
+    }
+    const ord = $('accOrder');
+    if (ord) ord.href = 'https://wa.me/5568992423531?text=' + encodeURIComponent('Olá! Quero acompanhar meu pedido na Flash Store.\nNome: ' + nm + '\nE-mail: ' + (u.email || ''));
   }
   window.addEventListener('flashauth:change', renderAccount);
 
@@ -401,6 +409,35 @@ function initSite() {
   const rf = $('accRefresh');
   if (rf) rf.addEventListener('click', async () => {
     try { await window.FlashAuth.refresh(); say(state.verified ? 'E-mail confirmado!' : 'Ainda não confirmado.'); } catch (e) { say(errMsg(e)); }
+  });
+  /* botões de copiar (e-mail e WhatsApp) */
+  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    const el = $(btn.dataset.copy), txt = el ? el.textContent.trim() : '';
+    if (!txt || txt === '—') { say('Nada para copiar.'); return; }
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); }
+    btn.classList.add('done'); say(btn.dataset.msg || 'Copiado!');
+    setTimeout(() => btn.classList.remove('done'), 1600);
+  }));
+
+  /* atalho: abrir o carrinho (e mostrar quantos itens tem) */
+  const cartTile = $('accCart'), cartBtn = $('cartBtn'), cnt = $('count'), cn = $('accCartN');
+  if (cartTile && cartBtn) cartTile.addEventListener('click', () => cartBtn.click());
+  if (cnt && cn) {
+    const sync = () => { const v = parseInt(cnt.textContent, 10) || 0; cn.textContent = v; cn.hidden = !v; };
+    new MutationObserver(sync).observe(cnt, { childList: true, characterData: true, subtree: true });
+    sync();
+  }
+
+  /* atalho: alterar senha (manda o link de redefinição para o e-mail da conta) */
+  const rp = $('accReset');
+  if (rp) rp.addEventListener('click', async () => {
+    const u = ok ? auth.currentUser : null;
+    if (!u || !u.email) { say('Entre na sua conta primeiro.'); return; }
+    rp.disabled = true;
+    try { await sendPasswordResetEmail(auth, u.email); say('Enviamos o link para criar uma nova senha no seu e-mail.'); }
+    catch (e) { say(errMsg(e)); }
+    rp.disabled = false;
   });
 }
 
