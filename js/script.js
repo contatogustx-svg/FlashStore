@@ -469,7 +469,7 @@
     sub.textContent = d.sub;
     list.innerHTML = '';
     d.li.forEach(function (t) { var li = document.createElement('li'); li.innerHTML = CHECK; li.appendChild(document.createTextNode(t)); list.appendChild(li); });
-    price.textContent = d.price; showLogo(d); replay();
+    price.textContent = d.price; if (show) show.setAttribute('data-fx', FX[d.id] || ''); showLogo(d); replay();
     cta.setAttribute('data-id', d.id);
     dots.forEach(function (x, k) { x.classList.toggle('on', k === n); });
   }
@@ -479,6 +479,26 @@
     if (!show || still) return;
     show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter');
   }
+  /* efeitos de fundo do painel: cada marca tem o seu (equalizador, estrelas, feixes...) */
+  var FX = { netflix_tela: 'netflix', disney_tela: 'disney', prime_com: 'prime', hbo_tela: 'hbo', spotify_1m: 'spotify', paramount_tela: 'paramount' };
+  function R(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  (function buildFx() {
+    var panel = show && show.querySelector('.brand');
+    if (!panel) return;
+    var h = '', k;
+    h += '<div class="fx-eq">';
+    for (k = 0; k < 32; k++) h += '<i style="--lo:' + (0.12 + R(k) * 0.2).toFixed(2) + ';--hi:' + (0.45 + R(k + 40) * 0.55).toFixed(2) + ';--d:' + (0.55 + R(k + 80) * 0.7).toFixed(2) + 's;--dl:-' + (R(k + 120) * 2).toFixed(2) + 's"></i>';
+    h += '</div><div class="fx-beams">';
+    for (k = 0; k < 9; k++) h += '<i style="--x:' + (4 + k * 11 + R(k + 7) * 6).toFixed(1) + '%;--w:' + (10 + R(k + 17) * 26).toFixed(0) + 'px;--d:' + (4.5 + R(k + 27) * 3).toFixed(1) + 's;--dl:-' + (R(k + 37) * 6).toFixed(1) + 's"></i>';
+    h += '</div><div class="fx-stars">';
+    for (k = 0; k < 26; k++) h += '<i' + (k % 6 === 0 ? ' class="big"' : '') + ' style="left:' + (R(k + 3) * 96 + 2).toFixed(1) + '%;top:' + (R(k + 53) * 92 + 3).toFixed(1) + '%;--s:' + (2 + R(k + 13) * 2.6).toFixed(1) + 'px;--d:' + (2.2 + R(k + 23) * 3).toFixed(1) + 's;--dl:-' + (R(k + 33) * 5).toFixed(1) + 's"></i>';
+    h += '<span class="fx-comet"></span></div>';
+    h += '<div class="fx-swoosh"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="base" d="M6 8 Q100 66 194 8" pathLength="100"/><path class="run" d="M6 8 Q100 66 194 8" pathLength="100"/></svg></div>';
+    h += '<div class="fx-static"></div><div class="fx-rays"></div>';
+    var fx = document.createElement('div');
+    fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true'); fx.innerHTML = h;
+    panel.insertBefore(fx, panel.firstChild);
+  })();
   /* inclinação 3D + reflexo que seguem o mouse (só computador) */
   if (show && !still && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var raf = 0, px = 0.5, py = 0.5;
