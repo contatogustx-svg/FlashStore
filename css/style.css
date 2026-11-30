@@ -1234,3 +1234,97 @@ footer>*{position:relative;z-index:1}
   .pb-main b .int{font-size:34px}
   .o-price .int{font-size:23px}
 }
+
+
+/* ===================================================================
+   CARDS v4: hierarquia mais calma. Valores menores, textos curtos,
+   cor da marca só como acento (borda, brilho e item selecionado).
+   =================================================================== */
+.card{--k:var(--b1,var(--c,#2f7fe0))}
+
+/* moldura do card */
+.card{border-radius:22px;
+  border:1px solid color-mix(in srgb,var(--k) 26%,#1c2a52);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--k) 7%,#0e1731),#0a1127 62%);
+  box-shadow:0 1px 0 #ffffff0d inset,0 14px 34px -14px #000c}
+.card:hover{border-color:color-mix(in srgb,var(--k) 55%,#1c2a52);
+  box-shadow:0 1px 0 #ffffff14 inset,0 22px 44px -16px #000d,0 0 0 1px color-mix(in srgb,var(--k) 22%,transparent)}
+
+/* topo com a logo: mais baixo, brilho mais discreto */
+#recargas .card .top,.card.s .top{height:86px}
+#recargas .card .top{background:radial-gradient(80% 120% at 50% 0,color-mix(in srgb,var(--k) 62%,#0a1020),color-mix(in srgb,var(--k) 10%,#0a1020) 88%)}
+.card.s .top{background:radial-gradient(80% 120% at 50% 0,color-mix(in srgb,var(--k) 58%,#0a1020),color-mix(in srgb,var(--k) 10%,#0a1020) 88%)}
+.vivo .top .lg img{height:34px}
+.claro .top .lg img{height:58px;max-width:58px}
+.tim .top .lg img{height:28px}
+.s .top .lg img{height:38px}
+.s .top .lg img[alt="Netflix"]{height:28px}
+.s .top .lg img[alt="HBO Max"]{height:52px}
+.s .top .lg img[alt="Disney+"]{height:54px}
+.s .top .lg img[alt="Prime Video"]{height:40px}
+.s .top .lg img[alt="Spotify"]{height:32px}
+.s .top .lg img[alt="Paramount+"]{height:48px}
+
+/* corpo */
+#recargas .card .body,.card.s .body{padding:4px 18px 18px}
+.card h4{font-size:17px;font-weight:700;letter-spacing:-.15px;line-height:1.25}
+.card .tl{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:#8fa0c8}
+
+/* lista de vantagens */
+.card .feat{margin:14px 0 16px;padding:0 2px;gap:8px}
+.card .feat li{gap:9px;font-size:12.5px;color:#aebbdc}
+.card .feat li::before{width:15px;height:15px;background-size:9px}
+.card.s .body>.feat{margin-top:14px}
+
+/* rótulo do seletor (texto de apoio que antes ficava embaixo do título) */
+.card .lbl{align-self:flex-start;margin:0 0 8px 2px;font-size:11.5px;font-weight:500;letter-spacing:.1px;color:#8392b8}
+
+/* ---------- recargas: chips de valor ---------- */
+.card .body .amts{gap:7px;grid-auto-rows:40px;min-height:87px;margin:0 0 16px}
+.amt{border-radius:11px;font:600 14.5px/40px Poppins,sans-serif;border-color:#ffffff12;background:#ffffff08}
+.amt::before{font-size:10px;font-weight:500}
+.amt.on{box-shadow:0 6px 16px -4px color-mix(in srgb,var(--b1) 55%,transparent),inset 0 1px 0 #ffffff40}
+
+/* ---------- recargas: bloco do preço ---------- */
+.price-box{padding:13px 14px 11px;border-radius:16px;margin-bottom:14px;
+  background:radial-gradient(120% 160% at 0 0,color-mix(in srgb,var(--b1) 16%,transparent),transparent 65%),linear-gradient(180deg,#0f1a3e,#0a1230);
+  box-shadow:inset 0 1px 0 #ffffff10}
+.price-box::before{left:14px;right:14px;opacity:.7}
+.card .pb-main small{font-size:11.5px;font-weight:500;color:#93a4cc}
+.card .pb-main b{gap:2px;letter-spacing:-.4px}
+.card .pb-main b .cur{font-size:12px;margin-right:2px;color:#a9b9e0}
+.card .pb-main b .int{font-size:27px;font-weight:700}
+.card .pb-main b .dec{font-size:15px;font-weight:600}
+.card .pb-side{gap:4px}
+.card .pb-side em{padding:3px 9px;font-size:10.5px;font-weight:700;box-shadow:none}
+.card .pb-side s{font-size:11.5px;color:#7886ab}
+.card .pb-save{margin-top:9px;padding-top:8px;gap:6px;font-size:11.5px;color:#8fa0c8;border-top:1px solid #ffffff12}
+.card .pb-save .ic{width:12px;height:12px}
+.card .pb-save b{font-weight:600;color:#6cf2b0}
+
+/* ---------- streamings: opções de plano ---------- */
+.opts{gap:8px;margin:0 0 16px}
+.opt{min-height:78px;padding:11px 8px 10px;border-radius:13px;border-color:#ffffff14;background:#ffffff07;justify-content:space-between}
+.opt:hover{background:#ffffff0d}
+.o-txt{gap:0}
+.o-txt b{font-size:12.5px;font-weight:600}
+.o-txt i{font-size:10.5px}
+.card .opt .o-price{margin-top:6px}
+.card .opt .o-price .cur{font-size:10.5px;margin-right:1px}
+.card .opt .o-price .int{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.card .opt .o-price .dec{font-size:12px;font-weight:600}
+.card .opt .o-price .o-per{font-size:10px;margin-left:2px}
+.opt.on{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,#0a1124),color-mix(in srgb,var(--c) 6%,#0a1124));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 8px 20px -8px color-mix(in srgb,var(--c) 45%,transparent)}
+.opt.on .o-price{text-shadow:none}
+
+/* botão */
+.card .buy{padding:12px;border-radius:13px;font-size:13.5px;letter-spacing:.1px}
+
+@media(max-width:620px){
+  #recargas .card .top,.card.s .top{height:80px}
+  #recargas .card .body,.card.s .body{padding:4px 16px 16px}
+  .card .pb-main b .int{font-size:26px}
+  .card .opt .o-price .int{font-size:18px}
+  .card .body .amts{min-height:87px}
+}
