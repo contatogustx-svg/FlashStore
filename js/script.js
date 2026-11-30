@@ -745,15 +745,19 @@
   });
 })();
 
-/* destaque: os pontinhos viram botões com o nome do streaming e a cor dele */
+/* destaque: os pontinhos viram abas com o nome do streaming */
 (function () {
   var box = document.getElementById('heroDots');
   if (!box) return;
-  var COR = { Netflix: '#e50914', Disney: '#3b7bff', Prime: '#00a8e1', HBO: '#8a4dff', Spotify: '#1ed760', Paramount: '#2a8bff' };
   [].forEach.call(box.children, function (b) {
     var t = (b.getAttribute('aria-label') || '').replace(/^Ver\s+/, '').split(' ')[0];
-    if (!t) return;
-    b.textContent = t;
-    if (COR[t]) b.style.setProperty('--d', COR[t]);
+    if (t) b.textContent = t;
   });
+  /* no celular, se as abas não cabem, mantém a ativa no meio (sem rolar a página) */
+  function center() {
+    if (box.scrollWidth <= box.clientWidth + 1) return;
+    var on = box.querySelector('button.on');
+    if (on) box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+  }
+  new MutationObserver(center).observe(box, { attributes: true, attributeFilter: ['class'], subtree: true });
 })();
