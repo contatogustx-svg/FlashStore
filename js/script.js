@@ -343,6 +343,7 @@
 /* valores da recarga, efeito de entrada e barra ao rolar */
 (function () {
   function money(n) { return 'R$ ' + Number(n).toFixed(2).replace('.', ','); }
+  function moneyHTML(n) { var q = Number(n).toFixed(2).split('.'); return '<i class="cur">R$</i><span class="int">' + q[0] + '</span><span class="dec">,' + q[1] + '</span>'; }
   document.querySelectorAll('.amts').forEach(function (g) {
     g.addEventListener('click', function (e) {
       var b = e.target.closest('.amt');
@@ -352,9 +353,10 @@
       var box = g.parentNode.querySelector('.price-box');
       if (!box || !b.dataset.p) return;
       var v = Number(b.dataset.v), p = Number(b.dataset.p);
-      box.querySelector('.pb-main b').textContent = money(p);
+      box.querySelector('.pb-main b').innerHTML = moneyHTML(p);
       box.querySelector('.pb-side s').textContent = money(v);
       box.querySelector('.pb-side em').textContent = Math.round((v - p) / v * 100) + '% OFF';
+      var sv = box.querySelector('.pb-save b'); if (sv) sv.textContent = money(v - p);
       box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
     });
   });
@@ -614,4 +616,26 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
   var rail = document.getElementById('streamRail');
   if (rail) rail.addEventListener('scroll', (function () { var t; return function () { clearTimeout(t); t = setTimeout(check, 250); }; })(), { passive: true });
+})();
+
+
+/* bordas brilhantes no celular: giram só nos cards visíveis e pausam durante a rolagem */
+(function () {
+  if (!window.matchMedia || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  root.classList.add('glow-ctl');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('glow-on', e.isIntersecting); });
+  }, { threshold: 0.15 });
+  [].forEach.call(document.querySelectorAll('#recargas .card, #streamings .card'), function (c) { io.observe(c); });
+  var t;
+  function scrolling() {
+    root.classList.add('is-scrolling');
+    clearTimeout(t);
+    t = setTimeout(function () { root.classList.remove('is-scrolling'); }, 160);
+  }
+  window.addEventListener('scroll', scrolling, { passive: true });
+  [].forEach.call(document.querySelectorAll('#streamRail, #recargas .g3'), function (el) {
+    el.addEventListener('scroll', scrolling, { passive: true });
+  });
 })();
