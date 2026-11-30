@@ -663,22 +663,84 @@
   });
 })();
 
-/* streamings: mostra o preço do plano marcado dentro do botão "Assinar agora" */
+/* streamings: seletor de planos (alternador + preço em destaque).
+   Monta o visual por cima das opções .opt, que continuam mandando em tudo. */
 (function () {
-  function brl(n) { return 'R$ ' + n.toFixed(2).replace('.', ','); }
-  function sync(card) {
-    var btn = card.querySelector('.buy[data-multi]'), on = card.querySelector('.opt.on');
-    if (!btn || !on) return;
-    var p = parseFloat(on.getAttribute('data-price'));
-    if (isNaN(p)) return;
-    var s = btn.querySelector('.buy-p');
-    if (!s) { s = document.createElement('span'); s.className = 'buy-p'; btn.appendChild(s); }
-    s.textContent = brl(p);
-  }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function txt(root, sel) { var n = root.querySelector(sel); return n ? n.textContent.trim() : ''; }
+  function money(n) { return n.toFixed(2).replace('.', ','); }
+
   document.querySelectorAll('.card.s.multi').forEach(function (card) {
-    sync(card);
-    card.querySelectorAll('.opts').forEach(function (g) {
-      g.addEventListener('click', function () { setTimeout(function () { sync(card); }, 0); });
+    var opts = card.querySelector('.opts');
+    var items = opts ? Array.prototype.slice.call(opts.querySelectorAll('.opt')) : [];
+    if (items.length < 2) return;
+
+    var plan = el('div', 'plan');
+    var seg = el('div', 'seg');
+    seg.setAttribute('role', 'radiogroup');
+    seg.setAttribute('aria-label', opts.getAttribute('aria-label') || 'Escolha seu plano');
+    seg.style.setProperty('--n', items.length);
+    var pp = el('div', 'pp'); pp.setAttribute('aria-live', 'polite');
+    var main = el('div', 'pp-main'), tags = el('div', 'pp-tags');
+    pp.appendChild(main); pp.appendChild(tags);
+
+    var btns = items.map(function (o, k) {
+      var b = el('button', 'seg-b', txt(o, '.o-txt b'));
+      b.type = 'button'; b.setAttribute('role', 'radio');
+      b.addEventListener('click', function () { o.click(); });
+      b.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = (k + d + items.length) % items.length;
+        items[n].click(); btns[n].focus();
+      });
+      seg.appendChild(b);
+      return b;
     });
+
+    /* Spotify: "1 mês / 2 meses / 3 meses" => mostra o equivalente por mês e a economia */
+    var months = items.map(function (o) { var m = /^(\d+)\s*m[eê]s/i.exec(txt(o, '.o-txt b')); return m ? +m[1] : 0; });
+    var byMonths = months.every(function (m) { return m > 0; });
+    var base = byMonths ? parseFloat(items[months.indexOf(Math.min.apply(null, months))].getAttribute('data-price')) / Math.min.apply(null, months) : 0;
+
+    var last = -1;
+    function render() {
+      var idx = items.findIndex(function (o) { return o.classList.contains('on'); });
+      if (idx < 0) idx = 0;
+      seg.style.setProperty('--i', idx);
+      btns.forEach(function (b, k) { b.setAttribute('aria-checked', k === idx ? 'true' : 'false'); b.tabIndex = k === idx ? 0 : -1; });
+
+      var o = items[idx], price = parseFloat(o.getAttribute('data-price'));
+      main.textContent = '';
+      main.appendChild(el('span', 'pp-cur', txt(o, '.cur') || 'R$'));
+      main.appendChild(el('span', 'pp-int', txt(o, '.int')));
+      main.appendChild(el('span', 'pp-dec', txt(o, '.dec')));
+      var per = txt(o, '.o-per'); if (per) main.appendChild(el('span', 'pp-per', per));
+
+      tags.textContent = '';
+      var sub = txt(o, '.o-txt i');
+      if (sub) tags.appendChild(el('span', 'pp-tag', sub));
+      if (byMonths && !isNaN(price)) {
+        var n = months[idx];
+        if (n === 1) tags.appendChild(el('span', 'pp-tag', 'Acesso por 1 mês'));
+        else {
+          tags.appendChild(el('span', 'pp-tag', 'R$ ' + money(price / n) + '/mês'));
+          var save = base * n - price;
+          if (save > 0.005) tags.appendChild(el('span', 'pp-tag save', 'Economiza R$ ' + money(save)));
+        }
+      }
+      if (last !== -1 && last !== idx) { pp.classList.remove('swap'); void pp.offsetWidth; pp.classList.add('swap'); }
+      last = idx;
+    }
+
+    plan.appendChild(seg); plan.appendChild(pp);
+    opts.parentNode.insertBefore(plan, opts);
+    card.classList.add('has-plan');
+    render();
+
+    /* qualquer troca de .on (clique, carrossel do topo, carrinho) atualiza o visual */
+    var mo = new MutationObserver(render);
+    items.forEach(function (o) { mo.observe(o, { attributes: true, attributeFilter: ['class'] }); });
   });
 })();
