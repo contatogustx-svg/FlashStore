@@ -1679,3 +1679,75 @@ a.ft-row:focus-visible .ft-go,a.ft-row:active .ft-go{background:var(--t);color:#
 }
 @media(max-width:360px){.ft-go{display:none}.ft-txt b{font-size:13px}.ft-in{gap:24px}}
 @media(prefers-reduced-motion:reduce){.sf *{transition:none!important}.ft-status::before{animation:none}}
+
+
+/* ===================================================================
+   STREAMINGS v7 — seletor de planos
+   Check de seleção, etiqueta do plano, preço alinhado e preço no botão.
+   (mesmas classes de antes: .opt / .on / aria-pressed; o JS não muda)
+   =================================================================== */
+.card.s .lbl{font-size:12px;font-weight:500;color:#9fb0d8}
+.card.s .opts{gap:10px}
+
+/* linha do plano */
+.card.s .opts .opt{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;
+  min-height:66px;padding:11px 14px 11px 12px;border-radius:16px;text-align:left;
+  border:1px solid #ffffff17;
+  background:linear-gradient(180deg,#ffffff0a,#ffffff03);
+  box-shadow:inset 0 1px 0 #ffffff0d;
+  transition:border-color .2s,background .2s,box-shadow .2s,transform .15s}
+.card.s .opts .opt.on{
+  border-color:var(--c);
+  background:radial-gradient(130% 150% at 0 0,color-mix(in srgb,var(--c) 30%,transparent),transparent 62%),linear-gradient(180deg,#101d42,#0a1431);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent),0 14px 28px -14px color-mix(in srgb,var(--c) 80%,transparent),inset 0 1px 0 #ffffff1f}
+
+/* check de seleção */
+.card.s .opt .o-radio{display:grid;place-items:center;flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:50%;
+  border:1.5px solid #ffffff40;background:transparent;box-shadow:none;
+  transition:border-color .2s,background .2s,box-shadow .2s}
+.card.s .opt .o-radio::after{content:"";width:5px;height:10px;margin-top:-2px;border:solid #fff;border-width:0 2px 2px 0;
+  filter:drop-shadow(0 1px 1px #0005);transform:rotate(45deg) scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.card.s .opt.on .o-radio{border-color:var(--c);background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.card.s .opt.on .o-radio::after{transform:rotate(45deg) scale(1)}
+
+/* nome + etiqueta do plano */
+.card.s .opt .o-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.card.s .opt .o-txt b{font-size:14px;font-weight:600;line-height:1.2;color:#cdd7f1;white-space:nowrap}
+.card.s .opt.on .o-txt b{color:#fff}
+.card.s .opt .o-txt i{display:inline-flex;align-items:center;padding:0 8px;border-radius:99px;font-size:10.5px;font-weight:500;line-height:1.6;
+  color:#9fb0d8;background:#ffffff0d;border:1px solid #ffffff14}
+.card.s .opt.on .o-txt i{color:color-mix(in srgb,var(--c) 35%,#fff);background:color-mix(in srgb,var(--c) 18%,transparent);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+
+/* preço: R$ pequeno, número grande, centavos encostados, "/mês" discreto */
+.card.s .opt .o-price{margin:0 0 0 auto;flex:none;display:inline-flex;align-items:baseline;justify-content:flex-end;gap:0;
+  line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:#cbd6f2;text-shadow:none}
+.card.s .opt .o-price .cur{margin:0 4px 0 0;font-size:11px;font-weight:600;font-style:normal;color:#8fa0c8}
+.card.s .opt .o-price .int{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.card.s .opt .o-price .dec{margin-left:1px;font-size:13px;font-weight:600}
+.card.s .opt .o-price .o-per{margin-left:5px;font-size:10.5px;font-weight:500;color:#8fa0c8}
+.card.s .opt.on .o-price{color:#fff}
+.card.s .opt.on .o-price .cur,.card.s .opt.on .o-price .o-per{color:color-mix(in srgb,var(--c) 30%,#d6e0fa)}
+
+/* Spotify (3 opções): linhas mais compactas */
+.card.s .opts:has(> .opt:nth-child(3):last-child) .opt{min-height:50px;padding:7px 14px 7px 12px;gap:10px}
+.card.s .opts:has(> .opt:nth-child(3):last-child) .opt .o-price .int{font-size:19px}
+
+/* hover só com mouse; no toque nada fica "grudado" */
+@media(hover:hover){
+  .card.s .opts .opt:not(.on):hover{border-color:color-mix(in srgb,var(--c) 45%,#ffffff17);background:linear-gradient(180deg,#ffffff10,#ffffff05);transform:none}
+  .card.s .opts .opt:not(.on):hover .o-radio{border-color:color-mix(in srgb,var(--c) 75%,#fff)}
+}
+@media(hover:none){
+  .card.s .opts .opt:not(.on){border-color:#ffffff17;background:linear-gradient(180deg,#ffffff0a,#ffffff03);transform:none}
+  .card.s .opts .opt:not(.on) .o-radio{border-color:#ffffff40}
+}
+
+/* botão "Assinar agora" mostra o preço do plano marcado */
+.card.s.multi .buy .buy-p{margin-left:4px;padding-left:12px;border-left:1px solid #ffffff4d;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+@media(max-width:620px){
+  .card.s .opts .opt{padding:10px 14px 10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.card.s .opt .o-radio::after{transition:none}}
