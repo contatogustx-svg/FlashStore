@@ -745,12 +745,15 @@
   });
 })();
 
-/* destaque: os pontinhos viram botões com o nome do streaming */
+/* destaque: os pontinhos viram botões com o nome do streaming e a cor dele */
 (function () {
   var box = document.getElementById('heroDots');
   if (!box) return;
+  var COR = { Netflix: '#e50914', Disney: '#3b7bff', Prime: '#00a8e1', HBO: '#8a4dff', Spotify: '#1ed760', Paramount: '#2a8bff' };
   [].forEach.call(box.children, function (b) {
     var t = (b.getAttribute('aria-label') || '').replace(/^Ver\s+/, '').split(' ')[0];
-    if (t) b.textContent = t;
+    if (!t) return;
+    b.textContent = t;
+    if (COR[t]) b.style.setProperty('--d', COR[t]);
   });
 })();
