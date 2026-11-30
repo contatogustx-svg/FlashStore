@@ -1729,3 +1729,16 @@ a.ft-row:focus-visible .ft-go,a.ft-row:active .ft-go{background:var(--t);color:#
 
 @media(max-width:360px){.plan .pp-int{font-size:40px}.plan .seg-b{font-size:12px;padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.plan .seg::before{transition:none}.plan .pp.swap .pp-main,.plan .pp.swap .pp-tags{animation:none}}
+
+
+/* ===================================================================
+   Brilho do topo dos cards Netflix e Claro — vermelho mais vivo
+   (mistura com um vinho bem escuro em vez do azul-marinho do site,
+   para não "sujar" o vermelho da marca)
+   =================================================================== */
+.card.s.netflix .top{
+  background:
+    radial-gradient(70% 120% at 50% 0,#ff2b36 0,#e50914 34%,#8f0610 66%,#3a050a 100%)}
+#recargas .card.claro .top,.card.claro .top{
+  background:
+    radial-gradient(70% 120% at 50% 0,#ff3340 0,#e30f1f 34%,#98101b 66%,#3d070d 100%)}
