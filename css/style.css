@@ -1745,144 +1745,89 @@ a.ft-row:focus-visible .ft-go,a.ft-row:active .ft-go{background:var(--t);color:#
 
 
 /* ===================================================================
-   DESTAQUE (hero) v2 — card de vidro na cor da marca, chips flutuantes,
-   seletor com nomes e selo de preço.  Tudo segue a cor --brand do slide.
+   DESTAQUE (hero) v4 — limpo e sem caixas demais:
+   card com a logo + faixa de benefícios, preço em texto, seletor em abas.
+   A cor do slide vem de --brand (definida pelo JS a cada troca).
    =================================================================== */
 .hero h1 .grad{background:linear-gradient(95deg,color-mix(in srgb,var(--brand) 55%,#fff),color-mix(in srgb,var(--brand) 88%,#fff 12%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero h2{color:#e3eaf9}
 
-/* preço em selo */
-.hero .from{display:grid;gap:12px;margin:22px 0 0;max-width:480px;font-size:13.5px;line-height:1.55;color:#9fb0d8}
-.hero .from-p{display:inline-flex;align-items:baseline;gap:8px;width:fit-content;padding:10px 18px;border-radius:14px;color:#c9d5f0;font-size:13px;
-  border:1px solid color-mix(in srgb,var(--brand) 38%,#ffffff14);background:linear-gradient(180deg,#ffffff0d,#ffffff04),radial-gradient(120% 200% at 0 0,color-mix(in srgb,var(--brand) 16%,transparent),transparent 60%)}
-.hero .from-p b{font-size:23px;font-weight:800;letter-spacing:-.02em;color:#fff}
-.hero .from-p small{font-size:12px;color:#9fb0d8}
+/* etiqueta: só texto + ícone */
+.hero .hero-text .pill{display:inline-flex;align-items:center;gap:8px;padding:0;margin-bottom:16px;border:0;border-radius:0;background:none;box-shadow:none;
+  font-size:13px;font-weight:600;letter-spacing:.02em;color:color-mix(in srgb,var(--brand) 40%,#fff)}
+.hero .hero-text .pill .ic{width:16px;height:16px;color:inherit}
 
-/* seletor com nomes (no lugar das bolinhas) */
-.hero .hdots{flex-wrap:wrap;gap:8px;margin-top:22px}
-.hero .hdots button{width:auto;height:32px;padding:0 14px;border-radius:99px;border:1px solid #ffffff1a;background:#ffffff0a;box-shadow:none;
-  font:500 12px/1 Poppins,system-ui,sans-serif;color:#a9b8da;cursor:pointer;transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
-.hero .hdots button:hover{color:#fff;border-color:#ffffff40;background:#ffffff14}
-.hero .hdots button.on{width:auto;color:#fff;font-weight:600;border-color:color-mix(in srgb,var(--brand) 75%,#fff 0%);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 38%,#0b1330),color-mix(in srgb,var(--brand) 20%,#0b1330));
-  box-shadow:0 8px 20px -8px color-mix(in srgb,var(--brand) 85%,transparent)}
-.hero .hdots button:focus-visible{outline:2px solid #7fd8ff;outline-offset:2px}
-
-/* vitrine: card de vidro com a logo */
-.hero .stage{height:430px}
-.hero .stage::before{width:min(112%,620px);background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--brand) 34%,transparent) 0,color-mix(in srgb,var(--brand) 10%,transparent) 60%,transparent 100%)}
-.hero .show{position:relative;width:min(100%,470px)}
-.hero .show .brand{position:relative;overflow:hidden;width:100%;height:310px;border-radius:30px;display:grid;place-items:center;
-  border:1px solid color-mix(in srgb,var(--brand) 45%,#ffffff1c);
-  background:radial-gradient(85% 90% at 50% 0,color-mix(in srgb,var(--brand) 32%,transparent),transparent 72%),linear-gradient(160deg,#111f4c,#070d24 72%);
-  box-shadow:0 44px 80px -34px color-mix(in srgb,var(--brand) 75%,#000),0 0 0 1px #ffffff08,inset 0 1px 0 #ffffff29}
-.hero .show .brand::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-radial-gradient(circle at 50% 56%,#ffffff12 0 1px,transparent 1px 42px);
-  -webkit-mask-image:radial-gradient(circle at 50% 56%,#000 0,transparent 72%);mask-image:radial-gradient(circle at 50% 56%,#000 0,transparent 72%)}
-.hero .show .brand::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffffff14 50%,transparent 62%)}
-.hero .show .brand img{position:relative;z-index:1;width:min(70%,330px);height:170px}
-.hero .show .brand b{position:relative;z-index:1}
-
-/* chips flutuantes */
-.hero .chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 11px;border-radius:14px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;
-  border:1px solid #ffffff24;background:linear-gradient(180deg,#16265aee,#0a1330ee);box-shadow:0 16px 30px -12px #000d,inset 0 1px 0 #ffffff22;animation:bob 6s ease-in-out infinite}
-.hero .chip .ic{width:18px;height:18px;padding:4px;box-sizing:content-box;border-radius:9px;color:#fff;background:linear-gradient(135deg,#2a74dc,#4fc3ff)}
-.hero .chip.c1{top:-16px;left:-14px;animation-delay:-2s}
-.hero .chip.c2{bottom:-16px;right:-14px;animation-delay:-4.2s}
-
-/* faixa "Tudo em um só lugar" */
-.hero .tagline{border-color:color-mix(in srgb,var(--brand) 26%,#22367a)}
-.hero .tagline p{padding:6px 14px 6px 7px;border-radius:99px;background:#ffffff08;border:1px solid #ffffff12}
-
-/* tablet / celular */
-@media(max-width:1000px){
-  .hero .stage{height:290px}
-  .hero .show{width:min(100%,400px)}
-  .hero .show .brand{height:220px;border-radius:26px}
-  .hero .show .brand img{height:120px}
-  .hero .from{margin-left:auto;margin-right:auto;justify-items:center}
-  .hero .hdots{justify-content:center}
-}
-@media(max-width:560px){
-  .hero .stage{height:226px}
-  .hero .show{width:min(100%,330px)}
-  .hero .show .brand{height:170px;border-radius:22px}
-  .hero .show .brand img{width:68%;height:96px}
-  .hero .chip{padding:7px 12px 7px 9px;font-size:12px;border-radius:12px}
-  .hero .chip .ic{width:15px;height:15px}
-  .hero .chip.c1{top:-12px;left:-6px}
-  .hero .chip.c2{bottom:-12px;right:-6px}
-  .hero .hdots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin-left:auto;margin-right:auto}
-  .hero .hdots button{height:34px;padding:0 6px}
-}
-@media(prefers-reduced-motion:reduce){.hero .chip,.hero .show .brand{animation:none}}
-
-
-/* ===================================================================
-   DESTAQUE (hero) v3 — card da logo limpo (sem círculos/linhas),
-   selo de preço, botões de streaming e chips refeitos
-   =================================================================== */
-
-/* card da logo: sem anéis nem brilho cruzando; só gradiente suave e borda em degradê */
-.hero .show .brand::before,.hero .show .brand::after{content:none}
-.hero .show .brand{border:1px solid transparent;
-  background:
-    radial-gradient(75% 55% at 50% 0,color-mix(in srgb,var(--brand) 30%,transparent),transparent 72%) padding-box,
-    radial-gradient(60% 45% at 50% 100%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 75%) padding-box,
-    linear-gradient(170deg,#111f4a 0%,#0a1230 55%,#060b1d 100%) padding-box,
-    linear-gradient(160deg,color-mix(in srgb,var(--brand) 85%,#fff 10%) 0%,#ffffff1a 38%,#ffffff0a 62%,color-mix(in srgb,var(--brand) 45%,transparent) 100%) border-box;
-  box-shadow:0 46px 80px -36px color-mix(in srgb,var(--brand) 80%,#000),inset 0 1px 0 #ffffff26}
-.hero .show .brand img{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--brand) 38%,transparent)) drop-shadow(0 10px 16px #0008)}
-
-/* chips: ícone na cor do streaming */
-.hero .chip{padding:8px 15px 8px 9px;font-size:12.5px;letter-spacing:.1px;border:1px solid transparent;
-  background:linear-gradient(180deg,#16265a,#0b1432) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--brand) 70%,#fff 0%),#ffffff1f 50%,#ffffff12) border-box;
-  box-shadow:0 16px 30px -12px #000d}
-.hero .chip .ic{width:16px;height:16px;padding:5px;border-radius:10px;color:color-mix(in srgb,var(--brand) 35%,#fff);
-  background:color-mix(in srgb,var(--brand) 26%,#0b1330);border:1px solid color-mix(in srgb,var(--brand) 50%,transparent)}
-
-/* "Oferta de lançamento" */
-.hero .pill{border:1px solid transparent;padding:7px 16px 7px 12px;
-  background:linear-gradient(180deg,#14265c,#0b1335) padding-box,linear-gradient(120deg,color-mix(in srgb,var(--brand) 70%,#fff 0%),#ffffff22 60%) border-box}
-
-/* linha preço + frase */
-.hero .from{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;max-width:none;margin:24px 0 0}
-.hero .from-p{order:1;display:inline-flex;align-items:center;gap:14px;width:fit-content;padding:11px 22px 11px 11px;border-radius:18px;border:1px solid transparent;font-size:inherit;color:inherit;
-  background:
-    radial-gradient(130% 170% at 0 0,color-mix(in srgb,var(--brand) 24%,transparent),transparent 62%) padding-box,
-    linear-gradient(180deg,#121f4a,#0a1230) padding-box,
-    linear-gradient(135deg,color-mix(in srgb,var(--brand) 85%,#fff 0%) 0%,#ffffff18 45%,color-mix(in srgb,var(--brand) 35%,transparent) 100%) border-box;
-  box-shadow:0 18px 34px -20px color-mix(in srgb,var(--brand) 85%,transparent),inset 0 1px 0 #ffffff14}
-.hero .from-p .fp-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;color:color-mix(in srgb,var(--brand) 35%,#fff);
-  background:color-mix(in srgb,var(--brand) 24%,#0b1330);border:1px solid color-mix(in srgb,var(--brand) 50%,transparent)}
-.hero .from-p .fp-ic .ic{width:21px;height:21px}
-.hero .from-p .fp-t{display:grid;gap:5px}
-.hero .from-p .fp-l{font-size:12px;line-height:1.1;color:#a3b3d8}
+/* preço: texto limpo, divisor fino e a frase ao lado */
+.hero .from{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;max-width:none;margin:26px 0 0}
+.hero .from-p{order:1;display:flex;align-items:center;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.hero .from-p .fp-ic{display:none}
+.hero .from-p .fp-t{display:grid;gap:7px}
+.hero .from-p .fp-l{font-size:12.5px;line-height:1;color:#9fb0d8}
 .hero .from-p .fp-v{display:flex;align-items:baseline;gap:6px;line-height:1}
-.hero .from-p .fp-v b{font-size:27px;font-weight:800;letter-spacing:-.03em;color:#fff}
-.hero .from-p .fp-v small{font-size:13px;font-weight:500;color:#a3b3d8}
-.hero .from-t{order:2;flex:1 1 180px;max-width:250px;font-size:13px;line-height:1.55;color:#9fb0d8}
+.hero .from-p .fp-v b{font-size:31px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.hero .from-p .fp-v small{font-size:13px;font-weight:500;color:#9fb0d8}
+.hero .from-t{order:2;position:relative;flex:0 1 250px;padding-left:24px;font-size:13px;line-height:1.55;color:#9fb0d8}
+.hero .from-t::before{content:"";position:absolute;left:0;top:50%;width:1px;height:38px;margin-top:-19px;background:#ffffff22}
 
-/* botões de streaming: bandeja única, ponto na cor de cada marca */
-.hero .hdots{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:5px;margin-top:24px;border-radius:18px;
-  background:#ffffff08;border:1px solid #ffffff14;box-shadow:inset 0 2px 8px #0000004d}
-.hero .hdots button{position:relative;display:inline-flex;align-items:center;gap:8px;width:auto;height:36px;padding:0 15px 0 13px;border:0;border-radius:13px;
-  background:transparent;box-shadow:none;font:500 13px/1 Poppins,system-ui,sans-serif;color:#a9b8da}
-.hero .hdots button::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--d,var(--brand));transition:background .25s,box-shadow .25s}
-.hero .hdots button:hover{color:#fff;background:#ffffff10;border:0}
-.hero .hdots button.on{width:auto;color:#fff;font-weight:600;border:0;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--d,var(--brand)) 86%,#fff),color-mix(in srgb,var(--d,var(--brand)) 64%,#000));
-  box-shadow:0 8px 18px -6px color-mix(in srgb,var(--d,var(--brand)) 75%,transparent),inset 0 1px 0 #ffffff55;text-shadow:0 1px 2px #0004}
-.hero .hdots button.on::before{background:#fff;box-shadow:0 0 8px #fffc}
+/* seletor em abas: sublinhado na cor da marca */
+.hero .hdots{position:relative;display:flex;flex-wrap:nowrap;gap:26px;width:100%;max-width:560px;margin-top:28px;padding:0;
+  border:0;border-bottom:1px solid #ffffff17;border-radius:0;background:none;box-shadow:none}
+.hero .hdots button{position:relative;flex:none;display:block;width:auto;height:auto;padding:0 0 13px;border:0;border-radius:0;background:none;box-shadow:none;text-shadow:none;
+  font:500 14px/1 Poppins,system-ui,sans-serif;color:#8fa0c8;cursor:pointer;transition:color .25s}
+.hero .hdots button::before{content:none}
+.hero .hdots button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--brand);box-shadow:0 0 12px var(--brand);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.3,1,.4,1)}
+.hero .hdots button.on{width:auto;color:#fff;font-weight:600;background:none;box-shadow:none;border:0}
+.hero .hdots button.on::after{transform:scaleX(1)}
+@media(hover:hover){.hero .hdots button:hover{color:#fff;background:none;border:0}}
+.hero .hdots button:focus-visible{outline:2px solid #7fd8ff;outline-offset:4px;border-radius:4px}
 
+/* vitrine: um card só, com a logo em cima e os benefícios embaixo */
+.hero .stage{height:400px}
+.hero .stage::before{width:min(112%,620px);background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--brand) 34%,transparent) 0,color-mix(in srgb,var(--brand) 10%,transparent) 60%,transparent 100%)}
+.hero .show{position:relative;width:min(100%,470px);overflow:hidden;border-radius:30px;
+  background:radial-gradient(90% 75% at 18% 0,color-mix(in srgb,var(--brand) 40%,transparent),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--brand) 20%,#0e1a44),#070c20 78%);
+  box-shadow:0 0 0 1px #ffffff14,0 50px 90px -42px color-mix(in srgb,var(--brand) 85%,#000)}
+.hero .show .brand{position:relative;width:100%;height:268px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;display:grid;place-items:center;animation:ftFloat 6s ease-in-out infinite}
+.hero .show .brand::before,.hero .show .brand::after{content:none}
+.hero .show .brand img{width:min(68%,320px);height:168px;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--brand) 38%,transparent)) drop-shadow(0 10px 16px #0008)}
+.hero .show .meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff14;background:#04081a73}
+.hero .show .meta span{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px 10px;font-size:13px;font-weight:500;color:#d5def5}
+.hero .show .meta span+span{border-left:1px solid #ffffff14}
+.hero .show .meta .ic{width:17px;height:17px;color:color-mix(in srgb,var(--brand) 38%,#fff)}
+@keyframes ftFloat{50%{transform:translateY(-7px)}}
+
+/* faixa "Tudo em um só lugar": sem caixinhas */
+.hero .tagline{border-color:#ffffff14;background:linear-gradient(100deg,#0f1c46b3,#080e24b3)}
+.hero .tagline p{padding:0;border:0;background:none}
+
+/* tablet */
 @media(max-width:1000px){
+  .hero .stage{height:auto;padding:4px 0}
+  .hero .show{width:min(100%,420px)}
+  .hero .show .brand{height:220px}
+  .hero .show .brand img{height:128px}
   .hero .from{justify-content:center;text-align:center}
   .hero .from-p{text-align:left}
-  .hero .hdots{margin-left:auto;margin-right:auto}
+  .hero .from-t{flex-basis:auto;max-width:300px}
+  .hero .hdots{justify-content:center;margin-left:auto;margin-right:auto}
 }
+/* celular: abas rolam de lado se não couberem */
 @media(max-width:560px){
-  .hero .from{flex-direction:column;gap:12px}
-  .hero .from-t{flex:0 0 auto;max-width:300px}
-  .hero .hdots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;max-width:360px}
-  .hero .hdots button{justify-content:center;height:38px;padding:0 6px;gap:6px;font-size:12.5px}
+  .hero .show{width:min(100%,340px);border-radius:24px}
+  .hero .show .brand{height:170px}
+  .hero .show .brand img{width:68%;height:98px}
+  .hero .show .meta span{padding:12px 6px;font-size:12px;gap:7px}
+  .hero .show .meta .ic{width:15px;height:15px}
+  .hero .from{flex-direction:column;gap:14px}
+  .hero .from-p{justify-content:center}
+  .hero .from-t{flex:0 0 auto;max-width:300px;padding-left:0}
+  .hero .from-t::before{display:none}
+  .hero .hdots{justify-content:flex-start;gap:22px;max-width:100%;padding:0 26px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .hero .hdots::-webkit-scrollbar{display:none}
+  .hero .hdots button:first-child{margin-left:auto}
+  .hero .hdots button:last-child{margin-right:auto}
+  .hero .hdots button{scroll-snap-align:center;font-size:13.5px;padding-bottom:12px}
 }
+@media(prefers-reduced-motion:reduce){.hero .show .brand{animation:none}.hero .hdots button::after{transition:none}}
