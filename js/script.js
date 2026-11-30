@@ -662,3 +662,23 @@
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 })();
+
+/* streamings: mostra o preço do plano marcado dentro do botão "Assinar agora" */
+(function () {
+  function brl(n) { return 'R$ ' + n.toFixed(2).replace('.', ','); }
+  function sync(card) {
+    var btn = card.querySelector('.buy[data-multi]'), on = card.querySelector('.opt.on');
+    if (!btn || !on) return;
+    var p = parseFloat(on.getAttribute('data-price'));
+    if (isNaN(p)) return;
+    var s = btn.querySelector('.buy-p');
+    if (!s) { s = document.createElement('span'); s.className = 'buy-p'; btn.appendChild(s); }
+    s.textContent = brl(p);
+  }
+  document.querySelectorAll('.card.s.multi').forEach(function (card) {
+    sync(card);
+    card.querySelectorAll('.opts').forEach(function (g) {
+      g.addEventListener('click', function () { setTimeout(function () { sync(card); }, 0); });
+    });
+  });
+})();
