@@ -640,10 +640,22 @@
   });
 })();
 
-/* rodapé: ano automático + botão "voltar ao topo" */
+/* rodapé: ano automático, "aberto agora" (horário de Rio Branco/AC) e voltar ao topo */
 (function () {
   var y = document.getElementById('ftYear');
   if (y) y.textContent = new Date().getFullYear();
+
+  var st = document.getElementById('ftStatus');
+  if (st) {
+    try {
+      var h = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Rio_Branco', hour: 'numeric', hourCycle: 'h23' }).format(new Date()), 10);
+      var open = h >= 8 && h < 22;
+      st.setAttribute('data-open', open ? '1' : '0');
+      st.textContent = open ? 'Aberto agora' : 'Fechado agora';
+      st.hidden = false;
+    } catch (e) { /* sem suporte: o selo simplesmente não aparece */ }
+  }
+
   var t = document.getElementById('ftTop');
   if (t) t.addEventListener('click', function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
