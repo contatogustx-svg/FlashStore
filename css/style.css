@@ -2375,3 +2375,56 @@ footer.sf .ft-panel{border:1px solid transparent;border-radius:22px;
 @media(max-width:640px){
   .sf .ft-legal>span:first-child::before{background:linear-gradient(90deg,#22d3ee,#2a74dc,#7fd8ff);box-shadow:0 0 16px #4a9cebaa}
 }
+
+
+/* ===================================================================
+   CABEÇALHO v10 — logo, menu e carrinho em cartões separados
+   (antes tudo ficava dentro de uma única borda)
+   =================================================================== */
+header .nav,header .nav.scrolled,header.scrolled .nav{
+  background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  padding:0;gap:14px;align-items:stretch;justify-content:space-between;pointer-events:none}
+header .nav::before,header .nav::after{content:none!important;display:none!important}
+header .nav>*{pointer-events:auto}
+
+/* cartão de vidro: logo e carrinho */
+header .logo.has-img,header .cart{
+  border:1px solid #243764;
+  background:linear-gradient(180deg,#0e1a40ee,#0a1230ee);
+  box-shadow:0 14px 34px #000a,0 0 24px #2f7fe022,inset 0 1px 0 #ffffff14;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .logo.has-img{display:flex;align-items:center;overflow:hidden;padding:6px 20px;border-radius:20px}
+header .logo-img{height:44px}
+
+@media(min-width:761px){
+  /* menu: cartão próprio, com a borda de luz girando */
+  header nav{position:relative;align-self:stretch;margin:0;padding:6px;border:1px solid #243764;border-radius:20px;
+    background:linear-gradient(180deg,#0e1a40ee,#0a1230ee);
+    box-shadow:0 14px 34px #000a,0 0 24px #2f7fe022,inset 0 1px 0 #ffffff14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  header nav::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1.5px;
+    background:conic-gradient(from var(--a),#0000 0 28%,#2f7fe0 48%,#8cc6f6 64%,#fff 72%,#8cc6f6 80%,#2f7fe0 92%,#0000 100%),linear-gradient(#243764,#243764);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 6s linear infinite}
+  header nav::after{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:inherit;pointer-events:none;
+    background:conic-gradient(from var(--a),#0000 0 50%,#2f7fe0 78%,#0000 100%);filter:blur(12px);opacity:.35;animation:spin 6s linear infinite}
+  header .cart{border-radius:20px;padding:6px 20px 6px 8px}
+}
+
+/* celular: logo à esquerda e carrinho à direita, cada um no seu cartão */
+@media(max-width:760px){
+  header{padding:10px 12px 0}
+  header .nav,header .nav.scrolled,header.scrolled .nav{gap:10px}
+  header .logo.has-img{padding:5px 16px;border-radius:18px}
+  header .logo-img{height:38px}
+  header .cart{min-width:58px;justify-content:center;border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){header nav::before,header nav::after{animation:none}}
+header .logo-img{height:48px}
+header .logo.has-img{padding:4px 22px}
+@media(max-width:760px){
+  header .logo-img{height:40px}
+  header .logo.has-img{padding:4px 16px}
+  header .cart .ic{box-sizing:content-box;width:20px;height:20px;padding:9px;border-radius:13px;color:#fff;
+    background:linear-gradient(135deg,#2a74dc,#4fc3ff);box-shadow:0 6px 14px #2c8bff55,inset 0 1px 0 #ffffff66}
+  header .cart{padding:0 8px}
+}
