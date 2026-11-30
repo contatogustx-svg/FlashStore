@@ -744,3 +744,13 @@
     items.forEach(function (o) { mo.observe(o, { attributes: true, attributeFilter: ['class'] }); });
   });
 })();
+
+/* destaque: os pontinhos viram botões com o nome do streaming */
+(function () {
+  var box = document.getElementById('heroDots');
+  if (!box) return;
+  [].forEach.call(box.children, function (b) {
+    var t = (b.getAttribute('aria-label') || '').replace(/^Ver\s+/, '').split(' ')[0];
+    if (t) b.textContent = t;
+  });
+})();
