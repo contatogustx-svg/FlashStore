@@ -639,3 +639,14 @@
     el.addEventListener('scroll', scrolling, { passive: true });
   });
 })();
+
+/* rodapé: ano automático + botão "voltar ao topo" */
+(function () {
+  var y = document.getElementById('ftYear');
+  if (y) y.textContent = new Date().getFullYear();
+  var t = document.getElementById('ftTop');
+  if (t) t.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
