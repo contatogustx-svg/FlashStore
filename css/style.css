@@ -2141,3 +2141,103 @@ a.ft-row:focus-visible .ft-go,a.ft-row:active .ft-go{background:var(--t);color:#
   .hero .show .meta span{padding:8px 13px 8px 8px;font-size:12px;border-radius:99px}
   .hero .show[data-fx="spotify"] .fx-eq{height:46%}
 }
+
+
+/* ===================================================================
+   RODAPÉ v5 — visual mais premium (computador, tablet e celular)
+   Fica por último de propósito: refina o rodapé v4 sem mexer no HTML.
+   =================================================================== */
+footer.sf{--ft-muted:#a3b2d6;--ft-line:#1a2a58;
+  background:
+    radial-gradient(55% 70% at 6% 0,#1b3c8c3d,transparent 70%),
+    radial-gradient(42% 58% at 98% 100%,#4a2bb038,transparent 70%),
+    linear-gradient(180deg,#081027,#04070f 74%)}
+/* linha de luz no topo, com um brilho que passeia */
+footer.sf::before{height:2px;background:linear-gradient(90deg,transparent,#2a74dc 18%,#a8dcff 50%,#2a74dc 82%,transparent);background-size:220% 100%;
+  box-shadow:0 0 30px 2px #2a74dc77;animation:ftLine 7s ease-in-out infinite alternate}
+@keyframes ftLine{from{background-position:0 0}to{background-position:100% 0}}
+footer.sf::after{height:220px;background:radial-gradient(60% 100% at 50% 0,#2a74dc2b,transparent 76%)}
+
+@media(min-width:1081px){.ft-in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,1.4fr) minmax(0,1.05fr);gap:44px;padding-top:72px;padding-bottom:60px}}
+
+/* marca */
+.ft-brand .logo-img{height:92px;filter:drop-shadow(0 8px 24px #2a74dc66)}
+.ft-brand p{margin-top:20px;max-width:310px;font-size:14px;line-height:1.75;color:var(--ft-muted)}
+
+/* títulos: ponto de luz + texto em caixa alta + linha que some */
+.sf .ft-h{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d6e4ff}
+.sf .ft-h::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#7fd8ff;box-shadow:0 0 10px 2px #4aa8ff99}
+.sf .ft-h::after{content:"";display:block;flex:1;width:auto;height:1px;margin:0;border-radius:0;background:linear-gradient(90deg,#2a74dcb0,#2a74dc00)}
+
+/* navegação */
+.sf .ft-links{gap:4px}
+.sf .ft-links a{min-height:44px;margin-left:-8px;padding:0 12px 0 8px;gap:12px;border:1px solid transparent;border-radius:14px;font-weight:500;
+  transition:color .2s,background .2s,border-color .2s}
+.sf .ft-links a .ic{box-sizing:content-box;flex:none;width:16px;height:16px;padding:7px;border-radius:10px;color:#7d9be0;
+  background:#ffffff0a;border:1px solid #ffffff10;transition:color .2s,background .2s,border-color .2s}
+.sf .ft-links a::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border-top:2px solid #7fd8ff;border-right:2px solid #7fd8ff;
+  transform:translateX(-6px) rotate(45deg);opacity:0;transition:opacity .2s,transform .2s}
+.sf .ft-links a:focus-visible{outline:none;color:#fff;transform:none;background:linear-gradient(90deg,#2a74dc26,#2a74dc05);border-color:#2a74dc55}
+.sf .ft-links a:focus-visible .ic{color:#cfeaff;background:#2a74dc3d;border-color:#4a9ceb66}
+.sf .ft-links a:focus-visible::after{opacity:.9;transform:translateX(0) rotate(45deg)}
+@media(hover:hover){
+  .sf .ft-links a:hover{color:#fff;transform:none;background:linear-gradient(90deg,#2a74dc26,#2a74dc05);border-color:#2a74dc55}
+  .sf .ft-links a:hover .ic{color:#cfeaff;background:#2a74dc3d;border-color:#4a9ceb66}
+  .sf .ft-links a:hover::after{opacity:.9;transform:translateX(0) rotate(45deg)}
+}
+
+/* painéis (atendimento e pagamento): vidro escuro com borda em degradê */
+footer.sf .ft-panel{border:1px solid transparent;border-radius:22px;
+  background:linear-gradient(180deg,#0e1a3c,#081029) padding-box,linear-gradient(160deg,#4a78d8b0,#1c2e60 42%,#5a3bd066) border-box;
+  box-shadow:inset 0 1px 0 #ffffff14,0 26px 50px -22px #000d}
+.sf .ft-panel>*+*{border-top:1px solid #ffffff0f}
+.sf .ft-row{gap:14px;padding:15px 18px}
+.sf .ft-ico{width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--t,#5aa9ff) 28%,#0b1330),color-mix(in srgb,var(--t,#5aa9ff) 8%,#0a1128));
+  border:1px solid color-mix(in srgb,var(--t,#5aa9ff) 44%,transparent);
+  box-shadow:0 10px 20px -10px color-mix(in srgb,var(--t,#5aa9ff) 80%,transparent),inset 0 1px 0 #ffffff22}
+.sf .ft-txt small{font-size:12px;color:var(--ft-muted)}
+.sf .ft-txt b{font-size:14.5px;letter-spacing:.005em}
+.sf .ft-go{width:32px;height:32px;border-color:color-mix(in srgb,var(--t) 38%,transparent);background:color-mix(in srgb,var(--t) 10%,transparent)}
+
+/* pagamento */
+.sf .ft-pix{padding:9px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#edf2fb);box-shadow:0 0 0 1px #ffffff55,0 12px 24px -10px #000b}
+.sf .ft-secure{background:radial-gradient(120% 170% at 0 0,#34d27b2e,transparent 64%)}
+
+/* barra inferior */
+.sf .ft-bot{position:relative;border-top:0;background:linear-gradient(180deg,#03060d99,#02040a)}
+.sf .ft-bot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#2a4a96,transparent)}
+.sf .ft-bot-in{padding-top:22px;padding-bottom:22px}
+.sf .ft-legal span+span{color:#6d7ca3}
+.sf .ft-top{height:44px;border-color:#2a4a96;background:linear-gradient(180deg,#10204a,#0a1530)}
+.sf .ft-top-ic{width:32px;height:32px}
+
+/* tablet */
+@media(max-width:1080px){
+  .ft-in{gap:40px 36px;padding-top:56px;padding-bottom:44px}
+  .ft-brand{padding-bottom:30px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#2a74dc66,transparent) 1}
+  .ft-brand p{margin:0;max-width:460px}
+  .sf .ft-pay>*+*{border-left-color:#ffffff0f}
+}
+
+/* celular */
+@media(max-width:640px){
+  .ft-in{gap:32px;padding-top:44px;padding-bottom:32px}
+  .ft-brand{display:block;padding-bottom:0;border:0;border-image:none;text-align:center}
+  footer.sf .ft-brand .logo{display:flex;justify-content:center;width:100%}
+  footer.sf .ft-brand .logo-img{margin:0 auto}
+  .ft-brand .logo-img{height:76px}
+  .ft-brand p{max-width:34ch;margin:14px auto 0;font-size:13.5px;line-height:1.7}
+  .ft-brand::after{content:"";display:block;height:1px;margin-top:30px;background:linear-gradient(90deg,transparent,#2a74dc77,transparent)}
+  .sf .ft-h{margin-bottom:16px}
+  footer.sf .ft-panel{border-radius:20px}
+  .sf .ft-row{gap:13px;padding:14px 16px;min-height:68px}
+  .sf .ft-ico{width:42px;height:42px}
+  .sf .ft-txt b{font-size:14px}
+  .sf .ft-go{width:34px;height:34px}
+  .sf .ft-go .ic{width:14px;height:14px}
+  .sf .ft-pixrow,.sf .ft-secure{padding:18px 10px}
+  .sf .ft-bot-in{padding-top:18px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){.sf .ft-go{display:none}.sf .ft-txt b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){footer.sf::before{animation:none}}
