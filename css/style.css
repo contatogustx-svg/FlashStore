@@ -1193,3 +1193,44 @@ footer>*{position:relative;z-index:1}
 
 /* separador suave antes do preço/botão */
 .price-box{margin-top:auto}
+
+/* ===================================================================
+   PREÇOS v2: valor em destaque ("R$" pequeno, reais grandes, centavos menores) e linha de economia
+   =================================================================== */
+.cur{font-style:normal;font-weight:600;color:#9db0dc;letter-spacing:.2px}
+.dec{font-weight:700}
+
+/* --- recargas: bloco "Você paga" --- */
+.price-box{display:block;position:relative;padding:14px 16px 12px;border-radius:18px;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--b1) 34%,#1d2c58);
+  background:radial-gradient(130% 150% at 0 0,color-mix(in srgb,var(--b1) 22%,transparent),transparent 62%),linear-gradient(180deg,#101d46,#0a1334);
+  box-shadow:inset 0 1px 0 #ffffff14,0 10px 24px -8px color-mix(in srgb,var(--b1) 38%,#000)}
+.price-box::before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--b1),transparent);opacity:.9}
+.pb-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pb-main{display:grid;gap:2px;min-width:0}
+.pb-main small{font-size:11.5px;font-weight:500;color:#9fb0d8;letter-spacing:.2px}
+.pb-main b{display:flex;align-items:baseline;gap:3px;line-height:1;color:#fff;letter-spacing:-.8px;font-weight:800}
+.pb-main b .cur{font-size:15px;margin-right:2px}
+.pb-main b .int{font-size:36px;background:linear-gradient(180deg,#fff,#c9defa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pb-main b .dec{font-size:19px;color:#dbe8ff;letter-spacing:-.3px}
+.pb-side{display:grid;justify-items:end;gap:6px}
+.pb-side em{padding:4px 10px;font-size:11.5px;letter-spacing:.3px;color:#032a17;background:linear-gradient(135deg,#4ff0a0,#22c26a);box-shadow:0 4px 14px #22c26a55,inset 0 1px 0 #ffffff66}
+.pb-side s{font-size:12.5px;color:#8392b8;text-decoration-color:#e4586a}
+.pb-save{display:flex;align-items:center;gap:7px;margin:11px 0 0;padding-top:10px;border-top:1px dashed #ffffff1f;font-size:12.5px;color:#a9b8dc}
+.pb-save .ic{width:14px;height:14px;color:#4ff0a0;stroke-width:2.4}
+.pb-save b{color:#6cf2b0;font-weight:700}
+
+/* --- streaming: preço de cada opção de plano --- */
+.o-price{display:flex;align-items:baseline;justify-content:center;gap:2px;margin-top:7px;line-height:1;color:#e4ecff}
+.o-price .cur{font-size:11.5px;margin-right:2px}
+.o-price .int{font-size:25px;font-weight:800;letter-spacing:-.6px}
+.o-price .dec{font-size:14px}
+.o-price .o-per{margin-left:3px;font-size:11px;font-weight:500;color:#8fa0cc}
+.opt.on .o-price{color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+.opt.on .o-price .cur{color:#d2defa}
+.opt:not(.on) .o-price .int{color:#cbd6f2}
+
+@media(max-width:620px){
+  .pb-main b .int{font-size:34px}
+  .o-price .int{font-size:23px}
+}
