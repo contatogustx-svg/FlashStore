@@ -2438,3 +2438,27 @@ header .logo.has-img:hover .logo-img{filter:drop-shadow(0 8px 28px #4fa8ffaa)}
   header .logo.has-img{padding:0 4px;border-radius:0}
   header .logo-img{height:48px}
 }
+
+
+/* CABEÇALHO v12 — tamanho da logo e carrinho do celular */
+header .logo-img{height:62px}
+header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
+@media(min-width:761px){
+  header nav,header .cart{align-self:center}
+}
+@media(max-width:760px){
+  header{padding:10px 14px 0}
+  header .logo-img{height:52px}
+  /* carrinho: botão único em degradê azul, com brilho e contador em destaque */
+  header .cart{position:relative;flex:none;display:grid;place-items:center;width:54px;height:54px;min-width:54px;padding:0;
+    border:1px solid #ffffff3d;border-radius:19px;
+    background:linear-gradient(145deg,#2a74dc,#4fc3ff);
+    box-shadow:0 12px 26px -8px #2c8bffcc,0 0 0 4px #2a74dc22,inset 0 1px 0 #ffffff66,inset 0 -8px 14px -8px #0a3a9a66;
+    transition:transform .15s,box-shadow .2s}
+  header .cart:active{transform:scale(.93)}
+  header .cart .ic{box-sizing:border-box;width:26px;height:26px;padding:0;border-radius:0;background:none;box-shadow:none;color:#fff;
+    filter:drop-shadow(0 2px 4px #0a2a7a88);stroke-width:2}
+  header .cart i{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;
+    display:grid;place-items:center;border-radius:99px;border:2px solid #060a14;font-size:11.5px;font-weight:700;line-height:1;
+    background:linear-gradient(180deg,#ff5a58,#d6403f);box-shadow:0 4px 10px #d6403f88}
+}
