@@ -469,9 +469,37 @@
     sub.textContent = d.sub;
     list.innerHTML = '';
     d.li.forEach(function (t) { var li = document.createElement('li'); li.innerHTML = CHECK; li.appendChild(document.createTextNode(t)); list.appendChild(li); });
-    price.textContent = d.price; showLogo(d);
+    price.textContent = d.price; showLogo(d); replay();
     cta.setAttribute('data-id', d.id);
     dots.forEach(function (x, k) { x.classList.toggle('on', k === n); });
+  }
+  /* reinicia a animação de entrada da logo (e da faixa de benefícios) */
+  var show = hero.querySelector('.show');
+  function replay() {
+    if (!show || still) return;
+    show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter');
+  }
+  /* inclinação 3D + reflexo que seguem o mouse (só computador) */
+  if (show && !still && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var raf = 0, px = 0.5, py = 0.5;
+    function paint() {
+      raf = 0;
+      show.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
+      show.style.setProperty('--rx', ((0.5 - py) * 9).toFixed(2) + 'deg');
+      show.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      show.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    }
+    show.addEventListener('pointermove', function (e) {
+      var r = show.getBoundingClientRect();
+      px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      show.classList.add('tilt');
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    show.addEventListener('pointerleave', function () {
+      show.classList.remove('tilt'); px = 0.5; py = 0.5;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
   }
   /* mostra a imagem da logo, se o arquivo existir; senão, mostra o nome */
   function showLogo(d) {
