@@ -1939,77 +1939,6 @@ a.ft-row:focus-visible .ft-go,a.ft-row:active .ft-go{background:var(--t);color:#
   .hero .show{transform:none}}
 
 
-/* ---------- 2) Placas de logo dos cards (recargas e streamings) ---------- */
-@keyframes plateSheen{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
-
-#recargas .card>.top,#streamings .card>.top,#inicio .card>.top{
-  position:relative;isolation:isolate;overflow:hidden;
-  height:112px;margin:10px 10px 12px;border-radius:16px;
-  border:1px solid color-mix(in srgb,var(--k) 36%,#ffffff1c);
-  background:
-    radial-gradient(85% 120% at 50% 0,color-mix(in srgb,var(--k) 66%,#06070d) 0,color-mix(in srgb,var(--k) 24%,#06070d) 62%,#070a16 100%);
-  box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -22px 30px -22px #000a;
-  transition:box-shadow .35s,border-color .35s}
-#streamings .card.s.netflix>.top,#recargas .card.claro>.top{
-  background:radial-gradient(85% 120% at 50% 0,#ff3340 0,#e50914 40%,#8f0610 74%,#3a050a 100%)}
-
-/* foco de luz atrás da logo */
-#recargas .card>.top::before,#streamings .card>.top::before,#inicio .card>.top::before{
-  content:"";position:absolute;inset:0;left:0;top:0;width:100%;height:100%;border-radius:0;transform:none;z-index:0;pointer-events:none;
-  background:radial-gradient(closest-side at 50% 54%,#ffffff2a,transparent 80%);
-  background-size:60% 115%;background-position:50% 50%;background-repeat:no-repeat;
-  opacity:.8;transition:opacity .35s,background-size .45s cubic-bezier(.2,.8,.2,1)}
-/* brilho diagonal que atravessa a placa */
-#recargas .card>.top::after,#streamings .card>.top::after,#inicio .card>.top::after{
-  content:"";position:absolute;inset:0;height:100%;z-index:2;pointer-events:none;
-  background:linear-gradient(100deg,transparent 40%,#ffffff36 50%,transparent 60%);
-  transform:translateX(-130%) skewX(-18deg)}
-
-#recargas .card .top .lg,#streamings .card .top .lg,#inicio .card .top .lg{position:relative;z-index:1;transform:none}
-#recargas .card .top .lg img,#streamings .card .top .lg img,#inicio .card .top .lg img{
-  transition:transform .45s cubic-bezier(.2,.9,.25,1.2),filter .35s;
-  filter:drop-shadow(0 6px 12px #0007) drop-shadow(0 0 14px color-mix(in srgb,var(--k) 38%,transparent))}
-#recargas .vivo .top .lg img{height:38px;max-width:140px}
-#recargas .claro .top .lg img{height:64px;max-width:64px}
-#recargas .tim .top .lg img{height:30px;max-width:140px}
-#streamings .s .top .lg img{height:40px;max-width:150px}
-#streamings .s .top .lg img[alt="Netflix"]{height:30px}
-#streamings .s .top .lg img[alt="HBO Max"]{height:58px}
-#streamings .s .top .lg img[alt="Disney+"]{height:58px}
-#streamings .s .top .lg img[alt="Prime Video"]{height:44px}
-#streamings .s .top .lg img[alt="Spotify"]{height:36px}
-#streamings .s .top .lg img[alt="Paramount+"]{height:52px;max-width:150px}
-
-@media(hover:hover){
-  #recargas .card:hover>.top,#streamings .card:hover>.top{border-color:color-mix(in srgb,var(--k) 68%,#fff);
-    box-shadow:inset 0 1px 0 #ffffff40,inset 0 -22px 30px -22px #000a,0 12px 26px -12px color-mix(in srgb,var(--k) 85%,#000)}
-  #recargas .card:hover>.top::before,#streamings .card:hover>.top::before{opacity:1;background-size:78%  145%}
-  #recargas .card:hover>.top::after,#streamings .card:hover>.top::after{animation:plateSheen .9s ease-out}
-  #recargas .card:hover .top .lg img,#streamings .card:hover .top .lg img{transform:translateY(-3px) scale(1.08)}
-}
-@media(hover:none){
-  #recargas .card .top .lg img,#streamings .card .top .lg img{filter:none;transition:none}
-  #recargas .card>.top::after,#streamings .card>.top::after{display:none}
-}
-@media(max-width:560px){
-  #recargas .card>.top,#streamings .card>.top,#inicio .card>.top{height:96px;margin:8px 8px 10px;border-radius:14px}
-  #recargas .claro .top .lg img{height:56px;max-width:56px}
-  #streamings .s .top .lg img{height:34px}
-  #streamings .s .top .lg img[alt="Netflix"]{height:26px}
-  #streamings .s .top .lg img[alt="HBO Max"]{height:50px}
-  #streamings .s .top .lg img[alt="Disney+"]{height:50px}
-  #streamings .s .top .lg img[alt="Prime Video"]{height:38px}
-  #streamings .s .top .lg img[alt="Spotify"]{height:30px}
-  #streamings .s .top .lg img[alt="Paramount+"]{height:46px}
-  #recargas .vivo .top .lg img{height:32px}
-  #recargas .tim .top .lg img{height:26px}
-}
-@media(prefers-reduced-motion:reduce){
-  #recargas .card>.top::after,#streamings .card>.top::after{animation:none!important}
-  #recargas .card .top .lg img,#streamings .card .top .lg img{transition:none}
-}
-
-
 /* ---------- 3) Mini logos nos cards de categoria (computador) ---------- */
 @media(min-width:1001px){
   .cats a.feat .mini{gap:8px}
@@ -2146,16 +2075,6 @@ a.ft-row:focus-visible .ft-go,a.ft-row:active .ft-go{background:var(--t);color:#
   .hero .show .meta{gap:0;margin:0}
   .hero .show .meta span{padding:13px 4px;font-size:12px;border-radius:0}
 }
-
-/* cards de recarga e streaming: a placa não repete a borda do card */
-#recargas .card>.top,#streamings .card>.top,#inicio .card>.top{
-  border:0;
-  box-shadow:inset 0 1px 0 #ffffff30,inset 0 -22px 30px -22px #000a,0 0 0 1px color-mix(in srgb,var(--k) 22%,transparent)}
-@media(hover:hover){
-  #recargas .card:hover>.top,#streamings .card:hover>.top{border:0;
-    box-shadow:inset 0 1px 0 #ffffff40,inset 0 -22px 30px -22px #000a,0 0 0 1px color-mix(in srgb,var(--k) 45%,transparent),0 12px 26px -12px color-mix(in srgb,var(--k) 85%,#000)}
-}
-
 
 /* ---------- 6) Logo solta no palco: sem caixa, sem bordas ---------- */
 @keyframes platPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}50%{transform:translateX(-50%) scale(1.06);opacity:.55}}
