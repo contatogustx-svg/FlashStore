@@ -1532,3 +1532,32 @@ footer>*{position:relative;z-index:1}
   .sec p{font-size:12.5px;line-height:1.35}
 }
 @media(prefers-reduced-motion:reduce){.sec .all .ic{transition:none}}
+
+
+/* ===================================================================
+   CARDS v7: borda estática mais suave (a luz giratória vira o destaque),
+   faixa da logo com brilho, logos maiores e linha de confiança no botão
+   =================================================================== */
+
+/* contorno: menos "neon" */
+#recargas .card,#streamings .card{
+  border-color:color-mix(in srgb,var(--glow) 40%,#1e2c52);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 12%,transparent),0 0 20px -2px color-mix(in srgb,var(--glow) 16%,transparent),0 18px 38px -12px #000c,inset 0 1px 0 #ffffff12}
+#recargas .card:hover,#streamings .card:hover{
+  border-color:color-mix(in srgb,var(--glow) 70%,#1e2c52);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 30%,transparent),0 0 30px -2px color-mix(in srgb,var(--glow) 32%,transparent),0 22px 44px -14px #000d,inset 0 1px 0 #ffffff18}
+
+/* faixa da logo: brilho central + reflexo diagonal */
+#recargas .card .top,.card.s .top{height:96px}
+.card .top::before{left:0;top:0;width:100%;height:100%;border-radius:0;transform:none;
+  background:radial-gradient(130px 64px at 50% 54%,#ffffff26,transparent),
+             linear-gradient(115deg,transparent 38%,#ffffff12 49%,transparent 60%)}
+.card .top .lg{transform:scale(1.12)}
+
+/* plano: números alinhados, não selecionado mais discreto */
+.card.s .opt .o-price{font-variant-numeric:tabular-nums}
+.card.s .opt:not(.on){background:linear-gradient(180deg,#ffffff08,#ffffff03)}
+.card.s .opt:not(.on) .o-price{color:#c3cfee}
+
+/* linha de confiança abaixo do botão */
+.buy-note{margin:11px 0 0;font-size:11.5px;line-height:1.35;text-align:center;color:#8392b8}
