@@ -1328,3 +1328,62 @@ footer>*{position:relative;z-index:1}
   .card .opt .o-price .int{font-size:18px}
   .card .body .amts{min-height:87px}
 }
+
+
+/* ===================================================================
+   REVENDA v2: um único aviso de "preço sob consulta" (antes eram 4 pílulas
+   iguais), linhas com descrição e status, fundo mais limpo
+   =================================================================== */
+.resale-in{
+  border-color:color-mix(in srgb,var(--c) 28%,#1e2c52);
+  background:radial-gradient(60% 110% at 0 0,color-mix(in srgb,var(--c) 15%,transparent),transparent 60%),
+             radial-gradient(55% 90% at 100% 100%,#2a74dc33,transparent 70%),
+             linear-gradient(160deg,#101a3d,#080e20)}
+.resale-wm{opacity:.06;right:-70px;top:-80px;bottom:auto;width:320px;height:320px}
+.resale-main>p{max-width:44ch;color:#a9b7de}
+.resale-list li{color:#d5def8}
+.resale .wa{border-radius:16px;padding:14px 28px 14px 20px;background:linear-gradient(180deg,#34e078,#1fbf5e);
+  box-shadow:0 14px 30px -10px #25d36690,inset 0 1px 0 #ffffff55}
+.resale .wa b{font-size:16.5px}
+
+@media(min-width:901px){
+  .resale-in{grid-template-columns:1.08fr .92fr;gap:52px;padding:48px 54px;border-radius:32px}
+  .resale-main h2{max-width:13em;font-size:clamp(28px,3.1vw,40px);letter-spacing:-.9px}
+  .resale-list{margin:26px 0 30px;gap:12px}
+}
+
+/* painel da tabela */
+.resale-table{padding:10px;border-radius:24px;border-color:color-mix(in srgb,var(--c) 20%,#ffffff1a);
+  background:linear-gradient(180deg,#ffffff10,#ffffff05);box-shadow:inset 0 1px 0 #ffffff1c,0 28px 60px -20px #000c}
+.rt-head{gap:11px;padding:10px 10px 14px}
+.rt-head .ic{box-sizing:content-box;width:18px;height:18px;padding:7px;border-radius:11px;
+  background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.rt-head b{font-weight:600}
+.rt-head span{padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:600;color:#ffd48a;
+  background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+
+.resale .rt-row{gap:14px;margin-top:8px;padding:11px 16px 11px 12px;border-radius:16px;background:#ffffff08;border-color:#ffffff10}
+.resale .rt-lg{width:60px;height:40px;border-radius:11px;background:#ffffff10}
+.resale .rt-row>span{display:grid;gap:1px;line-height:1.25;font-size:inherit;white-space:normal;overflow:visible}
+.resale .rt-row>span b{font-size:14.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resale .rt-row>span small{font-size:11.5px;font-weight:400;color:#8f9fc7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resale .rt-row em{display:inline-flex;align-items:center;gap:7px;padding:0;border-radius:0;background:none;
+  font-size:11.5px;font-weight:600;color:#7fe3ac}
+.resale .rt-row em::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d27b;box-shadow:0 0 0 3px #34d27b2e}
+
+@media(max-width:560px){
+  .rt-head span{display:inline-flex;padding:3px 9px;font-size:10.5px}
+  .resale .rt-row{gap:10px;padding:10px 12px 10px 10px}
+  .resale .rt-lg{width:54px;height:36px}
+  .resale .rt-row>span b{font-size:13.5px}
+  .resale .rt-row em{font-size:0;gap:0}
+  .resale .rt-row em::before{width:8px;height:8px}
+}
+.resale-main>p,.resale-main h2{text-wrap:balance}
+.rt-head span{white-space:nowrap}
+@media(max-width:560px){
+  .rt-head{gap:9px;padding:8px 8px 12px}
+  .rt-head .ic{width:16px;height:16px;padding:6px}
+  .rt-head b{font-size:14px}
+  .rt-head span{margin-left:auto;padding:3px 8px;font-size:10px}
+}
