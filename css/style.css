@@ -2241,3 +2241,54 @@ footer.sf .ft-panel{border:1px solid transparent;border-radius:22px;
 }
 @media(max-width:360px){.sf .ft-go{display:none}.sf .ft-txt b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){footer.sf::before{animation:none}}
+
+
+/* ===================================================================
+   RODAPÉ v6 — cartão de vidro no computador + e-mail sem quebrar
+   =================================================================== */
+/* e-mail e telefone nunca quebram no meio */
+.sf .ft-txt b{letter-spacing:0;font-size:14px;overflow-wrap:normal}
+.sf .ft-txt b,.sf a.ft-row .ft-txt{white-space:nowrap}
+.sf .ft-txt{min-width:0}
+.sf .ft-row .ft-txt b{overflow:hidden;text-overflow:ellipsis}
+
+@media(min-width:1081px){
+  footer.sf{padding:56px 0 0}
+  /* o conteúdo vira um grande cartão de vidro com borda em degradê */
+  footer.sf .ft-in{position:relative;width:calc(100% - 48px);max-width:1220px;margin:0 auto 44px;padding:52px 52px 48px;gap:40px;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.7fr) minmax(0,1.55fr) minmax(0,1fr);
+    border:1px solid transparent;border-radius:32px;
+    background:
+      radial-gradient(70% 90% at 0 0,#2a74dc22,transparent 70%),
+      radial-gradient(50% 70% at 100% 100%,#6a3fd620,transparent 70%),
+      linear-gradient(180deg,#0b1636e6,#060c1fe6) padding-box,
+      linear-gradient(150deg,#5a8cf0b0,#1c2e60 38%,#1c2e60 62%,#7a55e880) border-box;
+    box-shadow:0 40px 80px -40px #000,0 0 80px -30px #2a74dc66,inset 0 1px 0 #ffffff14}
+  /* logo em destaque, com um selo de luz */
+  .ft-brand .logo-img{height:100px}
+  .ft-brand p{max-width:280px}
+  /* divisórias verticais suaves entre as colunas */
+  .ft-in>.ft-col{position:relative}
+  .ft-in>.ft-col::before{content:"";position:absolute;left:-20px;top:4px;bottom:4px;width:1px;background:linear-gradient(180deg,transparent,#2a4a96aa 20%,#2a4a96aa 80%,transparent)}
+  /* dentro do cartão, os painéis ficam um tom mais escuros */
+  footer.sf .ft-panel{background:linear-gradient(180deg,#0a1330,#060d22) padding-box,linear-gradient(160deg,#4a78d8b0,#1c2e60 42%,#5a3bd066) border-box}
+}
+@media(min-width:1081px) and (max-width:1240px){
+  footer.sf .ft-in{padding:44px 36px 40px;gap:32px}
+  .sf .ft-row{gap:12px;padding:14px 14px}
+  .sf .ft-ico{width:38px;height:38px}
+}
+/* ajustes finos: nada de "..." e nomes sem quebrar */
+.sf .ft-secure .ft-txt b{white-space:normal;overflow:visible;text-overflow:clip}
+.sf .ft-links a{white-space:nowrap}
+@media(min-width:1081px){
+  footer.sf .ft-in{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1fr)}
+}
+@media(min-width:1081px) and (max-width:1240px){
+  footer.sf .ft-in{padding:44px 30px 40px;gap:28px;grid-template-columns:minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.75fr) minmax(0,1fr)}
+  .ft-in>.ft-col::before{left:-14px}
+  .sf .ft-txt b{font-size:13.5px}
+  .sf a.ft-row .ft-go{width:28px;height:28px}
+  .sf .ft-row{gap:10px;padding:13px 12px}
+  .ft-brand .logo-img{height:84px}
+}
