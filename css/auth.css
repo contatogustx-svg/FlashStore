@@ -562,3 +562,59 @@ body[data-page="login"],body[data-page="register"]{background-color:#050914;back
 .verify .btns .buy,.verify .btns .ghost{min-height:52px;border-radius:15px}
 
 @media(prefers-reduced-motion:reduce){.auth-main .auth-card .buy::after,.verify .ok{animation:none}}
+
+
+/* ===================================================================
+   FORMULÁRIO v5 — título com ícone, abas que deslizam, luz na borda
+   =================================================================== */
+/* ---------- título com ícone (cadeado no login, pessoa no cadastro) ---------- */
+.auth-main .auth-head{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;row-gap:10px;margin:14px 0 6px}
+.auth-main .auth-head::before{content:"";grid-column:1;grid-row:1;width:54px;height:54px;border-radius:17px;
+  background:var(--chip) center/26px 26px no-repeat,linear-gradient(135deg,#2a74dc,#4fc3ff);
+  box-shadow:0 14px 28px -10px #2a74dcd0,0 0 0 5px #2a74dc22,inset 0 1px 0 #ffffff66}
+.auth-main .auth-head h1{grid-column:2;grid-row:1;margin:0}
+.auth-main .auth-head h1::after{margin-top:8px}
+.auth-main .auth-head p{grid-column:1/-1;grid-row:2;margin:0}
+body[data-page="login"]{--chip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V8a4 4 0 018 0v2.5'/%3E%3Ccircle cx='12' cy='15.5' r='1.2' fill='%23fff'/%3E%3C/svg%3E")}
+body[data-page="register"]{--chip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.5' cy='8' r='3.8'/%3E%3Cpath d='M2.5 20.5c0-3.8 3.2-6 7-6s7 2.2 7 6'/%3E%3Cpath d='M19 7v6M16 10h6'/%3E%3C/svg%3E")}
+
+/* ---------- abas: a pílula azul desliza até a aba atual ---------- */
+.auth-main .auth-tabs{position:relative;isolation:isolate;overflow:hidden}
+.auth-main .auth-tabs a{position:relative;z-index:1}
+.auth-main .auth-tabs a.on{background:none;box-shadow:none}
+.auth-main .auth-tabs a.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px;
+  background:linear-gradient(135deg,#2a74dc,#4aa6f5);box-shadow:inset 0 1px 0 #ffffff55,inset 0 -10px 16px -10px #0a3a9a88;
+  animation:tabSlide .55s cubic-bezier(.2,.8,.2,1) both}
+.auth-main .auth-tabs a.on:first-child::before{--from:104%}
+.auth-main .auth-tabs a.on:last-child::before{--from:-104%}
+@keyframes tabSlide{from{transform:translateX(var(--from,0))}to{transform:none}}
+.auth-main .auth-tabs a:not(.on):hover{color:#fff;background:#ffffff0a;border-radius:12px}
+
+/* ---------- campos: rótulo acende no foco e erro treme ---------- */
+.auth-main .auth-card label{transition:color .2s}
+.auth-main .auth-card label:focus-within{color:#fff}
+.auth-main .auth-card input.bad{animation:fieldShake .4s}
+@keyframes fieldShake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* ---------- botão: leve degradê vivo e brilho no foco por teclado ---------- */
+.auth-main .auth-card .buy{background:linear-gradient(135deg,#2563d6,#3a8cf0 55%,#4fc3ff)}
+.auth-main .auth-card .buy:focus-visible{outline:2px solid #bfe6ff;outline-offset:3px}
+
+/* ---------- computador: uma luz azul percorre a borda do cartão ---------- */
+@media(min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .auth-main .auth-card:not(.verify){
+    background:
+      linear-gradient(165deg,#142764f4,#0b1636f6 48%,#08102af8) padding-box,
+      conic-gradient(from var(--a),#22d3ee00 0 52%,#22d3ee 70%,#d6ecff 80%,#4aa6f5 88%,#22d3ee00 100%) border-box,
+      linear-gradient(160deg,#5aa9ffd0,#24418c 36%,#1c3270 64%,#4fc3ff90) border-box;
+    animation:fade .35s ease,spin 9s linear infinite}
+}
+
+/* ---------- celular ---------- */
+@media(max-width:560px){
+  .auth-main .auth-head{column-gap:14px}
+  .auth-main .auth-head::before{width:48px;height:48px;border-radius:15px;background-size:24px 24px,auto}
+}
+@media(prefers-reduced-motion:reduce){.auth-main .auth-tabs a.on::before,.auth-main .auth-card input.bad{animation:none}}
+/* raio decorativo removido: não fica mais atrás do botão */
+.auth-main .auth-card::after{display:none!important}
