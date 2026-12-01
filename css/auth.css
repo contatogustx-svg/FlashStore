@@ -496,3 +496,69 @@ body[data-page="login"],body[data-page="register"]{background-color:#050914;back
   .auth-main .auth-card{padding:22px 14px 18px}
   .auth-main .auth-head h1{font-size:22px}
 }
+
+
+/* ===================================================================
+   FORMULÁRIO v4 — login e cadastro: título, campos, estados e botão
+   =================================================================== */
+/* marca d'água de raio no canto do cartão */
+.auth-main .auth-card{overflow:hidden;isolation:isolate}
+.auth-main .auth-card::after{content:"";position:absolute;right:-30px;bottom:-34px;width:210px;height:210px;pointer-events:none;z-index:-1;opacity:.08;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z' fill='%238cc6ff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg)}
+
+/* título com degradê e traço de luz */
+.auth-main .auth-head{gap:8px;margin:12px 0 6px}
+.auth-main .auth-head h1{padding-right:.12em;background:linear-gradient(180deg,#fff 35%,#b6d8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-main .auth-head h1::after{content:"";display:block;width:46px;height:3px;margin-top:10px;border-radius:3px;
+  background:linear-gradient(90deg,#22d3ee,#2a74dc);box-shadow:0 0 14px #4aa6f599}
+.auth-main .auth-head p{text-wrap:balance}
+
+/* campos */
+.auth-main .auth-card label{letter-spacing:.02em}
+.auth-main .auth-card input{min-height:56px;border-color:#26438f;background:linear-gradient(180deg,#040a1b,#06102a);
+  box-shadow:inset 0 2px 8px #0009,0 1px 0 #ffffff0a}
+.auth-main .auth-card input::placeholder{color:#62739d}
+.auth-main .auth-card input.bad{border-color:#e5566f;box-shadow:inset 0 2px 8px #0009,0 0 0 4px #e5566f26}
+.auth-main .fld:has(input.bad)>.ic{color:#ffb3bf;background:#3a1220;border-color:#7a2a3c}
+/* e-mail válido: ícone verde */
+.auth-main .auth-card input[type=email]:not(:placeholder-shown):not(.bad):valid{border-color:#1f8f66}
+.auth-main .fld:has(input[type=email]:not(:placeholder-shown):not(.bad):valid)>.ic{color:#7df0b8;background:#0f3a2e;border-color:#1f8f66}
+/* preenchimento automático do navegador sem o fundo branco/amarelo */
+.auth-main .auth-card input:-webkit-autofill,.auth-main .auth-card input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 100px #06102a inset;transition:background-color 9999s}
+/* botão do olho */
+.auth-main .pw .eye{right:8px;width:40px;height:40px;border:1px solid #1f3a86;border-radius:12px;background:#0d1b4a;color:#9dc6ff}
+.auth-main .pw .eye:hover{color:#fff;background:#173a8a;border-color:#4aa6f5}
+
+/* "Esqueci minha senha" com sublinhado animado */
+.auth-main .linkbtn{padding-bottom:2px;text-decoration:none!important;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s,color .2s}
+.auth-main .linkbtn:hover{color:#fff;background-size:100% 1.5px}
+
+/* botão principal: seta em bolinha e brilho que passa de tempos em tempos */
+.auth-main .auth-card .buy{min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px}
+.auth-main .auth-card .buy .ic{box-sizing:content-box;width:15px;height:15px;padding:6px;border-radius:50%;background:#ffffff26;transition:transform .2s,background .2s}
+.auth-main .auth-card .buy:hover .ic{background:#ffffff40}
+.auth-main .auth-card .buy::after{animation:authShine 5s ease-in-out infinite;transition:none}
+@keyframes authShine{0%,62%{left:-60%}100%{left:140%}}
+.auth-main .auth-card .buy:disabled{opacity:.7;cursor:progress;animation:none}
+
+/* medidor de força da senha */
+.auth-main .meter{gap:6px}
+.auth-main .meter i{height:6px;border-radius:6px;background:#162550}
+.auth-main .meter[data-s="1"] i:nth-child(-n+1){box-shadow:0 0 10px #e5566f88}
+.auth-main .meter[data-s="2"] i:nth-child(-n+2){box-shadow:0 0 10px #f0a53a88}
+.auth-main .meter[data-s="3"] i:nth-child(-n+3){box-shadow:0 0 10px #7bc95a88}
+.auth-main .meter[data-s="4"] i{box-shadow:0 0 10px #25d36688}
+
+/* avisos de erro e de sucesso */
+.auth-main .form-err,.auth-main .form-ok{margin:0;padding:13px 15px 13px 16px;border-radius:14px;font-size:13px;line-height:1.45}
+.auth-main .form-err{border:1px solid #6e2437;border-left:4px solid #e5566f;background:linear-gradient(90deg,#3a1220,#220c19);color:#ffc7d0}
+.auth-main .form-ok{border:1px solid #1d6a49;border-left:4px solid #25d366;background:linear-gradient(90deg,#0f3022,#0a1f17);color:#a6f3cf}
+
+/* tela "Confirme seu e-mail" */
+.verify .ok{animation:okPulse 2.6s ease-in-out infinite}
+@keyframes okPulse{0%,100%{box-shadow:0 0 0 8px #2f7fe01f,0 12px 30px #2a74dc44}50%{box-shadow:0 0 0 14px #2f7fe00f,0 12px 36px #2a74dc66}}
+.verify .btns .buy,.verify .btns .ghost{min-height:52px;border-radius:15px}
+
+@media(prefers-reduced-motion:reduce){.auth-main .auth-card .buy::after,.verify .ok{animation:none}}
