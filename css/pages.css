@@ -1,0 +1,134 @@
+/* Páginas "Como funciona" e "Sobre nós" (usam as variáveis e o cabeçalho/rodapé do style.css) */
+.pginfo{padding-bottom:10px}
+.info-sec{margin-top:54px}
+.info-sec .sec{margin-bottom:22px}
+.info-sec .sec h2{margin:0;font-size:24px}
+.info-sec .sec p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+
+/* ---------- abertura ---------- */
+.info-hero{position:relative;text-align:center;padding-top:62px;padding-bottom:6px}
+.info-hero::before{content:"";position:absolute;z-index:-1;left:50%;top:-20px;width:min(760px,100%);height:340px;transform:translateX(-50%);
+  background:radial-gradient(50% 60% at 50% 40%,#2a74dc3d,transparent 72%);pointer-events:none}
+.info-hero .pill{margin-bottom:18px}
+.info-hero h1{margin:0 auto;max-width:820px;font-size:clamp(34px,5.6vw,62px);line-height:1.08;font-style:italic;font-weight:800;letter-spacing:-1.6px;text-wrap:balance}
+.info-hero .grad{padding-right:.1em}
+.info-hero .lead{max-width:640px;margin:18px auto 0;font-size:17px;line-height:1.65;color:#bccbea;text-wrap:pretty}
+.info-hero .cta-row{justify-content:center;margin-top:28px}
+
+/* ícone em quadradinho (igual ao do rodapé) */
+.pginfo .pico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;font-size:22px;color:#fff;
+  background:linear-gradient(135deg,#2a74dc,#4aa6f5);box-shadow:0 10px 22px -8px #2a74dcb0,inset 0 1px 0 #ffffff44}
+.pginfo .pico.g{background:linear-gradient(135deg,#128c4a,#25d366);box-shadow:0 10px 22px -8px #25d366aa,inset 0 1px 0 #ffffff44}
+.pginfo .pico .ic{width:1em;height:1em}
+
+/* cartão de vidro com borda em degradê (padrão do site) */
+.pstep,.pcard,.val,.pct,.about,.about-logos,.faq-big{border:1px solid transparent;border-radius:22px;
+  background:
+    linear-gradient(180deg,#0e1a40e8,#08102af0) padding-box,
+    linear-gradient(160deg,#4a78d8a0,#1c2e60 46%,#2c6ad055) border-box;
+  box-shadow:0 26px 50px -26px #000d,inset 0 1px 0 #ffffff12}
+
+/* ---------- passo a passo ---------- */
+.psteps{list-style:none;margin:0;padding:14px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.pstep{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 18px 22px}
+.pstep h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.pstep p{margin:0;font-size:13.5px;line-height:1.6;color:#a9b8da}
+.pstep .num{position:absolute;top:-14px;left:18px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#22d3ee,#2a74dc);box-shadow:0 8px 18px -6px #2a74dcd0,0 0 0 4px #060a14}
+.pstep:not(:last-child)::after{content:"";position:absolute;top:50%;right:-17px;width:18px;height:2px;background:linear-gradient(90deg,#2a74dc,transparent);opacity:.8}
+
+/* ---------- recarga x streaming ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pcard{padding:26px}
+.pc-h{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.pc-h .pico{width:52px;height:52px;font-size:25px}
+.pc-h h3{margin:0;font-size:20px}
+.pc-h p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pc-l{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pc-l li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#cbd7f2}
+.pc-l .ic{flex:none;width:20px;height:20px;padding:3px;margin-top:1px;border-radius:50%;color:#7df0b8;background:#0f3a2e;border:1px solid #1f8f66}
+
+/* ---------- perguntas frequentes ---------- */
+.faq-big{padding:10px;display:grid;gap:8px}
+.faq-big details{border:1px solid #1f3572;border-radius:16px;background:#07102b;transition:border-color .2s,background .2s}
+.faq-big details[open]{border-color:#3a60c0;background:linear-gradient(180deg,#0b173d,#07102b)}
+.faq-big summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;padding:17px 18px;font-size:15.5px;font-weight:500}
+.faq-big summary::-webkit-details-marker{display:none}
+.faq-big summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid #7fd8ff;border-bottom:2px solid #7fd8ff;transform:rotate(45deg);transition:transform .25s}
+.faq-big details[open] summary::after{transform:rotate(-135deg)}
+.faq-big details[open] summary{color:#fff}
+.faq-big details p{margin:0;padding:0 18px 18px;font-size:14.5px;line-height:1.65;color:#a9b8da}
+@media(hover:hover){.faq-big details:hover{border-color:#34509f}}
+
+/* ---------- sobre nós ---------- */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;padding:34px}
+.about-t h2{margin:0 0 14px;font-size:28px;font-style:italic;letter-spacing:-.5px}
+.about-t p{margin:0 0 12px;font-size:16px;line-height:1.7;color:#bccbea}
+.about-t p:last-child{margin:0}
+.about-k{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.about-k li{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #1f3572;border-radius:18px;background:#07102b99}
+.about-k b{display:block;font-size:15px}
+.about-k small{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+.about-logos{padding:22px}
+.about-logos .logos{gap:12px}
+.about-logos .logo-grid{grid-template-columns:repeat(6,1fr)}
+.about-logos .logos-t+.logo-grid+.logos-t+.logo-grid .lg{grid-column:span 2}
+
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.val{padding:24px 20px}
+.val .pico{margin-bottom:16px}
+.val h3{margin:0 0 6px;font-size:17px}
+.val p{margin:0;font-size:14px;line-height:1.6;color:#a9b8da}
+
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pct{display:flex;align-items:center;gap:14px;padding:18px 20px;min-width:0;transition:transform .25s,border-color .25s}
+a.pct:hover{transform:translateY(-3px)}
+.pct small{display:block;font-size:12.5px;color:var(--muted)}
+.pct b{display:block;font-size:15.5px;overflow-wrap:anywhere}
+.pnote{margin:18px 0 0;text-align:center;font-size:12.5px;color:#7d8db4}
+
+/* faixa de ajuda (mesma do site) com um respiro acima */
+.pginfo>.help{margin-top:60px}
+
+/* ---------- tablet e celular ---------- */
+@media(max-width:1100px){
+  .psteps{grid-template-columns:1fr;gap:18px;padding-top:6px}
+  .pstep{flex-direction:row;align-items:flex-start;padding:20px 18px 20px 22px}
+  .pstep .num{top:-12px;left:18px}
+  .pstep:not(:last-child)::after{top:auto;bottom:-19px;right:auto;left:40px;width:2px;height:20px;background:linear-gradient(180deg,#2a74dc,transparent)}
+  .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-logos .logo-grid{grid-template-columns:repeat(3,1fr)}
+  .about-logos .logos-t+.logo-grid+.logos-t+.logo-grid .lg{grid-column:auto}
+}
+@media(max-width:900px){
+  .duo,.about{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+  .about{padding:26px 22px;gap:24px}
+}
+@media(max-width:600px){
+  .info-hero{padding-top:36px}
+  .info-hero .lead{font-size:15.5px}
+  .info-sec{margin-top:40px}
+  .info-sec .sec h2{font-size:21px}
+  .vals{grid-template-columns:1fr}
+  .pcard{padding:22px 18px}
+  .faq-big summary{padding:15px 14px;font-size:15px}
+  .faq-big details p{padding:0 14px 16px}
+  .about-t h2{font-size:24px}
+  .about-logos{padding:16px 12px}
+  .about-logos .lg{--k:.78}
+  .pginfo>.help{margin-top:44px}
+}
+@media(prefers-reduced-motion:reduce){a.pct{transition:none}.faq-big summary::after{transition:none}}
+
+
+/* RODAPÉ — links "Como funciona" e "Sobre nós" (embaixo do texto da marca) */
+.ft-mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ft-mini a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid #2c4590;border-radius:99px;
+  background:linear-gradient(180deg,#0f1c46cc,#0a1230cc);box-shadow:inset 0 1px 0 #ffffff14;color:#cfe0ff;font-size:13px;font-weight:500;
+  transition:color .2s,border-color .2s,background .2s,transform .2s}
+.ft-mini a .ic{width:15px;height:15px;color:#7fd8ff}
+.ft-mini a:hover,.ft-mini a:focus-visible,.ft-mini a[aria-current="page"]{color:#fff;border-color:#4a9ceb;background:linear-gradient(135deg,#2a74dc33,#22d3ee1c);outline:none}
+.ft-mini a:hover{transform:translateY(-2px)}
+@media(max-width:1080px) and (min-width:641px){.ft-mini{margin-top:16px}}
+@media(max-width:640px){.ft-mini{justify-content:center;margin-top:18px}}
