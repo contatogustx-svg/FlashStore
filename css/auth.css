@@ -390,3 +390,109 @@ body[data-page="login"],body[data-page="register"]{background-color:#050914;back
   .acc-me .acc-verify{margin:16px 18px 0}
   .acc-me .acc-out{margin:18px 18px 22px}
 }
+
+
+/* ===================================================================
+   LOGIN E CADASTRO v3 — visual mais premium (computador e celular)
+   Mesmo azul do site, mesma linguagem do novo rodapé: vidro escuro,
+   borda em degradê, ícones em quadradinho e botões com brilho.
+   =================================================================== */
+/* fundo: só tons de azul (tirei o roxo) */
+.auth-bg::before{background:
+  radial-gradient(circle min(54vmax,640px) at 4% 6%,#2a74dc88,transparent 70%),
+  radial-gradient(circle min(44vmax,540px) at 100% 30%,#1fa0f066,transparent 70%),
+  radial-gradient(circle min(40vmax,480px) at 78% 66%,#1d63d85c,transparent 70%),
+  radial-gradient(circle min(36vmax,440px) at 18% 54%,#2a74dc3c,transparent 70%),
+  radial-gradient(circle min(42vmax,500px) at 42% 102%,#14a0e84e,transparent 70%)}
+
+/* topo */
+.auth-top .back-site{padding:10px 18px;border-radius:14px;border-color:#2c4590;
+  background:linear-gradient(180deg,#0f1c46cc,#0a1230cc);box-shadow:inset 0 1px 0 #ffffff14,0 10px 24px -12px #000}
+
+/* ---------- cartão do formulário ---------- */
+.auth-main .auth-col{position:relative;isolation:isolate}
+.auth-main .auth-col::before{content:"";position:absolute;z-index:-1;inset:-50px -40px;pointer-events:none;
+  background:radial-gradient(60% 46% at 50% 30%,#2a74dc33,transparent 72%)}
+.auth-main .auth-card{padding:30px 28px 26px;border:1px solid transparent;border-radius:28px;
+  background:
+    linear-gradient(165deg,#142764f4,#0b1636f6 48%,#08102af8) padding-box,
+    linear-gradient(160deg,#5aa9ffd0,#24418c 36%,#1c3270 64%,#4fc3ff90) border-box;
+  box-shadow:0 40px 90px -22px #000,0 0 80px -22px #2f7fe066,inset 0 1px 0 #ffffff22}
+.auth-main .auth-card::before{left:34px;right:34px;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,#b6d8ff,#22d3ee,transparent);box-shadow:0 0 18px #4fc3ff99}
+
+/* abas Entrar / Criar conta */
+.auth-main .auth-tabs{gap:5px;padding:5px;border-radius:17px;border-color:#22397a}
+.auth-main .auth-tabs a{padding:12px;border-radius:12px;font-size:14.5px}
+.auth-main .auth-tabs a.on{background:linear-gradient(135deg,#2a74dc,#4aa6f5);box-shadow:0 10px 22px -8px #2a74dcc0,inset 0 1px 0 #ffffff44}
+
+.auth-main .auth-head{gap:6px;margin:10px 0 4px}
+.auth-main .auth-head h1{font-size:28px;letter-spacing:-.6px}
+.auth-main .auth-head p{font-size:14.5px;color:#a9b8da}
+
+/* campos: ícone em quadradinho, foco com brilho azul */
+.auth-main .auth-card label{gap:8px;font-size:13px;font-weight:500;color:#c9d7f4}
+.auth-main .fld>.ic{left:9px;box-sizing:content-box;width:18px;height:18px;padding:8px;border-radius:11px;font-size:18px;
+  color:#7dc0ff;background:#10205a;border:1px solid #1f3a86;transition:background .2s,color .2s,border-color .2s}
+.auth-main .fld:focus-within>.ic{color:#fff;background:linear-gradient(135deg,#2a74dc,#4aa6f5);border-color:#4aa6f5}
+.auth-main .auth-card input{padding:16px 16px 16px 62px;border-radius:15px;border-color:#25418c;background:#050b1e}
+.auth-main .auth-card input:hover{border-color:#3a60c0}
+.auth-main .auth-card input:focus{border-color:#4aa6f5;box-shadow:inset 0 2px 6px #00000055,0 0 0 4px #2f7fe03d,0 0 24px -6px #4aa6f5aa}
+.auth-main .pw input{padding-right:54px}
+.auth-main .hint{color:#8394bb}
+
+/* botão principal */
+.auth-main .auth-card .buy{margin-top:6px;padding:16px;font-size:16px;font-weight:700;border-radius:15px;
+  background:linear-gradient(135deg,#2a74dc,#4aa6f5);box-shadow:0 18px 36px -12px #2a74dcd0,inset 0 1px 0 #ffffff48}
+.auth-main .auth-card .buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.auth-main .auth-card .buy:active{transform:scale(.99)}
+
+/* rodapé do cartão */
+.auth-main .auth-foot{margin-top:2px;padding-top:16px;border-top:1px solid #ffffff12;color:#a9b8da}
+.auth-main .linkbtn{color:#8fd0ff}
+.auth-main .auth-secure{justify-self:center;width:fit-content;padding:8px 16px;border:1px solid #1f3572;border-radius:99px;
+  background:#0a1330aa;color:#93a5d2}
+
+/* ---------- lateral (computador) ---------- */
+.auth-aside h2{font-size:clamp(36px,4.2vw,54px);line-height:1.06;letter-spacing:-1.4px}
+.auth-aside .lead{font-size:16.5px;color:#bccbea}
+.auth-aside .pill{padding:8px 16px;border-color:#3a5cb4;box-shadow:0 0 24px -8px #4aa6f5aa}
+
+/* vantagens: um painel único com divisórias */
+.auth-aside .feats{gap:0;margin-top:6px;overflow:hidden;border:1px solid transparent;border-radius:24px;
+  background:
+    linear-gradient(180deg,#0f1c46dd,#09112ee8) padding-box,
+    linear-gradient(160deg,#4a78d8b0,#1c2e60 46%,#2c6ad066) border-box;
+  box-shadow:0 26px 50px -24px #000d,inset 0 1px 0 #ffffff14}
+.auth-aside .feats li{padding:16px 20px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;transition:background .25s}
+.auth-aside .feats li+li{border-top:1px solid #ffffff10}
+.auth-aside .feats li:hover{transform:none;background:linear-gradient(90deg,#2a74dc22,transparent)}
+.auth-aside .feats b{font-size:15.5px}
+
+/* streamings e recargas: painel de vidro */
+.auth-aside .logos{padding:20px;gap:12px;border:1px solid transparent;border-radius:24px;
+  background:
+    linear-gradient(180deg,#0c173ddd,#08102ae8) padding-box,
+    linear-gradient(160deg,#4a78d880,#1c2e60 46%,#2c6ad044) border-box;
+  box-shadow:0 26px 50px -24px #000d,inset 0 1px 0 #ffffff12}
+
+/* ---------- celular e tablet ---------- */
+@media(max-width:900px){
+  .auth-main .auth-col::before{inset:-30px -20px}
+  .only-m{padding:16px;border:1px solid transparent;border-radius:22px;
+    background:
+      linear-gradient(180deg,#0c173de6,#08102af0) padding-box,
+      linear-gradient(160deg,#4a78d880,#1c2e60 46%,#2c6ad044) border-box}
+}
+@media(max-width:560px){
+  .auth-main .auth-card{padding:26px 18px 22px;border-radius:24px}
+  .auth-main .auth-card::before{left:26px;right:26px}
+  .auth-main .auth-head h1{font-size:25px}
+  .auth-main .fld>.ic{left:8px}
+  .auth-main .auth-card input{padding:16px 14px 16px 58px;font-size:16px}
+  .auth-main .auth-card .buy{padding:17px;font-size:16px}
+  .auth-main .auth-secure{font-size:11.5px;padding:7px 14px}
+}
+@media(max-width:380px){
+  .auth-main .auth-card{padding:22px 14px 18px}
+  .auth-main .auth-head h1{font-size:22px}
+}
