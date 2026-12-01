@@ -809,3 +809,9 @@
   }
   new MutationObserver(center).observe(box, { attributes: true, attributeFilter: ['class'], subtree: true });
 })();
+
+
+/* guarda as logos no aparelho (sw.js): recarregar a página não precisa baixar de novo */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+}
