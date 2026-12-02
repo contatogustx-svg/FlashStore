@@ -256,3 +256,110 @@ a.pct:hover{transform:translateY(-3px)}
   .pginfo .hchips li{width:100%;max-width:320px;justify-content:flex-start;font-size:13.5px}
   .pginfo .pstep:last-child .pico .ic{width:27px;height:27px}
 }
+
+
+/* ===================================================================
+   COMO FUNCIONA v4 — redesenho dos cartões, bordas e textos
+   (só a página "Como funciona": tudo com o prefixo .pginfo.cf)
+   =================================================================== */
+.pginfo.cf{--bd:linear-gradient(150deg,#7dbcff,#2d56b4 30%,#1b3478 62%,#4fc3ff)}
+
+/* ---------- abertura ---------- */
+.pginfo.cf .info-hero h1{font-size:clamp(38px,6vw,70px);font-weight:800;letter-spacing:-2px;text-shadow:0 8px 40px #2a74dc66}
+.pginfo.cf .info-hero .lead{max-width:680px;font-size:18px;line-height:1.7;color:#cbd8f4}
+.pginfo.cf .hchips li{border:1.5px solid #ffffff22;background:linear-gradient(180deg,#ffffff16,#ffffff06);font-size:14px;font-weight:600;color:#e6eeff;box-shadow:0 12px 26px -16px #000,inset 0 1px 0 #ffffff1a}
+
+/* ---------- títulos das seções com "etiqueta" em cima ---------- */
+.pginfo.cf .info-sec .sec-t>div::before{display:block;margin-bottom:4px;font-size:11.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#4fc3ff}
+.pginfo.cf .info-sec:nth-of-type(2) .sec-t>div::before{content:"Do pedido ao WhatsApp"}
+.pginfo.cf .info-sec:nth-of-type(3) .sec-t>div::before{content:"Entrega"}
+.pginfo.cf .info-sec:nth-of-type(4) .sec-t>div::before{content:"Dúvidas"}
+.pginfo.cf .info-sec .sec{padding-bottom:18px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#4fc3ff88,#2a74dc33 45%,transparent) 1}
+.pginfo.cf .info-sec .sec h2{font-size:30px;font-weight:800;letter-spacing:-.6px}
+.pginfo.cf .info-sec .sec p{font-size:15px;color:#a9bbe0}
+
+/* ---------- 5 passos: cartões novos ---------- */
+.pginfo.cf .psteps{gap:30px;padding-top:6px}
+.pginfo.cf .psteps::before{display:none}
+.pginfo.cf .pstep{--c:#3d8bff;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n i" "t t";align-items:center;align-content:start;gap:16px 12px;overflow:visible;padding:26px 22px 28px;border:1.5px solid transparent;border-radius:26px;
+  background:radial-gradient(120% 70% at 0 0,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%) padding-box,linear-gradient(180deg,#10204f,#081131) padding-box,linear-gradient(150deg,color-mix(in srgb,var(--c) 90%,#fff),#1d3678 36%,#152858 64%,color-mix(in srgb,var(--c) 75%,#000)) border-box;
+  box-shadow:0 30px 50px -28px #000,0 20px 44px -30px var(--c),inset 0 1px 0 #ffffff1f}
+.pginfo.cf .pstep:nth-child(2){--c:#38a7ff}.pginfo.cf .pstep:nth-child(3){--c:#22c1ee}.pginfo.cf .pstep:nth-child(4){--c:#5a8bf2}.pginfo.cf .pstep:nth-child(5){--c:#25d366}
+.pginfo.cf .pstep::before{content:"";position:absolute;left:22px;right:22px;top:0;bottom:auto;width:auto;height:3px;font-size:0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,#fff));box-shadow:0 0 16px var(--c);color:transparent;letter-spacing:0}
+.pginfo.cf .pstep .num{position:static;grid-area:n;display:block;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
+  font-size:54px;line-height:1;font-weight:800;font-style:italic;letter-spacing:-2px;
+  background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--c) 60%,transparent))}
+.pginfo.cf .pstep .num::before{content:"0"}
+.pginfo.cf .pstep .pico{grid-area:i;width:58px;height:58px;border-radius:18px;font-size:28px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));
+  box-shadow:0 16px 28px -10px var(--c),0 0 0 5px color-mix(in srgb,var(--c) 20%,transparent),inset 0 1px 0 #ffffff77}
+.pginfo.cf .pstep:last-child .pico{background:linear-gradient(160deg,#3ee27d,#1fbf5e 60%,#14a24c)}
+.pginfo.cf .pstep>div{grid-area:t}
+.pginfo.cf .pstep h3{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.2px;color:#fff}
+.pginfo.cf .pstep p{font-size:14.5px;line-height:1.7;color:#c3d0ee}
+.pginfo.cf .pstep:not(:last-child)::after{display:grid;place-items:center;content:"›";position:absolute;top:50%;right:-28px;left:auto;bottom:auto;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
+  font-size:20px;line-height:1;padding-bottom:2px;color:#9fe0ff;background:#0c1a46;border:1.5px solid #3a60c0;box-shadow:0 6px 14px -4px #000,0 0 14px -4px #2a74dc;opacity:1;z-index:3}
+@media(hover:hover){.pginfo.cf .pstep:hover{transform:translateY(-8px);box-shadow:0 36px 56px -26px #000,0 24px 54px -22px var(--c),inset 0 1px 0 #ffffff2a}}
+
+@media(max-width:1100px){
+  .pginfo.cf .psteps{gap:20px}
+  .pginfo.cf .pstep{grid-template-columns:auto 1fr auto;grid-template-areas:"i t n";align-items:start;gap:16px;padding:24px 20px 24px 18px}
+  .pginfo.cf .pstep .num{font-size:44px;align-self:center}
+  .pginfo.cf .pstep>div{align-self:center}
+  .pginfo.cf .pstep:not(:last-child)::after{content:"⌄";top:auto;bottom:-24px;right:auto;left:calc(50% - 13px);transform:none;font-size:16px;padding:0 0 4px}
+}
+
+/* ---------- cartões "O que muda": cabeçalho colorido e linhas em caixinha ---------- */
+.pginfo.cf .duo{gap:24px}
+.pginfo.cf .pcard{--c:#3d8bff;padding:0 26px 28px;border:1.5px solid transparent;border-radius:26px;
+  background:linear-gradient(180deg,#0f1d4a,#081131) padding-box,linear-gradient(150deg,color-mix(in srgb,var(--c) 90%,#fff),#1d3678 36%,#152858 64%,color-mix(in srgb,var(--c) 75%,#000)) border-box;
+  box-shadow:0 30px 50px -28px #000,0 20px 44px -30px var(--c),inset 0 1px 0 #ffffff1f}
+.pginfo.cf .pcard:nth-child(2){--c:#22b8f0}
+.pginfo.cf .pcard::before{left:0;right:0;top:0;height:3px;border-radius:0;background:linear-gradient(90deg,transparent,var(--c),transparent);box-shadow:0 0 18px var(--c)}
+.pginfo.cf .pcard::after{background:radial-gradient(circle,color-mix(in srgb,var(--c) 26%,transparent),transparent 68%)}
+.pginfo.cf .pc-h{margin:0 -26px 20px;padding:26px 26px 22px;border-bottom:1px solid #ffffff14;background:linear-gradient(110deg,color-mix(in srgb,var(--c) 26%,transparent),transparent 75%)}
+.pginfo.cf .pc-h .pico{width:62px;height:62px;border-radius:19px;font-size:30px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 70%,#000));
+  box-shadow:0 16px 28px -10px var(--c),0 0 0 5px color-mix(in srgb,var(--c) 20%,transparent),inset 0 1px 0 #ffffff77}
+.pginfo.cf .pc-h h3{font-size:23px;font-weight:800;letter-spacing:-.3px}
+.pginfo.cf .pc-h p{font-size:14px;color:#b4c4e6}
+.pginfo.cf .ptag{border-color:color-mix(in srgb,var(--c) 70%,transparent);color:#fff;background:color-mix(in srgb,var(--c) 28%,#0a1330);font-size:12px}
+.pginfo.cf .pcard:nth-child(2) .ptag{border-color:color-mix(in srgb,var(--c) 70%,transparent);color:#fff;background:color-mix(in srgb,var(--c) 28%,#0a1330)}
+.pginfo.cf .pc-l{gap:10px}
+.pginfo.cf .pc-l li{padding:14px 16px;border:1px solid #ffffff16;border-radius:15px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);font-size:15px;line-height:1.55;color:#dbe6ff;align-items:center;transition:border-color .25s,background .25s,transform .25s}
+.pginfo.cf .pc-l li:last-child{padding:14px 16px;border-bottom:1px solid #ffffff16}
+.pginfo.cf .pc-l .ic{width:26px;height:26px;padding:5px;margin:0}
+@media(hover:hover){.pginfo.cf .pc-l li:hover{border-color:color-mix(in srgb,var(--c) 65%,transparent);background:color-mix(in srgb,var(--c) 12%,#0a1330);transform:translateX(4px)}}
+
+/* ---------- perguntas ---------- */
+.pginfo.cf .faq-big{padding:18px;gap:14px;border:1.5px solid transparent;border-radius:28px;
+  background:linear-gradient(180deg,#0d1a44e8,#070f2af0) padding-box,var(--bd) border-box;box-shadow:0 30px 50px -28px #000,0 20px 50px -34px #2a74dc,inset 0 1px 0 #ffffff1a}
+.pginfo.cf .faq-big details{border:1.5px solid #2a4690;border-radius:20px;background:linear-gradient(180deg,#0c1840,#07102c)}
+.pginfo.cf .faq-big details[open]{border-color:#5b8cf0;background:linear-gradient(180deg,#132a66,#0a1638);box-shadow:0 18px 36px -20px #2a74dccc}
+.pginfo.cf .faq-big summary{padding:18px 18px;font-size:16px;font-weight:600;color:#f0f5ff}
+.pginfo.cf .faq-big summary::before{width:36px;height:36px;border-radius:12px;font-size:14.5px}
+.pginfo.cf .faq-big summary::after{width:32px;height:32px}
+.pginfo.cf .faq-big details p{padding:0 20px 20px 68px;font-size:15px;line-height:1.7;color:#c9d6f2}
+@media(hover:hover){.pginfo.cf .faq-big details:not([open]):hover{border-color:#4a7be0;transform:translateY(-2px)}}
+
+/* ---------- celular ---------- */
+@media(max-width:600px){
+  .pginfo.cf .info-hero h1{font-size:40px;letter-spacing:-1.4px}
+  .pginfo.cf .info-hero .lead{font-size:16px}
+  .pginfo.cf .info-sec .sec h2{font-size:25px}
+  .pginfo.cf .info-sec .sec p{font-size:14px}
+  .pginfo.cf .pstep{gap:14px;padding:22px 16px 22px 14px}
+  .pginfo.cf .pstep .pico{width:52px;height:52px;font-size:25px;border-radius:16px}
+  .pginfo.cf .pstep .num{font-size:38px}
+  .pginfo.cf .pstep h3{font-size:18px}
+  .pginfo.cf .pstep p{font-size:14px}
+  .pginfo.cf .pcard{padding:0 16px 22px}
+  .pginfo.cf .pc-h{margin:0 -16px 16px;padding:22px 16px 18px}
+  .pginfo.cf .pc-h .pico{width:54px;height:54px;font-size:26px}
+  .pginfo.cf .pc-h h3{font-size:21px}
+  .pginfo.cf .pc-l li{padding:12px 13px;font-size:14.5px}
+  .pginfo.cf .faq-big{padding:10px;gap:10px;border-radius:22px}
+  .pginfo.cf .faq-big summary{padding:15px 12px;font-size:15px}
+  .pginfo.cf .faq-big summary::before{width:30px;height:30px;font-size:13px}
+  .pginfo.cf .faq-big summary::after{width:28px;height:28px}
+  .pginfo.cf .faq-big details p{padding:0 14px 16px}
+}
+@media(prefers-reduced-motion:reduce){.pginfo.cf .pstep,.pginfo.cf .pc-l li{transition:none}}
