@@ -363,3 +363,93 @@ a.pct:hover{transform:translateY(-3px)}
   .pginfo.cf .faq-big details p{padding:0 14px 16px}
 }
 @media(prefers-reduced-motion:reduce){.pginfo.cf .pstep,.pginfo.cf .pc-l li{transition:none}}
+
+
+/* ===================================================================
+   COMO FUNCIONA v5 — luz girando nas bordas, separadores, "ou",
+   fundo do topo, faixa final e textos mais refinados
+   =================================================================== */
+/* ---------- topo: grade pontilhada ao fundo e título com degradê ---------- */
+.pginfo.cf .info-hero::after{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(1100px,100%);height:520px;transform:translateX(-50%);pointer-events:none;
+  background-image:radial-gradient(#7fb2ff55 1.2px,transparent 1.6px);background-size:26px 26px;
+  -webkit-mask:radial-gradient(60% 70% at 50% 35%,#000,transparent 75%);mask:radial-gradient(60% 70% at 50% 35%,#000,transparent 75%)}
+.pginfo.cf .info-hero h1{background:linear-gradient(180deg,#fff 30%,#bcd6ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 30px #2a74dc66)}
+.pginfo.cf .info-hero h1 .grad{background:linear-gradient(100deg,#4fc3ff,#7aa8ff 60%,#9fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- títulos das seções ---------- */
+.pginfo.cf .info-sec .sec h2{background:linear-gradient(180deg,#fff 40%,#b9d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pginfo.cf .info-sec .sec-t>div::before{display:flex;align-items:center;gap:10px}
+.pginfo.cf .info-sec .sec-t>div::after{content:none}
+
+/* ---------- passos ---------- */
+.pginfo.cf .pstep>div::before{content:"";display:block;height:1px;margin:2px 0 16px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 20%,transparent) 60%,transparent)}
+.pginfo.cf .pstep h3{font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.pginfo.cf .pstep p{font-size:14.8px;line-height:1.72;color:#cdd9f4}
+.pginfo.cf .pstep .num{font-size:58px}
+.pginfo.cf .pstep:not(:last-child)::after{animation:chev 2.4s ease-in-out infinite}
+@keyframes chev{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(3px)}}
+@media(max-width:1100px){
+  .pginfo.cf .pstep:not(:last-child)::after{animation:chevv 2.4s ease-in-out infinite}
+  .pginfo.cf .pstep .num{font-size:46px}
+  .pginfo.cf .pstep>div::before{margin-bottom:12px}
+}
+@keyframes chevv{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ---------- "ou" entre os dois cartões ---------- */
+@media(min-width:901px){
+  .pginfo.cf .duo{position:relative}
+  .pginfo.cf .duo::after{content:"ou";position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#2a74dc,#22b8f0);border:3px solid #060a14;box-shadow:0 10px 24px -6px #2a74dcd0,0 0 0 1px #4fc3ff66}
+}
+
+/* ---------- cartões "o que muda": mais acabamento ---------- */
+.pginfo.cf .pc-l li{position:relative;overflow:hidden;font-size:15.2px}
+.pginfo.cf .pc-l li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--c),transparent);opacity:.7;transition:width .25s,opacity .25s}
+@media(hover:hover){.pginfo.cf .pc-l li:hover::before{width:5px;opacity:1}}
+.pginfo.cf .pc-h h3{font-size:24px}
+.pginfo.cf .pc-h p{font-size:14.5px;line-height:1.5}
+
+/* luz azul que percorre a borda (só computador com mouse) */
+@media(min-width:1101px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pginfo.cf .pcard,.pginfo.cf .cta-band,.pginfo.cf .faq-big{animation:spin 11s linear infinite}
+  .pginfo.cf .pcard{background:
+      linear-gradient(180deg,#0f1d4a,#081131) padding-box,
+      conic-gradient(from var(--a),#0000 0 60%,color-mix(in srgb,var(--c) 85%,#fff) 80%,#fff 88%,#0000 96%) border-box,
+      linear-gradient(150deg,color-mix(in srgb,var(--c) 90%,#fff),#1d3678 36%,#152858 64%,color-mix(in srgb,var(--c) 75%,#000)) border-box}
+  .pginfo.cf .faq-big{background:
+      linear-gradient(180deg,#0d1a44e8,#070f2af0) padding-box,
+      conic-gradient(from var(--a),#0000 0 65%,#4fc3ff 82%,#fff 88%,#0000 96%) border-box,
+      var(--bd) border-box}
+}
+
+/* ---------- perguntas ---------- */
+.pginfo.cf .faq-big details{transition:border-color .25s,background .25s,box-shadow .25s,transform .25s}
+.pginfo.cf .faq-big summary{font-size:16.2px;letter-spacing:-.1px}
+.pginfo.cf .faq-big details[open] summary{padding-bottom:12px}
+.pginfo.cf .faq-big details p{font-size:15.2px;color:#d0dbf5}
+
+/* ---------- faixa final "Pronto para começar?" ---------- */
+.pginfo.cf .cfcta{margin-top:56px}
+.pginfo.cf .cta-band{--c:#3d8bff;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:30px 34px;border:1.5px solid transparent;border-radius:28px;
+  background:radial-gradient(70% 140% at 0 0,#2a74dc38,transparent 60%),radial-gradient(60% 120% at 100% 100%,#22b8f024,transparent 65%),linear-gradient(180deg,#10204f,#081131) padding-box,var(--bd) border-box;
+  box-shadow:0 30px 56px -28px #000,0 24px 60px -34px #2a74dc,inset 0 1px 0 #ffffff22}
+.pginfo.cf .cta-band .pico{width:68px;height:68px;border-radius:21px;font-size:32px;box-shadow:0 16px 30px -10px #2a74dcd0,0 0 0 6px #2a74dc22,inset 0 1px 0 #ffffff77}
+.pginfo.cf .cb-t h2{margin:0 0 6px;font-size:28px;font-weight:800;font-style:italic;letter-spacing:-.5px}
+.pginfo.cf .cb-t p{margin:0;font-size:15.5px;line-height:1.6;color:#c3d1f0}
+.pginfo.cf .cb-a{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media(max-width:900px){
+  .pginfo.cf .cta-band{grid-template-columns:auto 1fr;padding:26px 22px}
+  .pginfo.cf .cb-a{grid-column:1/-1;justify-content:stretch}
+  .pginfo.cf .cb-a>*{flex:1 1 200px;justify-content:center;text-align:center}
+}
+@media(max-width:600px){
+  .pginfo.cf .cfcta{margin-top:40px}
+  .pginfo.cf .cta-band{grid-template-columns:1fr;text-align:center;justify-items:center;gap:16px;padding:26px 18px;border-radius:24px}
+  .pginfo.cf .cta-band .pico{width:60px;height:60px;font-size:28px}
+  .pginfo.cf .cb-t h2{font-size:24px}
+  .pginfo.cf .cb-t p{font-size:14.5px}
+  .pginfo.cf .cb-a{width:100%}
+  .pginfo.cf .cb-a>*{flex:1 1 100%}
+  .pginfo.cf .pstep>div::before{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){.pginfo.cf .pstep::after{animation:none!important}.pginfo.cf .pc-l li::before,.pginfo.cf .faq-big details{transition:none}}
