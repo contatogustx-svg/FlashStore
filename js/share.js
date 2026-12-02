@@ -36,7 +36,7 @@
     more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6l7-4M8.5 13.4l7 4"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2 0 3.3 1 4.6 3l2 3.2c1.3 2 2.6 3 4.6 3H21M3 17h3.5c1.4 0 2.4-.5 3.3-1.5M21 7h-3.4c-1.4 0-2.4.5-3.3 1.5M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5"/></svg>'
   };
@@ -63,7 +63,8 @@
 
   function toast(msg) {
     var t = els.toast;
-    t.innerHTML = ICON.check + '<span>' + esc(msg) + '</span>'; t.classList.add('on');
+    t.innerHTML = ICON.check + '<span>' + esc(msg) + '</span>';
+    t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
   }
 
@@ -76,11 +77,30 @@
     });
   }
 
+  var CORES = ['#4fc3ff', '#2f7fe0', '#8bf0b4', '#ffffff', '#ffd76a', '#ff7ac6'];
+  function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+  function confete(el) {
+    if (!el || !els.root || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var k = 0; k < 16; k++) {
+      var p = document.createElement('i'), ang = (Math.PI * 2 * k) / 16 + Math.random() * 0.5, dist = 46 + Math.random() * 54;
+      p.className = 'shr-conf' + (k % 3 === 0 ? ' r' : '');
+      p.style.left = cx + 'px'; p.style.top = cy + 'px';
+      p.style.setProperty('--c', CORES[k % CORES.length]);
+      p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+      p.style.setProperty('--dy', Math.sin(ang) * dist - 12 + 'px');
+      p.style.setProperty('--rot', Math.round(Math.random() * 540 - 270) + 'deg');
+      els.root.appendChild(p);
+      (function (n) { setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 1000); })(p);
+    }
+  }
+
   function abrir(url) { var w = window.open(url, '_blank', 'noopener,noreferrer'); if (!w) location.href = url; }
 
   function copiado() {
     toast('Link copiado para a área de transferência.');
     var b = els.cp; if (!b) return;
+    vibra(14); confete(b);
     b.classList.add('ok'); b.innerHTML = ICON.check + '<span>Copiado</span>';
     clearTimeout(copiado._t); copiado._t = setTimeout(function () { b.classList.remove('ok'); b.innerHTML = ICON.copy + '<span>Copiar</span>'; }, 2200);
   }
@@ -89,7 +109,7 @@
     var t = currentText(), u = pageUrl();
     if (r.link) { copy(u).then(function () { copiado(); }, function () { toast('Não foi possível copiar. Copie o endereço do navegador.'); }); return; }
     if (r.copia) {
-      copy(t + '\n' + u).then(function () { toast('Texto copiado. Cole no Instagram.'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
+      copy(t + '\n' + u).then(function () { vibra(14); toast('Texto copiado. Cole no Instagram.'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
       setTimeout(function () { abrir('https://www.instagram.com/'); }, 700); return;
     }
     if (r.id === 'email') { location.href = r.url(t, u); return; }
@@ -99,12 +119,14 @@
   function setTexto(i) {
     var l = lista(); state.i = ((i % l.length) + l.length) % l.length;
     els.txt.value = l[state.i]; autosize();
+    els.txt.classList.remove('fx'); void els.txt.offsetWidth; els.txt.classList.add('fx');
     els.prev.textContent = pageUrl().replace(/^https?:\/\//, '');
   }
-  function autosize() { els.txt.style.height = 'auto'; els.txt.style.height = Math.min(els.txt.scrollHeight + 2, 200) + 'px'; els.ct.textContent = els.txt.value.length + '/' + els.txt.maxLength; }
+  function autosize() { els.txt.style.height = 'auto'; els.txt.style.height = Math.min(els.txt.scrollHeight + 2, 200) + 'px'; els.ct.textContent = els.txt.value.length + '/' + els.txt.maxLength; els.ct.classList.toggle('warn', els.txt.value.length > els.txt.maxLength * 0.9); }
 
   var lastFocus = null;
   function abrirModal() {
+    clearTimeout(fecharModal._t);
     lastFocus = document.activeElement;
     if (state.tab !== tab()) { state.tab = tab(); state.i = 0; }
     setTexto(state.i);
@@ -116,7 +138,7 @@
   function fecharModal() {
     els.root.classList.remove('on');
     document.documentElement.classList.remove('shr-lock');
-    setTimeout(function () { els.root.hidden = true; }, 260);
+    clearTimeout(fecharModal._t); fecharModal._t = setTimeout(function () { els.root.hidden = true; }, 420);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -150,7 +172,7 @@
     root.addEventListener('click', function (e) {
       if (e.target.closest('[data-x]')) { fecharModal(); return; }
       if (e.target.closest('[data-cp]')) { copy(pageUrl()).then(copiado, function () { toast('Não foi possível copiar. Copie o endereço do navegador.'); }); return; }
-      if (e.target.closest('.shr-sh')) { setTexto(state.i + 1); return; }
+      if (e.target.closest('.shr-sh')) { var sh = e.target.closest('.shr-sh'); sh.classList.add('spin'); setTimeout(function () { sh.classList.remove('spin'); }, 500); setTexto(state.i + 1); return; }
       var b = e.target.closest('.shr-n'); if (!b) return;
       var id = b.dataset.r;
       if (id === 'native') {
@@ -159,6 +181,37 @@
       onRede(REDES.filter(function (r) { return r.id === id; })[0]);
     });
     els.txt.addEventListener('input', autosize);
+
+    /* luz que acompanha o mouse ou o dedo nos ícones */
+    var grid = root.querySelector('.shr-grid');
+    function luz(e) {
+      var b = e.target.closest && e.target.closest('.shr-n'); if (!b) return;
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+    grid.addEventListener('pointermove', luz); grid.addEventListener('pointerdown', luz);
+
+    /* celular: arraste a janela para baixo para fechar */
+    var y0 = null, dy = 0, box = els.box;
+    function mobile() { return window.matchMedia && matchMedia('(max-width:600px)').matches; }
+    box.addEventListener('touchstart', function (e) {
+      if (!mobile() || box.scrollTop > 0 || e.target.closest('button,textarea') || e.touches.length !== 1) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0;
+    }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy <= 0) { dy = 0; box.style.transition = ''; box.style.transform = ''; return; }
+      if (e.cancelable) e.preventDefault();
+      box.style.transition = 'none'; box.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: false });
+    function soltar() {
+      if (y0 === null) return;
+      var fechar = dy > 110; y0 = null;
+      box.style.transition = ''; box.style.transform = '';
+      if (fechar) fecharModal();
+    }
+    box.addEventListener('touchend', soltar); box.addEventListener('touchcancel', soltar);
     document.addEventListener('keydown', function (e) {
       if (els.root.hidden) return;
       if (e.key === 'Escape') { fecharModal(); return; }
@@ -176,7 +229,8 @@
     /* botão flutuante */
     var fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'shr-fab'; fab.setAttribute('aria-label', 'Compartilhar a Flash Store');
-    fab.innerHTML = ICON.share + '<span>Compartilhar</span>';
+    fab.innerHTML = '<span class="shr-fab-ic">' + ICON.share + '</span><span class="shr-fab-tx">Compartilhar</span>' +
+      '<span class="shr-fab-fx" aria-hidden="true"></span><i class="shr-sp s1" aria-hidden="true"></i><i class="shr-sp s2" aria-hidden="true"></i><i class="shr-sp s3" aria-hidden="true"></i>';
     fab.addEventListener('click', abrirModal);
     document.body.appendChild(fab);
 
@@ -185,7 +239,7 @@
     if (mini) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'shr-ft-btn';
-      b.innerHTML = ICON.share + 'Compartilhar';
+      b.innerHTML = ICON.share + '<span>Compartilhar</span>';
       b.addEventListener('click', abrirModal);
       mini.appendChild(b);
     }
