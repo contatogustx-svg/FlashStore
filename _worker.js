@@ -175,6 +175,8 @@ async function handleWebhook({ request, env }) {
   }
 }
 
+const SITE_ROUTES = new Set(['/recargas', '/streamings', '/minha-conta', '/suporte']);
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
@@ -182,6 +184,21 @@ export default {
     if (pathname === '/api/status' && request.method === 'GET') return handleStatus({ request, env });
     if (pathname === '/api/webhook' && request.method === 'POST') return handleWebhook({ request, env });
     if (pathname.startsWith('/api/')) return json({ error: 'Não encontrado.' }, 404);
+    // rotas do site (mesma página, aba diferente): /recargas, /streamings, /minha-conta e /suporte
+    // abrem o index.html e o script mostra a aba certa; "/inicio" e barra no final voltam ao endereço limpo
+    const url = new URL(request.url);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      if (pathname === '/inicio') { url.pathname = '/'; return Response.redirect(url.toString(), 301); }
+      if (pathname.length > 1 && pathname.endsWith('/') && SITE_ROUTES.has(pathname.replace(/\/+$/, ''))) {
+        url.pathname = pathname.replace(/\/+$/, ''); return Response.redirect(url.toString(), 301);
+      }
+      if (SITE_ROUTES.has(pathname)) {
+        const page = await env.ASSETS.fetch(new Request(new URL('/', request.url), request));
+        const r = new Response(page.body, page);
+        r.headers.set('Cache-Control', 'no-cache');
+        return r;
+      }
+    }
     const res = await env.ASSETS.fetch(request); // site estático
     // imagens ficam 30 dias no cache do navegador (immutable: nem ao puxar a tela pra recarregar o celular baixa de novo)
     // (se trocar uma imagem mantendo o nome, mude o arquivo de nome ou use ?v=2 no html)
