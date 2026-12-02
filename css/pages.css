@@ -132,3 +132,80 @@ a.pct:hover{transform:translateY(-3px)}
 .ft-mini a:hover{transform:translateY(-2px)}
 @media(max-width:1080px) and (min-width:641px){.ft-mini{margin-top:16px}}
 @media(max-width:640px){.ft-mini{justify-content:center;margin-top:18px}}
+
+
+/* ===================================================================
+   COMO FUNCIONA v2 — passos em linha do tempo, cartões e perguntas
+   =================================================================== */
+/* ---------- 5 passos ---------- */
+.pginfo .psteps{counter-reset:st;position:relative}
+.pginfo .pstep{counter-increment:st;padding:34px 18px 24px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pginfo .pstep::before{content:counter(st,decimal-leading-zero);position:absolute;right:12px;bottom:8px;font-size:62px;line-height:1;font-weight:800;font-style:italic;letter-spacing:-3px;color:#ffffff0a;pointer-events:none}
+.pginfo .pstep>div{position:relative}
+.pginfo .pstep .pico{width:54px;height:54px;border-radius:17px;font-size:26px;box-shadow:0 14px 26px -10px #2a74dcc0,0 0 0 5px #2a74dc1c,inset 0 1px 0 #ffffff55}
+.pginfo .pstep:last-child .pico{background:linear-gradient(135deg,#128c4a,#25d366);box-shadow:0 14px 26px -10px #25d366aa,0 0 0 5px #25d3661c,inset 0 1px 0 #ffffff55}
+.pginfo .pstep h3{font-size:16.5px;margin:2px 0 8px}
+.pginfo .pstep p{font-size:13.5px;line-height:1.62;color:#aebddf}
+.pginfo .pstep .num{width:34px;height:34px;top:-17px;font-size:15px;font-weight:800;box-shadow:0 10px 20px -6px #22d3eed0,0 0 0 5px #060a14,0 0 0 6px #2a74dc66}
+@media(hover:hover){.pginfo .pstep:hover{transform:translateY(-6px);box-shadow:0 30px 54px -24px #000,0 0 36px -14px #2a74dcb0,inset 0 1px 0 #ffffff1c}}
+
+@media(min-width:1101px){
+  .pginfo .psteps{padding-top:18px}
+  .pginfo .psteps::before{content:"";position:absolute;left:6%;right:6%;top:19px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,#2a74dc00,#2a74dc 12%,#22d3ee 50%,#2a74dc 88%,#2a74dc00);box-shadow:0 0 14px #2a74dc99}
+  .pginfo .pstep:not(:last-child)::after{display:none}
+  .pginfo .pstep .num{top:-17px}
+}
+@media(max-width:1100px){
+  .pginfo .psteps{gap:22px;padding-top:12px}
+  .pginfo .pstep{padding:34px 18px 24px 20px;gap:16px}
+  .pginfo .pstep .num{top:-14px;left:20px;width:32px;height:32px}
+  .pginfo .pstep::before{font-size:56px;bottom:8px}
+  .pginfo .pstep:not(:last-child)::after{left:36px;bottom:-23px;height:22px;width:2px;opacity:1;background:linear-gradient(180deg,#2a74dc,#22d3ee00)}
+}
+
+/* ---------- o que muda em cada pedido ---------- */
+.pginfo .pcard{position:relative;overflow:hidden;padding:28px 26px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pginfo .pcard::before{content:"";position:absolute;left:12%;right:12%;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#0000,#4fc3ff,#0000);box-shadow:0 0 16px #4fc3ff}
+.pginfo .pcard::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#2a74dc2e,transparent 68%)}
+.pginfo .pcard>*{position:relative;z-index:1}
+.pginfo .pc-h{padding-bottom:18px;margin-bottom:6px;border-bottom:1px solid #ffffff12}
+.pginfo .pc-h .pico{width:58px;height:58px;font-size:28px;border-radius:18px;box-shadow:0 14px 26px -10px #2a74dcc0,0 0 0 5px #2a74dc1c,inset 0 1px 0 #ffffff55}
+.pginfo .pc-h h3{font-size:21px}
+.pginfo .pc-l{gap:0}
+.pginfo .pc-l li{padding:13px 0;border-bottom:1px dashed #ffffff12}
+.pginfo .pc-l li:last-child{border-bottom:0;padding-bottom:0}
+.pginfo .pc-l .ic{width:22px;height:22px;padding:4px;color:#fff;background:linear-gradient(135deg,#12a05a,#25d366);border:0;box-shadow:0 4px 12px #25d36655,inset 0 1px 0 #ffffff55;stroke-width:3.2}
+@media(hover:hover){.pginfo .pcard:hover{transform:translateY(-4px);box-shadow:0 30px 54px -24px #000,0 0 36px -14px #2a74dcb0,inset 0 1px 0 #ffffff1c}}
+
+/* ---------- perguntas frequentes ---------- */
+.pginfo .faq-big{counter-reset:q;padding:12px;gap:10px}
+.pginfo .faq-big details{counter-increment:q;position:relative;overflow:hidden;border-color:#22397a;border-radius:18px;background:linear-gradient(180deg,#0a1536,#07102b)}
+.pginfo .faq-big details[open]{border-color:#4a7be0;background:linear-gradient(180deg,#0e1c48,#08122e);box-shadow:0 14px 30px -18px #2a74dcaa}
+.pginfo .faq-big details[open]::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#4fc3ff,#2a74dc)}
+.pginfo .faq-big summary{gap:14px;padding:15px 16px}
+.pginfo .faq-big summary::before{content:counter(q);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:11px;font-size:13.5px;font-weight:700;color:#cfe3ff;
+  background:linear-gradient(135deg,#2a74dc55,#22d3ee22);border:1px solid #3a60c0}
+.pginfo .faq-big details[open] summary::before{color:#fff;background:linear-gradient(135deg,#2a74dc,#4fc3ff);border-color:transparent;box-shadow:0 8px 16px -6px #2a74dcc0}
+.pginfo .faq-big summary{flex-wrap:nowrap}
+.pginfo .faq-big summary::after{order:3;flex:none;width:30px;height:30px;margin:0 0 0 auto;border:1px solid #2c4590;border-radius:50%;transform:none;
+  background:#0c1a46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fd8ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s,background-color .3s}
+.pginfo .faq-big details[open] summary::after{transform:rotate(180deg);background-color:#1c3f94;border-color:#4a7be0}
+.pginfo .faq-big summary{display:flex}
+.pginfo .faq-big details p{padding:0 18px 18px 62px;animation:faqIn .3s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+@media(max-width:600px){
+  .pginfo .pstep{padding:32px 16px 22px 18px}
+  .pginfo .pstep .pico{width:48px;height:48px;font-size:23px;border-radius:15px}
+  .pginfo .pstep .num{left:18px}
+  .pginfo .pcard{padding:22px 16px}
+  .pginfo .pc-h .pico{width:50px;height:50px;font-size:24px}
+  .pginfo .pc-h h3{font-size:19px}
+  .pginfo .faq-big{padding:8px;gap:8px}
+  .pginfo .faq-big summary{gap:11px;padding:13px 12px;font-size:14.5px}
+  .pginfo .faq-big summary::before{width:28px;height:28px;border-radius:9px;font-size:12.5px}
+  .pginfo .faq-big summary::after{width:28px;height:28px}
+  .pginfo .faq-big details p{padding:0 14px 16px 14px}
+}
+@media(prefers-reduced-motion:reduce){.pginfo .pstep,.pginfo .pcard{transition:none}.pginfo .faq-big details p{animation:none}}
