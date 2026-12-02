@@ -209,3 +209,50 @@ a.pct:hover{transform:translateY(-3px)}
   .pginfo .faq-big details p{padding:0 14px 16px 14px}
 }
 @media(prefers-reduced-motion:reduce){.pginfo .pstep,.pginfo .pcard{transition:none}.pginfo .faq-big details p{animation:none}}
+
+
+/* ===================================================================
+   COMO FUNCIONA v3 — ícone do WhatsApp oficial, faixa de destaques,
+   etiquetas nos cartões e perguntas em 2 colunas
+   =================================================================== */
+/* ícone do WhatsApp igual ao oficial: verde com o desenho branco cheio */
+.pginfo .pico .ic.fill{fill:currentColor;stroke:none}
+.pginfo .pico.g,.pginfo .pstep:last-child .pico{background:linear-gradient(160deg,#3ee27d,#1fbf5e 60%,#14a24c);
+  box-shadow:0 14px 26px -10px #25d366b0,0 0 0 5px #25d3661f,inset 0 1px 0 #ffffff66}
+.pginfo .pstep:last-child .pico .ic{width:30px;height:30px}
+
+/* títulos de seção um pouco maiores */
+@media(min-width:761px){.pginfo .info-sec .sec h2{font-size:27px;letter-spacing:-.3px}}
+.pginfo .info-sec .sec-t .bub.sm{box-shadow:0 12px 24px -10px #2a74dcc0,0 0 0 5px #2a74dc1c,inset 0 1px 0 #ffffff55}
+
+/* faixa de destaques logo abaixo dos botões do topo */
+.pginfo .hchips{list-style:none;margin:30px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pginfo .hchips li{display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border:1px solid #ffffff1a;border-radius:999px;
+  background:linear-gradient(180deg,#ffffff10,#ffffff04);font-size:13.5px;font-weight:500;color:#d6e2ff;box-shadow:inset 0 1px 0 #ffffff12}
+.pginfo .hc{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#2a74dc,#4fc3ff);box-shadow:0 6px 14px -4px #2a74dcc0,inset 0 1px 0 #ffffff66}
+.pginfo .hc.g{background:linear-gradient(160deg,#3ee27d,#1fbf5e);box-shadow:0 6px 14px -4px #25d366aa,inset 0 1px 0 #ffffff66}
+.pginfo .hc .ic{width:16px;height:16px}
+.pginfo .hc .ic.fill{width:17px;height:17px;fill:currentColor;stroke:none}
+
+/* etiqueta no cabeçalho dos cartões "recarga" e "streaming" */
+.pginfo .ptag{margin-left:auto;align-self:flex-start;flex:none;padding:6px 12px;border:1px solid #4fc3ff55;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;
+  color:#bfe6ff;background:linear-gradient(180deg,#2a74dc2a,#2a74dc12)}
+.pginfo .pcard:nth-child(2) .ptag{border-color:#25d36655;color:#b6f5d0;background:linear-gradient(180deg,#25d3662a,#25d36612)}
+
+/* perguntas em duas colunas no computador */
+@media(min-width:1001px){
+  .pginfo .faq-big{grid-template-columns:1fr 1fr;align-items:start;padding:14px;gap:12px}
+}
+
+/* passos: linha de luz anda do 1 ao 5 ao abrir a página */
+@media(min-width:1101px) and (prefers-reduced-motion:no-preference){
+  .pginfo .psteps::before{background-size:200% 100%;animation:lineGlow 5s ease-in-out infinite alternate}
+}
+@keyframes lineGlow{from{background-position:0 0}to{background-position:100% 0}}
+
+@media(max-width:900px){.pginfo .ptag{display:none}}
+@media(max-width:600px){
+  .pginfo .hchips{margin-top:24px;gap:8px}
+  .pginfo .hchips li{width:100%;max-width:320px;justify-content:flex-start;font-size:13.5px}
+  .pginfo .pstep:last-child .pico .ic{width:27px;height:27px}
+}
