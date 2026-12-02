@@ -305,39 +305,71 @@
 
   render();
 
-  /* abas */
+  /* abas com rotas reais: /, /recargas, /streamings, /minha-conta, /suporte */
   var TABS = ['inicio', 'recargas', 'streamings', 'conta', 'suporte'];
+  var PATH = { inicio: '/', recargas: '/recargas', streamings: '/streamings', conta: '/minha-conta', suporte: '/suporte' };
+  var TITLE = { inicio: document.title, recargas: 'Recargas de Celular | Flash Store', streamings: 'Streamings | Flash Store', conta: 'Minha Conta | Flash Store', suporte: 'Suporte | Flash Store' };
   var panels = document.querySelectorAll('[data-tabs]');
   var navLinks = document.querySelectorAll('nav a');
+  var current = null;
 
-  function showTab(name, push) {
+  function pathTab() {
+    var p = location.pathname.replace(/\/index\.html$/, '/').replace(/(.)\/+$/, '$1');
+    for (var i = 0; i < TABS.length; i++) if (PATH[TABS[i]] === p) return TABS[i];
+    return null;
+  }
+  function hashTab() {
+    var h = location.hash.slice(1);
+    return TABS.indexOf(h) >= 0 ? h : null;
+  }
+  function linkTab(href) {
+    if (!href) return null;
+    if (href.charAt(0) === '#') return TABS.indexOf(href.slice(1)) >= 0 ? href.slice(1) : null;
+    for (var i = 0; i < TABS.length; i++) if (PATH[TABS[i]] === href) return TABS[i];
+    return null;
+  }
+
+  function showTab(name) {
     if (TABS.indexOf(name) < 0) name = 'inicio';
+    current = name;
     document.body.dataset.tab = name;
+    document.title = TITLE[name];
     panels.forEach(function (el) {
       el.hidden = el.dataset.tabs.split(' ').indexOf(name) < 0;
     });
     navLinks.forEach(function (a) {
-      var on = a.getAttribute('href') === '#' + name;
+      var on = linkTab(a.getAttribute('href')) === name;
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (push) history.replaceState(null, '', '#' + name);
     window.scrollTo(0, 0);
   }
 
+  /* troca de aba: muda o endereço sem recarregar a página (o botão voltar funciona) */
+  function go(name, replace) {
+    var url = PATH[name] + location.search;
+    if (name === current && location.pathname + location.search === url && !location.hash) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    try { history[replace ? 'replaceState' : 'pushState'](null, '', url); } catch (e) {}
+    showTab(name);
+  }
+
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
+    var a = e.target.closest('a[href]');
     if (!a) return;
-    if (a.hasAttribute('data-soon')) { e.preventDefault(); say('Em breve!'); return; }
-    var name = a.getAttribute('href').slice(1);
-    if (TABS.indexOf(name) >= 0) { e.preventDefault(); showTab(name, true); }
+    if (a.hasAttribute('data-soon') && a.getAttribute('href').charAt(0) === '#') { e.preventDefault(); say('Em breve!'); return; }
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self')) return;
+    var name = linkTab(a.getAttribute('href'));
+    if (name) { e.preventDefault(); go(name, false); }
   });
 
-  window.addEventListener('hashchange', function () {
-    showTab(location.hash.slice(1), false);
-  });
+  /* botão voltar/avançar do navegador */
+  window.addEventListener('popstate', function () { showTab(pathTab() || hashTab() || 'inicio'); });
+  /* endereço antigo com # (ex.: /#recargas) vira /recargas */
+  window.addEventListener('hashchange', function () { var t = hashTab(); if (t) go(t, true); });
 
-  showTab(location.hash.slice(1), false);
+  var first = pathTab() || 'inicio', legacy = hashTab();
+  if (legacy && first === 'inicio') { first = legacy; try { history.replaceState(null, '', PATH[legacy] + location.search); } catch (e) {} }
+  showTab(first);
 })();
 
 /* valores da recarga, efeito de entrada e barra ao rolar */
