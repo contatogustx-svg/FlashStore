@@ -6,20 +6,20 @@
   var NOME = 'Flash Store';
   var TEXTOS = {
     inicio: [
-      '⚡ Recarga de celular com desconto e streaming por um preço que cabe no bolso? Achei na Flash Store: paga no Pix e recebe no WhatsApp. Dá uma olhada! 👇',
-      '📱🍿 Recarga Vivo, Claro e TIM + Netflix, Disney+, Prime Video e mais, tudo num lugar só. Pix rápido e pedido direto no seu WhatsApp. Bora conferir? ⚡',
-      '🚀 Cansou de pagar caro? A Flash Store tem recargas e streamings com preço bom, Pix na hora e entrega no WhatsApp. Salva esse link! 👇',
-      '💙 Indicação do dia: Flash Store. Recarga e streaming sem complicação, paga no Pix e pronto. Passa pra frente! ⚡'
+      'Recarga de celular com desconto e streaming por um preço justo? Encontrei na Flash Store: você paga no Pix e recebe tudo pelo WhatsApp. Vale a visita.',
+      'Recargas Vivo, Claro e TIM, além de Netflix, Disney+, Prime Video e muito mais, tudo em um só lugar. Pagamento por Pix e atendimento direto no WhatsApp. Dá uma olhada.',
+      'Cansou de pagar caro em recarga e streaming? A Flash Store tem preços melhores, Pix na hora e entrega pelo WhatsApp. Guarda esse link.',
+      'Minha indicação de hoje: Flash Store. Recarga e streaming sem complicação, pagamento no Pix e atendimento rápido. Compartilhe com quem precisa.'
     ],
     recargas: [
-      '📱 Recarga Vivo, Claro ou TIM com desconto? Paga no Pix e cai direto no número. Olha essa aqui, a Flash Store! ⚡',
-      '🔋 Crédito acabando? Recarregue Vivo, Claro ou TIM na Flash Store: Pix rápido e o pedido chega no seu WhatsApp. 👇',
-      '⚡ Recarga de celular sem enrolação: escolhe o valor, paga no Pix e pronto. Confere na Flash Store! 💙'
+      'Precisa de recarga Vivo, Claro ou TIM com desconto? Na Flash Store você paga no Pix e o crédito cai direto no seu número.',
+      'Crédito acabando? Recarregue Vivo, Claro ou TIM na Flash Store: pagamento rápido no Pix e pedido acompanhado pelo WhatsApp.',
+      'Recarga sem enrolação: escolha o valor, pague no Pix e pronto. Confira na Flash Store.'
     ],
     streamings: [
-      '🍿 Netflix, Disney+, Prime Video, HBO Max, Spotify e Paramount+ por um precinho que cabe no bolso. Bora maratonar? 👇',
-      '🎬 Maratona liberada! Streamings na Flash Store: paga no Pix e recebe o acesso pelo WhatsApp. Confere! ⚡',
-      '🎧🍿 Filmes, séries e música sem pesar no bolso. Olha os planos de streaming da Flash Store! 💙'
+      'Netflix, Disney+, Prime Video, HBO Max, Spotify e Paramount+ por um preço que cabe no bolso. Pague no Pix e receba o acesso pelo WhatsApp.',
+      'Maratona liberada. Na Flash Store você assina seus streamings favoritos com Pix e recebe o acesso direto no WhatsApp.',
+      'Filmes, séries e música sem pesar no orçamento. Veja os planos de streaming da Flash Store.'
     ]
   };
   TEXTOS.conta = TEXTOS.inicio; TEXTOS.suporte = TEXTOS.inicio;
@@ -35,7 +35,9 @@
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg>',
     more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6l7-4M8.5 13.4l7 4"/></svg>',
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2 0 3.3 1 4.6 3l2 3.2c1.3 2 2.6 3 4.6 3H21M3 17h3.5c1.4 0 2.4-.5 3.3-1.5M21 7h-3.4c-1.4 0-2.4.5-3.3 1.5M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5"/></svg>'
   };
 
@@ -55,13 +57,13 @@
     { id: 'facebook', nome: 'Facebook', cor: '#1877f2', url: function (t, u) { return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '&quote=' + encodeURIComponent(t); } },
     { id: 'x', nome: 'X', cor: '#0b0b0f', url: function (t, u) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u); } },
     { id: 'instagram', nome: 'Instagram', cor: 'instagram', copia: true },
-    { id: 'email', nome: 'E-mail', cor: '#3b82f6', url: function (t, u) { return 'mailto:?subject=' + encodeURIComponent('Olha o que achei: ' + NOME) + '&body=' + encodeURIComponent(t + '\n\n' + u); } },
+    { id: 'email', nome: 'E-mail', cor: '#3b82f6', url: function (t, u) { return 'mailto:?subject=' + encodeURIComponent('Indicação: ' + NOME) + '&body=' + encodeURIComponent(t + '\n\n' + u); } },
     { id: 'link', nome: 'Copiar link', cor: '#2a74dc', link: true }
   ];
 
   function toast(msg) {
     var t = els.toast;
-    t.textContent = msg; t.classList.add('on');
+    t.innerHTML = ICON.check + '<span>' + esc(msg) + '</span>'; t.classList.add('on');
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
   }
 
@@ -76,11 +78,18 @@
 
   function abrir(url) { var w = window.open(url, '_blank', 'noopener,noreferrer'); if (!w) location.href = url; }
 
+  function copiado() {
+    toast('Link copiado para a área de transferência.');
+    var b = els.cp; if (!b) return;
+    b.classList.add('ok'); b.innerHTML = ICON.check + '<span>Copiado</span>';
+    clearTimeout(copiado._t); copiado._t = setTimeout(function () { b.classList.remove('ok'); b.innerHTML = ICON.copy + '<span>Copiar</span>'; }, 2200);
+  }
+
   function onRede(r) {
     var t = currentText(), u = pageUrl();
-    if (r.link) { copy(u).then(function () { toast('Link copiado! 🔗'); }, function () { toast('Não deu pra copiar. Copie o endereço do navegador.'); }); return; }
+    if (r.link) { copy(u).then(function () { copiado(); }, function () { toast('Não foi possível copiar. Copie o endereço do navegador.'); }); return; }
     if (r.copia) {
-      copy(t + '\n' + u).then(function () { toast('Texto copiado! Cole no Instagram 💬'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
+      copy(t + '\n' + u).then(function () { toast('Texto copiado. Cole no Instagram.'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
       setTimeout(function () { abrir('https://www.instagram.com/'); }, 700); return;
     }
     if (r.id === 'email') { location.href = r.url(t, u); return; }
@@ -92,7 +101,7 @@
     els.txt.value = l[state.i]; autosize();
     els.prev.textContent = pageUrl().replace(/^https?:\/\//, '');
   }
-  function autosize() { els.txt.style.height = 'auto'; els.txt.style.height = Math.min(els.txt.scrollHeight + 2, 190) + 'px'; }
+  function autosize() { els.txt.style.height = 'auto'; els.txt.style.height = Math.min(els.txt.scrollHeight + 2, 200) + 'px'; els.ct.textContent = els.txt.value.length + '/' + els.txt.maxLength; }
 
   var lastFocus = null;
   function abrirModal() {
@@ -102,7 +111,7 @@
     els.root.hidden = false;
     requestAnimationFrame(function () { els.root.classList.add('on'); autosize(); });
     document.documentElement.classList.add('shr-lock');
-    setTimeout(function () { els.close.focus(); }, 50);
+    setTimeout(function () { els.box.focus({ preventScroll: true }); }, 50);
   }
   function fecharModal() {
     els.root.classList.remove('on');
@@ -122,24 +131,25 @@
     root.className = 'shr'; root.hidden = true;
     root.innerHTML =
       '<div class="shr-bd" data-x></div>' +
-      '<div class="shr-box" role="dialog" aria-modal="true" aria-labelledby="shrT">' +
+      '<div class="shr-box" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="shrT">' +
         '<span class="shr-grip" aria-hidden="true"></span>' +
         '<button type="button" class="shr-close" aria-label="Fechar" data-x>' + ICON.close + '</button>' +
-        '<div class="shr-hd"><span class="shr-ic">' + ICON.share + '</span><div><h2 id="shrT">Compartilhe a Flash Store</h2><p>Conta pra quem vive pagando caro em recarga e streaming.</p></div></div>' +
-        '<label class="shr-lb" for="shrTxt">Seu texto <button type="button" class="shr-sh">' + ICON.shuffle + 'Outro texto</button></label>' +
-        '<textarea id="shrTxt" class="shr-tx" rows="3" maxlength="400"></textarea>' +
-        '<div class="shr-pv"><span class="shr-pi">' + ICON.link + '</span><span class="shr-pu"></span></div>' +
+        '<div class="shr-hd"><span class="shr-ic">' + ICON.share + '</span><div><h2 id="shrT">Compartilhe a Flash Store</h2><p>Indique para quem quer pagar menos em recargas e streamings.</p></div></div>' +
+        '<label class="shr-lb" for="shrTxt">Mensagem <button type="button" class="shr-sh">' + ICON.shuffle + 'Trocar texto</button></label>' +
+        '<div class="shr-card"><textarea id="shrTxt" class="shr-tx" rows="3" maxlength="400"></textarea><span class="shr-ct" aria-hidden="true"></span></div>' +
+        '<div class="shr-pv"><span class="shr-pi">' + ICON.link + '</span><span class="shr-pu"></span><button type="button" class="shr-cp" data-cp>' + ICON.copy + '<span>Copiar</span></button></div>' +
         '<div class="shr-grid">' + tiles + '</div>' +
-        '<p class="shr-ft">Você pode editar o texto antes de enviar.</p>' +
+        '<p class="shr-ft">Você pode editar a mensagem antes de enviar.</p>' +
         '<div class="shr-toast" role="status"></div>' +
       '</div>';
     document.body.appendChild(root);
 
-    els.root = root; els.txt = root.querySelector('.shr-tx'); els.prev = root.querySelector('.shr-pu');
-    els.close = root.querySelector('.shr-close'); els.toast = root.querySelector('.shr-toast');
+    els.root = root; els.box = root.querySelector('.shr-box'); els.txt = root.querySelector('.shr-tx'); els.prev = root.querySelector('.shr-pu');
+    els.close = root.querySelector('.shr-close'); els.ct = root.querySelector('.shr-ct'); els.cp = root.querySelector('.shr-cp'); els.toast = root.querySelector('.shr-toast');
 
     root.addEventListener('click', function (e) {
       if (e.target.closest('[data-x]')) { fecharModal(); return; }
+      if (e.target.closest('[data-cp]')) { copy(pageUrl()).then(copiado, function () { toast('Não foi possível copiar. Copie o endereço do navegador.'); }); return; }
       if (e.target.closest('.shr-sh')) { setTexto(state.i + 1); return; }
       var b = e.target.closest('.shr-n'); if (!b) return;
       var id = b.dataset.r;
