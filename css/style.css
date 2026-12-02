@@ -2462,3 +2462,53 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
     display:grid;place-items:center;border-radius:99px;border:2px solid #060a14;font-size:11.5px;font-weight:700;line-height:1;
     background:linear-gradient(180deg,#ff5a58,#d6403f);box-shadow:0 4px 10px #d6403f88}
 }
+
+
+/* ===================================================================
+   CATEGORIAS v13 — faixa "Tudo em um só lugar" + cartões de categoria
+   (computador, tablet e celular; só cores do azul do site)
+   =================================================================== */
+/* ---------- faixa "Tudo em um só lugar!" ---------- */
+.hero .tagline{position:relative;overflow:hidden;isolation:isolate;border:1px solid transparent;
+  background:linear-gradient(100deg,#10204f,#091433 55%,#070e26) padding-box,linear-gradient(100deg,#4f9cff80,#24418c55 40%,#1c327033 70%,#4fc3ff66) border-box;
+  box-shadow:0 18px 40px -22px #000,0 0 40px -18px #2a74dc66,inset 0 1px 0 #ffffff12}
+.hero .tagline::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#4fc3ff,#2a74dc);box-shadow:0 0 14px #4fc3ffaa}
+.hero .tagline::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,#2a74dc40,transparent 68%)}
+.hero .tagline h3{padding-left:6px}
+.hero .tagline p{gap:9px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #ffffff17;background:linear-gradient(180deg,#ffffff0f,#ffffff05);color:#dbe6ff;font-weight:500;box-shadow:inset 0 1px 0 #ffffff10;transition:transform .25s,border-color .25s,background .25s}
+.hero .tagline p:hover{transform:translateY(-2px);border-color:#4fc3ff66;background:linear-gradient(180deg,#2a74dc2a,#ffffff06)}
+.hero .tagline .ic{box-sizing:content-box;width:14px;height:14px;padding:5px;border-radius:50%;color:#fff;stroke-width:3.2;background:linear-gradient(135deg,#2a74dc,#4fc3ff);box-shadow:0 4px 12px #2c8bff66,inset 0 1px 0 #ffffff66}
+
+/* ---------- cartões pequenos (Games, Presentes, Segurança, Entrega) ---------- */
+.wrap .cats a:not(.feat){background:radial-gradient(120% 100% at 0 0,color-mix(in srgb,var(--c) 17%,transparent),transparent 62%),linear-gradient(180deg,#101c40,#0a1330);
+  border-color:color-mix(in srgb,var(--c) 34%,#1e2c52);box-shadow:inset 0 1px 0 #ffffff12,0 14px 30px -16px #000c}
+.wrap .cats a:not(.feat):hover{border-color:color-mix(in srgb,var(--c) 75%,#fff 8%);box-shadow:inset 0 1px 0 #ffffff1a,0 18px 36px -14px #000d,0 0 30px -12px var(--c)}
+.wrap .cats .bub{box-shadow:inset 0 1px 0 #ffffff66,0 0 0 4px color-mix(in srgb,var(--c) 16%,transparent),0 12px 24px -8px color-mix(in srgb,var(--c) 70%,transparent)}
+.wrap .cats .ct small{color:#9db0dc}
+.wrap .cats .tag{border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 16%,#0a1330);color:color-mix(in srgb,var(--c) 40%,#fff);letter-spacing:.8px}
+
+/* ---------- cartões grandes (Recargas e Streamings): borda com luz ---------- */
+.wrap .cats a.feat::before{left:0;right:0;top:0;height:auto;bottom:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:1;
+  background:conic-gradient(from var(--a,0deg),#0000 0 62%,color-mix(in srgb,var(--c) 85%,#fff) 80%,#ffffff 88%,#0000 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+@media(prefers-reduced-motion:no-preference){.wrap .cats a.feat::before{animation:spin 8s linear infinite}}
+.wrap .cats a.feat .go{width:46px;height:46px;border-color:color-mix(in srgb,var(--c) 55%,#fff 0%);background:color-mix(in srgb,var(--c) 22%,#0a1330);color:#fff;box-shadow:0 8px 20px -6px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 #ffffff33}
+.wrap .cats a.feat:hover .go{background:linear-gradient(135deg,var(--c),#4fc3ff);transform:translateX(5px)}
+.wrap .cats a.feat .mini i{border-radius:11px;background:linear-gradient(180deg,#ffffff16,#ffffff08);border-color:#ffffff22}
+
+/* ---------- celular ---------- */
+@media(max-width:560px){
+  .hero .tagline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;padding:18px 12px 16px;text-align:center}
+  .hero .tagline::before{top:0;bottom:auto;left:50%;transform:translateX(-50%);width:64px;height:3px;border-radius:0 0 4px 4px}
+  .hero .tagline h3{grid-column:1/-1;width:auto;padding:4px 0 2px;font-size:23px}
+  .hero .tagline p{flex-direction:column;justify-content:center;align-self:stretch;gap:8px;padding:10px 4px 11px;border-radius:16px;font-size:12px;line-height:1.25;text-align:center}
+  .hero .tagline .ic{width:16px;height:16px;padding:6px}
+  .wrap .cats a:not(.feat){flex-direction:column;align-items:flex-start;gap:12px;padding:16px 14px 16px;min-height:124px}
+  .wrap .cats a[data-soon]{padding-bottom:16px}
+  .wrap .cats a:not(.feat) .bub{width:46px;height:46px;font-size:22px;border-radius:15px}
+  .wrap .cats a:not(.feat) .ct b{font-size:14px}
+  .wrap .cats a:not(.feat) .ct small{font-size:11.5px;line-height:1.35}
+  .wrap .cats .tag{display:block;top:12px;bottom:auto;right:10px;font-size:8px;padding:2px 7px}
+  .wrap .cats a.feat .mini i{height:34px}
+}
+@media(prefers-reduced-motion:reduce){.hero .tagline p{transition:none}}
