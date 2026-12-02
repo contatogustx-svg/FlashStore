@@ -121,6 +121,7 @@
     els.txt.value = l[state.i]; autosize();
     els.txt.classList.remove('fx'); void els.txt.offsetWidth; els.txt.classList.add('fx');
     els.prev.textContent = pageUrl().replace(/^https?:\/\//, '');
+    els.title.textContent = (document.title || NOME).trim();
   }
   function autosize() { els.txt.style.height = 'auto'; els.txt.style.height = Math.min(els.txt.scrollHeight + 2, 200) + 'px'; els.ct.textContent = els.txt.value.length + '/' + els.txt.maxLength; els.ct.classList.toggle('warn', els.txt.value.length > els.txt.maxLength * 0.9); }
 
@@ -154,12 +155,15 @@
     root.innerHTML =
       '<div class="shr-bd" data-x></div>' +
       '<div class="shr-box" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="shrT">' +
+        '<div class="shr-fx" aria-hidden="true"></div>' +
         '<span class="shr-grip" aria-hidden="true"></span>' +
         '<button type="button" class="shr-close" aria-label="Fechar" data-x>' + ICON.close + '</button>' +
         '<div class="shr-hd"><span class="shr-ic">' + ICON.share + '</span><div><h2 id="shrT">Compartilhe a Flash Store</h2><p>Indique para quem quer pagar menos em recargas e streamings.</p></div></div>' +
         '<label class="shr-lb" for="shrTxt">Mensagem <button type="button" class="shr-sh">' + ICON.shuffle + 'Trocar texto</button></label>' +
         '<div class="shr-card"><textarea id="shrTxt" class="shr-tx" rows="3" maxlength="400"></textarea><span class="shr-ct" aria-hidden="true"></span></div>' +
-        '<div class="shr-pv"><span class="shr-pi">' + ICON.link + '</span><span class="shr-pu"></span><button type="button" class="shr-cp" data-cp>' + ICON.copy + '<span>Copiar</span></button></div>' +
+        '<div class="shr-pv"><div class="shr-pm"><img src="/img/og-image.jpg?v=3" alt="" width="1200" height="630" decoding="async"><span class="shr-pg">Prévia</span></div>' +
+          '<div class="shr-pb"><strong class="shr-pt"></strong><div class="shr-pr"><span class="shr-pu"></span><button type="button" class="shr-cp" data-cp>' + ICON.copy + '<span>Copiar</span></button></div></div></div>' +
+        '<div class="shr-sep">Enviar por</div>' +
         '<div class="shr-grid">' + tiles + '</div>' +
         '<p class="shr-ft">Você pode editar a mensagem antes de enviar.</p>' +
         '<div class="shr-toast" role="status"></div>' +
@@ -167,7 +171,15 @@
     document.body.appendChild(root);
 
     els.root = root; els.box = root.querySelector('.shr-box'); els.txt = root.querySelector('.shr-tx'); els.prev = root.querySelector('.shr-pu');
-    els.close = root.querySelector('.shr-close'); els.ct = root.querySelector('.shr-ct'); els.cp = root.querySelector('.shr-cp'); els.toast = root.querySelector('.shr-toast');
+    els.close = root.querySelector('.shr-close'); els.ct = root.querySelector('.shr-ct'); els.cp = root.querySelector('.shr-cp'); els.toast = root.querySelector('.shr-toast'); els.title = root.querySelector('.shr-pt');
+
+    /* partículas de luz no fundo */
+    var fx = root.querySelector('.shr-fx'), pts = '';
+    for (var q = 0; q < 14; q++) {
+      pts += '<i style="--x:' + (4 + Math.round(Math.random() * 92)) + '%;--s:' + (2 + Math.round(Math.random() * 3)) + 'px;--t:' + (7 + Math.round(Math.random() * 7)) + 's;--d:-' + Math.round(Math.random() * 10) + 's;--dx:' + (Math.round(Math.random() * 50) - 25) + 'px"></i>';
+    }
+    fx.innerHTML = pts;
+    var im = root.querySelector('.shr-pm img'); im.addEventListener('error', function () { im.style.display = 'none'; });
 
     root.addEventListener('click', function (e) {
       if (e.target.closest('[data-x]')) { fecharModal(); return; }
