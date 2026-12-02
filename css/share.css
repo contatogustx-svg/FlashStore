@@ -297,6 +297,31 @@ html.shr-lock{overflow:hidden}
 @keyframes shr-wa{0%,100%{box-shadow:inset 0 0 0 0 #25d36600}50%{box-shadow:inset 0 0 24px 1px #25d36640}}
 @keyframes shr-conf{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.35)}}
 
+/* =========================================================
+   CELULAR / TOQUE: só animações leves (evita a janela piscar)
+   ========================================================= */
+@keyframes shr-ring-m{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media(max-width:600px),(pointer:coarse){
+  .shr-bd{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(70% 60% at 50% 40%,#0a1840f2,#02050dfa)}
+  .shr-bd::before,.shr-bd::after{display:none}
+  .shr-box{animation:none;--shr-a:200deg}
+  .shr-fx,.shr-ic::before{display:none}
+  .shr-hd h2{animation:none;background:none;-webkit-text-fill-color:#fff;color:#fff}
+  .shr-pm::after,.shr-t-whatsapp::after,.shr-pv::before{animation:none}
+  .shr-tx.fx{animation:shr-up .35s ease}
+  .shr-fab{animation:shr-float 3.8s ease-in-out infinite;background-size:100% 100%}
+  .shr-fab-fx::before{animation-duration:6s}
+  .shr-fab::before,.shr-fab::after{inset:-1px;animation-name:shr-ring-m}
+}
+@media(hover:none){
+  .shr-n:hover{transform:none;box-shadow:none;background:linear-gradient(180deg,color-mix(in srgb,var(--b,#2f7fe0) 17%,transparent),#ffffff05)}
+  .shr-n:hover::before{opacity:0}
+  .shr-n:hover .shr-i{animation:none}
+  .shr-fab:hover{transform:none;filter:none}
+  .shr-n:active{transform:scale(.94)}
+  .shr-fab:active{transform:scale(.94)}
+}
+
 @media(prefers-reduced-motion:reduce){
   .shr-fab,.shr-fab::before,.shr-fab::after,.shr-fab-fx::before,.shr-sp,.shr-fab-ic circle,.shr-ic circle,.shr-ic,.shr-ic::before,
   .shr-hd h2,.shr-box,.shr-bd::before,.shr-bd::after,.shr-pm::after,.shr-t-whatsapp::after,.shr-conf{animation:none!important}
