@@ -1,0 +1,186 @@
+/* Flash Store – compartilhar nas redes sociais (WhatsApp, Telegram, Facebook, X, Instagram, e-mail, copiar link)
+   Se quiser mudar os textos criativos, edite a lista TEXTOS logo abaixo. */
+(function () {
+  'use strict';
+
+  var NOME = 'Flash Store';
+  var TEXTOS = {
+    inicio: [
+      '⚡ Recarga de celular com desconto e streaming por um preço que cabe no bolso? Achei na Flash Store: paga no Pix e recebe no WhatsApp. Dá uma olhada! 👇',
+      '📱🍿 Recarga Vivo, Claro e TIM + Netflix, Disney+, Prime Video e mais, tudo num lugar só. Pix rápido e pedido direto no seu WhatsApp. Bora conferir? ⚡',
+      '🚀 Cansou de pagar caro? A Flash Store tem recargas e streamings com preço bom, Pix na hora e entrega no WhatsApp. Salva esse link! 👇',
+      '💙 Indicação do dia: Flash Store. Recarga e streaming sem complicação, paga no Pix e pronto. Passa pra frente! ⚡'
+    ],
+    recargas: [
+      '📱 Recarga Vivo, Claro ou TIM com desconto? Paga no Pix e cai direto no número. Olha essa aqui, a Flash Store! ⚡',
+      '🔋 Crédito acabando? Recarregue Vivo, Claro ou TIM na Flash Store: Pix rápido e o pedido chega no seu WhatsApp. 👇',
+      '⚡ Recarga de celular sem enrolação: escolhe o valor, paga no Pix e pronto. Confere na Flash Store! 💙'
+    ],
+    streamings: [
+      '🍿 Netflix, Disney+, Prime Video, HBO Max, Spotify e Paramount+ por um precinho que cabe no bolso. Bora maratonar? 👇',
+      '🎬 Maratona liberada! Streamings na Flash Store: paga no Pix e recebe o acesso pelo WhatsApp. Confere! ⚡',
+      '🎧🍿 Filmes, séries e música sem pesar no bolso. Olha os planos de streaming da Flash Store! 💙'
+    ]
+  };
+  TEXTOS.conta = TEXTOS.inicio; TEXTOS.suporte = TEXTOS.inicio;
+
+  /* logos das redes (desenhos simples, cores oficiais de cada marca) */
+  var ICON = {
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.95.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.15-2.4-.15-2.5 0-4.1 1.5-4.1 4.2v2.65H7.6v3.3h2.8V22h3.1z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>',
+    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6l7-4M8.5 13.4l7 4"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2 0 3.3 1 4.6 3l2 3.2c1.3 2 2.6 3 4.6 3H21M3 17h3.5c1.4 0 2.4-.5 3.3-1.5M21 7h-3.4c-1.4 0-2.4.5-3.3 1.5M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5"/></svg>'
+  };
+
+  var state = { i: 0, tab: 'inicio' };
+  var els = {};
+
+  function tab() { return (document.body && document.body.dataset.tab) || 'inicio'; }
+  function lista() { return TEXTOS[tab()] || TEXTOS.inicio; }
+  function pageUrl() { return location.origin + location.pathname.replace(/\/index\.html$/, '/'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function currentText() { return els.txt ? els.txt.value.trim() : lista()[0]; }
+
+  var REDES = [
+    { id: 'whatsapp', nome: 'WhatsApp', cor: '#25d366', url: function (t, u) { return 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + u); } },
+    { id: 'telegram', nome: 'Telegram', cor: '#229ed9', url: function (t, u) { return 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t); } },
+    { id: 'facebook', nome: 'Facebook', cor: '#1877f2', url: function (t, u) { return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '&quote=' + encodeURIComponent(t); } },
+    { id: 'x', nome: 'X', cor: '#0b0b0f', url: function (t, u) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u); } },
+    { id: 'instagram', nome: 'Instagram', cor: 'instagram', copia: true },
+    { id: 'email', nome: 'E-mail', cor: '#3b82f6', url: function (t, u) { return 'mailto:?subject=' + encodeURIComponent('Olha o que achei: ' + NOME) + '&body=' + encodeURIComponent(t + '\n\n' + u); } },
+    { id: 'link', nome: 'Copiar link', cor: '#2a74dc', link: true }
+  ];
+
+  function toast(msg) {
+    var t = els.toast;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function copy(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(texto);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea'); ta.value = texto; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); } document.body.removeChild(ta);
+    });
+  }
+
+  function abrir(url) { var w = window.open(url, '_blank', 'noopener,noreferrer'); if (!w) location.href = url; }
+
+  function onRede(r) {
+    var t = currentText(), u = pageUrl();
+    if (r.link) { copy(u).then(function () { toast('Link copiado! 🔗'); }, function () { toast('Não deu pra copiar. Copie o endereço do navegador.'); }); return; }
+    if (r.copia) {
+      copy(t + '\n' + u).then(function () { toast('Texto copiado! Cole no Instagram 💬'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
+      setTimeout(function () { abrir('https://www.instagram.com/'); }, 700); return;
+    }
+    if (r.id === 'email') { location.href = r.url(t, u); return; }
+    abrir(r.url(t, u));
+  }
+
+  function setTexto(i) {
+    var l = lista(); state.i = ((i % l.length) + l.length) % l.length;
+    els.txt.value = l[state.i]; autosize();
+    els.prev.textContent = pageUrl().replace(/^https?:\/\//, '');
+  }
+  function autosize() { els.txt.style.height = 'auto'; els.txt.style.height = Math.min(els.txt.scrollHeight + 2, 190) + 'px'; }
+
+  var lastFocus = null;
+  function abrirModal() {
+    lastFocus = document.activeElement;
+    if (state.tab !== tab()) { state.tab = tab(); state.i = 0; }
+    setTexto(state.i);
+    els.root.hidden = false;
+    requestAnimationFrame(function () { els.root.classList.add('on'); autosize(); });
+    document.documentElement.classList.add('shr-lock');
+    setTimeout(function () { els.close.focus(); }, 50);
+  }
+  function fecharModal() {
+    els.root.classList.remove('on');
+    document.documentElement.classList.remove('shr-lock');
+    setTimeout(function () { els.root.hidden = true; }, 260);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function build() {
+    var tiles = REDES.map(function (r) {
+      var st = r.cor === 'instagram' ? '' : ' style="--b:' + r.cor + '"';
+      return '<button type="button" class="shr-n shr-t-' + r.id + '"' + st + ' data-r="' + r.id + '"><span class="shr-i">' + ICON[r.id] + '</span><span class="shr-l">' + r.nome + '</span></button>';
+    }).join('');
+    if (navigator.share) tiles += '<button type="button" class="shr-n shr-t-more" style="--b:#3b4a78" data-r="native"><span class="shr-i">' + ICON.more + '</span><span class="shr-l">Mais opções</span></button>';
+
+    var root = document.createElement('div');
+    root.className = 'shr'; root.hidden = true;
+    root.innerHTML =
+      '<div class="shr-bd" data-x></div>' +
+      '<div class="shr-box" role="dialog" aria-modal="true" aria-labelledby="shrT">' +
+        '<span class="shr-grip" aria-hidden="true"></span>' +
+        '<button type="button" class="shr-close" aria-label="Fechar" data-x>' + ICON.close + '</button>' +
+        '<div class="shr-hd"><span class="shr-ic">' + ICON.share + '</span><div><h2 id="shrT">Compartilhe a Flash Store</h2><p>Conta pra quem vive pagando caro em recarga e streaming.</p></div></div>' +
+        '<label class="shr-lb" for="shrTxt">Seu texto <button type="button" class="shr-sh">' + ICON.shuffle + 'Outro texto</button></label>' +
+        '<textarea id="shrTxt" class="shr-tx" rows="3" maxlength="400"></textarea>' +
+        '<div class="shr-pv"><span class="shr-pi">' + ICON.link + '</span><span class="shr-pu"></span></div>' +
+        '<div class="shr-grid">' + tiles + '</div>' +
+        '<p class="shr-ft">Você pode editar o texto antes de enviar.</p>' +
+        '<div class="shr-toast" role="status"></div>' +
+      '</div>';
+    document.body.appendChild(root);
+
+    els.root = root; els.txt = root.querySelector('.shr-tx'); els.prev = root.querySelector('.shr-pu');
+    els.close = root.querySelector('.shr-close'); els.toast = root.querySelector('.shr-toast');
+
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-x]')) { fecharModal(); return; }
+      if (e.target.closest('.shr-sh')) { setTexto(state.i + 1); return; }
+      var b = e.target.closest('.shr-n'); if (!b) return;
+      var id = b.dataset.r;
+      if (id === 'native') {
+        navigator.share({ title: NOME, text: currentText(), url: pageUrl() }).catch(function () {}); return;
+      }
+      onRede(REDES.filter(function (r) { return r.id === id; })[0]);
+    });
+    els.txt.addEventListener('input', autosize);
+    document.addEventListener('keydown', function (e) {
+      if (els.root.hidden) return;
+      if (e.key === 'Escape') { fecharModal(); return; }
+      if (e.key === 'Tab') {
+        var f = [].slice.call(els.root.querySelectorAll('button,textarea')).filter(function (x) { return !x.disabled && x.offsetParent !== null; });
+        if (!f.length) return;
+        var a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
+  }
+
+  function botoes() {
+    /* botão flutuante */
+    var fab = document.createElement('button');
+    fab.type = 'button'; fab.className = 'shr-fab'; fab.setAttribute('aria-label', 'Compartilhar a Flash Store');
+    fab.innerHTML = ICON.share + '<span>Compartilhar</span>';
+    fab.addEventListener('click', abrirModal);
+    document.body.appendChild(fab);
+
+    /* pílula no rodapé (ao lado de "Como funciona" e "Sobre nós") */
+    var mini = document.querySelector('.ft-mini');
+    if (mini) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'shr-ft-btn';
+      b.innerHTML = ICON.share + 'Compartilhar';
+      b.addEventListener('click', abrirModal);
+      mini.appendChild(b);
+    }
+  }
+
+  function init() { build(); botoes(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
