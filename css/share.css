@@ -186,8 +186,8 @@ html.shr-lock{overflow:hidden}
 .shr-n:hover .shr-l{color:#fff}
 .shr-t-instagram{--b:#d6249f}
 .shr-t-instagram .shr-i{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 12px 22px -8px #d6249f,inset 0 1px 0 #ffffff55}
-.shr-n[data-r="x"]{--b:#8f9bb5}
-.shr-n[data-r="x"] .shr-i{border:1px solid #ffffff33;background:linear-gradient(145deg,#1c1c26,#050507);box-shadow:0 12px 22px -10px #8f9bb5,inset 0 1px 0 #ffffff33}
+.shr-n[data-r="x"]{--b:#d5deef!important}
+.shr-n[data-r="x"] .shr-i{border:1px solid #ffffff59;background:linear-gradient(145deg,#2a2a36,#050507);box-shadow:0 0 18px -2px #d5deef66,0 12px 22px -10px #d5deef,inset 0 1px 0 #ffffff55}
 
 .shr-ft{margin:22px 0 0;padding-top:16px;border-top:1px solid #ffffff12;text-align:center;font-size:12px;color:#7b8fbb}
 
@@ -237,6 +237,7 @@ html.shr-lock{overflow:hidden}
   background:radial-gradient(90% 90% at 50% 100%,#ffffff2e,transparent 72%);
   background:radial-gradient(90% 90% at 50% 100%,color-mix(in srgb,var(--b,#2f7fe0) 48%,transparent),transparent 72%);
   animation:shr-glow-n 3s ease-in-out infinite;animation-delay:calc(.9s + var(--i,0) * .28s)}
+.shr-n[data-r="x"]::after{background:radial-gradient(90% 90% at 50% 100%,#ffffff40,transparent 72%);background:radial-gradient(90% 90% at 50% 100%,color-mix(in srgb,var(--b) 62%,transparent),transparent 72%)}
 @keyframes shr-glow-n{0%,100%{opacity:0}50%{opacity:1}}
 
 /* =========================================================
