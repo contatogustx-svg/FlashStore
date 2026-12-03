@@ -241,10 +241,23 @@
     /* botão flutuante */
     var fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'shr-fab'; fab.setAttribute('aria-label', 'Compartilhar a Flash Store');
-    fab.innerHTML = '<span class="shr-fab-ic">' + ICON.share + '</span><span class="shr-fab-tx">Compartilhar</span>' +
-      '<span class="shr-fab-fx" aria-hidden="true"></span><i class="shr-sp s1" aria-hidden="true"></i><i class="shr-sp s2" aria-hidden="true"></i><i class="shr-sp s3" aria-hidden="true"></i>';
+    fab.innerHTML = '<span class="shr-fab-fx" aria-hidden="true"></span><span class="shr-fab-ic">' + ICON.share + '</span><span class="shr-fab-tx">Compartilhar</span>';
     fab.addEventListener('click', abrirModal);
     document.body.appendChild(fab);
+
+    /* celular: mostra o texto por alguns segundos e depois deixa só o ícone;
+       volta a mostrar o texto quando a pessoa chega ao topo da página */
+    var cel = window.matchMedia && matchMedia('(max-width:760px)');
+    if (cel && cel.matches) {
+      var t0 = setTimeout(function () { fab.classList.add('mini'); }, 4000), tick = false;
+      window.addEventListener('scroll', function () {
+        if (tick) return; tick = true;
+        requestAnimationFrame(function () {
+          tick = false; clearTimeout(t0);
+          fab.classList.toggle('mini', window.scrollY > 120);
+        });
+      }, { passive: true });
+    }
 
     /* pílula no rodapé (ao lado de "Como funciona" e "Sobre nós") */
     var mini = document.querySelector('.ft-mini');
