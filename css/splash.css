@@ -1,69 +1,97 @@
 /* Flash Store – abertura (logo + frase) ao entrar no site
-   Aparece uma vez por visita. Só usa transform/opacity (leve no celular). */
+   Aparece uma vez por visita. Animações leves (transform/opacity). */
 
 #splash{display:none}
 html[data-splash="on"] #splash{display:grid}
 html[data-splash="on"],html[data-splash="on"] body{overflow:hidden}
 
-#splash{position:fixed;inset:0;z-index:9999;place-items:center;padding:24px;overflow:hidden;
-  background:#050a1c;color:#fff;font-family:Poppins,system-ui,sans-serif;
-  transition:opacity .65s ease,transform .65s cubic-bezier(.4,0,.2,1);
-  animation:sp-failsafe 0s linear 7s forwards}
-#splash.sp-out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash{position:fixed;inset:0;z-index:9999;place-items:center;padding:24px 20px 84px;overflow:hidden;
+  background:#040816;color:#fff;font-family:Poppins,system-ui,sans-serif;
+  transition:opacity .7s ease,transform .7s cubic-bezier(.4,0,.2,1);
+  animation:sp-failsafe 0s linear 8s forwards}
+#splash.sp-out{opacity:0;transform:scale(1.05);pointer-events:none}
 
-/* fundo: luzes que se mexem devagar + faixa de luz */
-.sp-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#060d26,#050a1c 55%,#08183a)}
-.sp-bg::before,.sp-bg::after{content:"";position:absolute;border-radius:50%;will-change:transform}
-.sp-bg::before{width:80vmax;height:80vmax;left:-30vmax;top:-34vmax;background:radial-gradient(circle,#2f7fe0aa,transparent 62%);animation:sp-drift 9s ease-in-out infinite alternate}
-.sp-bg::after{width:70vmax;height:70vmax;right:-28vmax;bottom:-32vmax;background:radial-gradient(circle,#22d3ee66,transparent 62%);animation:sp-drift 11s ease-in-out infinite alternate-reverse}
-.sp-bg i{position:absolute;left:-20%;width:140%;height:2px;top:62%;transform:rotate(-14deg) translateX(-60%);
-  background:linear-gradient(90deg,transparent,#59ccff,#fff,#59ccff,transparent);opacity:0;animation:sp-streak 2.4s cubic-bezier(.4,0,.2,1) .5s forwards}
-.sp-bg i+i{top:68%;height:1px;animation-delay:.75s}
+/* ---------- fundo ---------- */
+.sp-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#050b24,#040816 52%,#071a40)}
+.sp-aur{position:absolute;border-radius:50%;will-change:transform}
+.sp-aur.a{width:86vmax;height:86vmax;left:-34vmax;top:-40vmax;background:radial-gradient(circle,#2f7fe0b3,transparent 62%);animation:sp-drift 10s ease-in-out infinite alternate}
+.sp-aur.b{width:76vmax;height:76vmax;right:-32vmax;bottom:-38vmax;background:radial-gradient(circle,#22d3ee66,transparent 62%);animation:sp-drift 12s ease-in-out infinite alternate-reverse}
+.sp-aur.c{width:46vmax;height:46vmax;left:50%;top:34%;margin:-23vmax 0 0 -23vmax;background:radial-gradient(circle,#3a8cf055,transparent 66%);animation:sp-pulse 3.2s ease-in-out infinite}
+.sp-rib{position:absolute;inset:0;width:100%;height:100%}
+.sp-rib path{fill:none;stroke:url(#sp-g);stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw 2.2s cubic-bezier(.4,0,.2,1) forwards;vector-effect:non-scaling-stroke}
+.sp-vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 40%,transparent 55%,#00000088 100%)}
+.sp-flash{position:absolute;left:50%;top:36%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#9fd8ffcc 14%,#3a8cf055 32%,transparent 58%);animation:sp-flash 1.2s ease-out .3s}
 
-.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(640px,100%)}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(720px,100%)}
 
-/* logo */
-.sp-logo{position:relative;display:grid;place-items:center;width:min(78vw,380px);margin-bottom:30px;
-  animation:sp-logo .9s cubic-bezier(.2,.9,.25,1.1) .1s backwards}
-.sp-logo::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,#3a8cf0aa,transparent 72%);animation:sp-glow 2.4s ease-in-out infinite}
-.sp-logo img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 36px #2f7fe0cc)}
-.sp-ring{position:absolute;inset:6% 4%;border-radius:50%;border:2px solid #59ccff;opacity:0;animation:sp-ring 2.2s ease-out .6s infinite}
-.sp-ring.r2{animation-delay:1.3s}
+/* ---------- logo + órbita ---------- */
+.sp-stage{position:relative;width:min(74vw,400px);margin-bottom:34px}
+.sp-orbit{position:absolute;left:50%;top:50%;width:132%;height:auto;transform:translate(-50%,-50%);overflow:visible;opacity:0;animation:sp-fade .8s ease 1s forwards;pointer-events:none}
+.sp-logo{position:relative;display:grid;place-items:center;animation:sp-logo 1s cubic-bezier(.2,.9,.25,1.1) .25s backwards}
+.sp-logo::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(closest-side,#3a8cf0bb,transparent 72%);animation:sp-glow 2.6s ease-in-out infinite}
+.sp-logo img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 40px #2f7fe0dd)}
 .sp-shine{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:20px}
 .sp-shine::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:34%;transform:translateX(-160%) skewX(-20deg);
-  background:linear-gradient(90deg,transparent,#ffffffbb,transparent);animation:sp-shine 1.1s ease-in-out 1.05s both}
+  background:linear-gradient(90deg,transparent,#ffffffcc,transparent);animation:sp-shine 1.2s ease-in-out 1.15s both}
 
-/* frase */
-.sp-t{font-size:clamp(24px,6.2vw,38px);font-weight:700;line-height:1.2;letter-spacing:-.6px;animation:sp-up .8s cubic-bezier(.2,.9,.25,1) .85s backwards}
-.sp-t span{display:block;background:linear-gradient(90deg,#4fc3ff,#9fd2ff 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sp-up .8s cubic-bezier(.2,.9,.25,1) 1.05s backwards}
-.sp-s{margin-top:14px;font-size:clamp(13px,3.6vw,16px);font-weight:500;letter-spacing:.4px;color:#9db6e4;animation:sp-up .8s cubic-bezier(.2,.9,.25,1) 1.3s backwards}
+/* ---------- frase ---------- */
+.sp-t{font-size:clamp(26px,6.6vw,46px);font-weight:700;line-height:1.18;letter-spacing:-1px}
+.sp-t .w{display:inline-block;animation:sp-word .8s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(1s + var(--i) * .1s)}
+.sp-t .g .w{background:linear-gradient(90deg,#4fc3ff,#a8dcff 70%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* barrinha de carregamento */
-.sp-bar{width:min(240px,60vw);height:4px;margin-top:30px;border-radius:4px;background:#ffffff1c;overflow:hidden;animation:sp-up .6s ease 1.3s backwards}
-.sp-bar i{display:block;height:100%;border-radius:inherit;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#2f7fe0,#59ccff,#fff);box-shadow:0 0 14px #59ccff;animation:sp-bar 1.7s cubic-bezier(.4,0,.2,1) 1.1s forwards}
+/* ---------- etiquetas ---------- */
+.sp-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.sp-chips span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:99px;border:1px solid #ffffff2c;
+  background:linear-gradient(180deg,#ffffff1f,#ffffff0a);box-shadow:inset 0 1px 0 #ffffff2e;font-size:clamp(12px,3.3vw,14px);font-weight:500;color:#d9e8ff;
+  animation:sp-up .7s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(1.7s + var(--i) * .12s)}
+.sp-chips svg{width:17px;height:17px;color:#59ccff;flex:none}
 
-.sp-skip{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:2;padding:9px 16px;border:1px solid #ffffff2e;border-radius:99px;cursor:pointer;
+/* ---------- carregamento ---------- */
+.sp-load{display:flex;align-items:center;gap:14px;margin-top:28px;animation:sp-up .6s ease 1.9s backwards}
+.sp-bar{position:relative;width:min(260px,52vw);height:5px;border-radius:5px;background:#ffffff1c;overflow:hidden}
+.sp-bar i{display:block;height:100%;border-radius:inherit;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#2f7fe0,#59ccff,#fff);box-shadow:0 0 14px #59ccff}
+.sp-pc{min-width:42px;text-align:left;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#a8c4f0}
+
+/* ---------- marcas passando embaixo ---------- */
+.sp-brands{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));height:36px;overflow:hidden;opacity:0;animation:sp-fade .8s ease 2.1s forwards;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.sp-track{display:flex;align-items:center;gap:52px;width:max-content;padding-right:52px;animation:sp-marq 26s linear infinite;will-change:transform}
+.sp-track img{height:26px;width:auto;max-width:96px;object-fit:contain;opacity:.78}
+.sp-track img.sq{height:30px}
+
+.sp-skip{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top,0px));z-index:2;padding:9px 16px;border:1px solid #ffffff2e;border-radius:99px;cursor:pointer;
   font:500 12.5px/1 Poppins,system-ui,sans-serif;color:#b9cdf2;background:#ffffff0f;opacity:0;animation:sp-fade .6s ease 1.2s forwards;transition:background .2s,color .2s}
 .sp-skip:hover{background:#ffffff22;color:#fff}
 
 @keyframes sp-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,5vmax) scale(1.12)}}
-@keyframes sp-streak{0%{opacity:0;transform:rotate(-14deg) translateX(-60%)}20%{opacity:.9}100%{opacity:0;transform:rotate(-14deg) translateX(60%)}}
-@keyframes sp-logo{from{opacity:0;transform:scale(.72);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes sp-glow{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
-@keyframes sp-ring{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes sp-pulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-flash{0%{opacity:0;transform:scale(.15)}22%{opacity:.9}100%{opacity:0;transform:scale(1)}}
+@keyframes sp-logo{from{opacity:0;transform:scale(.7);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes sp-glow{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.07)}}
 @keyframes sp-shine{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(420%) skewX(-20deg)}}
+@keyframes sp-word{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes sp-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes sp-bar{to{transform:scaleX(1)}}
 @keyframes sp-fade{to{opacity:1}}
+@keyframes sp-marq{to{transform:translateX(-50%)}}
 @keyframes sp-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 
 @media(max-width:600px){
-  .sp-logo{margin-bottom:24px}
-  .sp-bg::before,.sp-bg::after{filter:none}
+  #splash{padding-bottom:78px}
+  .sp-stage{margin-bottom:26px}
+  .sp-aur.a,.sp-aur.b,.sp-aur.c{filter:none}
+  .sp-rib{opacity:.38}
+  .sp-t .w{animation-name:sp-word-m}
+  .sp-track{gap:40px}
+  .sp-track img{height:22px}
 }
+@keyframes sp-word-m{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
 @media(prefers-reduced-motion:reduce){
   #splash *,#splash *::before,#splash *::after{animation:none!important}
-  .sp-bar i{transform:scaleX(1)}
-  .sp-skip{opacity:1}
+  .sp-rib path{stroke-dashoffset:0}
+  .sp-orbit,.sp-flash{display:none}
+  .sp-skip,.sp-brands,.sp-orbit{opacity:1}
   #splash{transition:opacity .3s}
 }
