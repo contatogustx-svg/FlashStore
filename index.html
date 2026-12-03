@@ -38,12 +38,25 @@
 <link rel="preload" as="image" href="img/spotify.svg">
 <link rel="preload" as="image" href="img/paramount-plus-logo.svg">
 <script>document.documentElement.className="js"</script>
+<script>(function(){try{if(/[?&]splash\b/.test(location.search)||!sessionStorage.getItem("fs_splash"))document.documentElement.setAttribute("data-splash","on")}catch(e){}})()</script>
+<link rel="preload" as="image" href="img/logo-azul.png">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/pages.css?v=5">
-<link rel="stylesheet" href="css/share.css?v=11">
+<link rel="stylesheet" href="css/splash.css?v=1">
+<link rel="stylesheet" href="css/share.css?v=12">
 </head>
 <body data-page="site">
+<div id="splash" role="status" aria-label="Flash Store, recargas e streamings pagando menos">
+  <div class="sp-bg"><i></i><i></i></div>
+  <div class="sp-in">
+    <div class="sp-logo"><i class="sp-ring"></i><i class="sp-ring r2"></i><img src="img/logo-azul.png" alt="Flash Store" width="880" height="465"><span class="sp-shine"></span></div>
+    <p class="sp-t">Recargas e streamings <span>pagando menos.</span></p>
+    <p class="sp-s">Pix na hora · entrega no WhatsApp</p>
+    <div class="sp-bar"><i></i></div>
+  </div>
+  <button type="button" class="sp-skip">Pular</button>
+</div>
 <div class="site-bg" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
@@ -410,5 +423,6 @@
 <script src="js/script.js" defer></script>
 <script type="module" src="js/auth.js"></script>
 <script src="js/share.js?v=6" defer></script>
+<script src="js/splash.js?v=1" defer></script>
 </body>
 </html>
