@@ -9,57 +9,59 @@ html.shr-lock{overflow:hidden}
 
 /* =========================================================
    BOTÃO FLUTUANTE "COMPARTILHAR"
+   Vidro escuro + borda de luz que gira + ícone brilhante
    ========================================================= */
-.shr-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;isolation:isolate;
-  display:inline-flex;align-items:center;gap:11px;height:56px;padding:0 24px 0 8px;
-  border:1px solid #a9d6ff80;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  font:600 14.5px/1 Poppins,system-ui,sans-serif;letter-spacing:.2px;color:#fff;text-shadow:0 1px 8px #0a2a6b80;
-  background:linear-gradient(115deg,#1d52cf 0%,#3a8cf0 32%,#59ccff 55%,#3a8cf0 78%,#1d52cf 100%);background-size:260% 100%;
-  box-shadow:0 16px 34px -10px #2a74dcdd,0 0 28px -4px #3fa9ff88,0 0 0 1px #ffffff1f inset,0 1px 0 #ffffff66 inset,0 -10px 18px -8px #0b2a7a66 inset;
-  animation:shr-flow 5s ease-in-out infinite alternate,shr-float 3.8s ease-in-out infinite;
-  transition:transform .25s cubic-bezier(.2,.9,.25,1.2),box-shadow .25s,filter .25s}
-.shr-fab:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08) saturate(1.1);
-  box-shadow:0 22px 40px -10px #2a74dcf2,0 0 40px -2px #4fc3ffaa,0 0 0 1px #ffffff33 inset,0 1px 0 #ffffff77 inset,0 -10px 18px -8px #0b2a7a66 inset}
-.shr-fab:active{transform:scale(.94);transition-duration:.12s}
+.shr-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:25;
+  display:inline-flex;align-items:center;gap:13px;height:60px;padding:0 28px 0 8px;border:0;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  font:600 15.5px/1 Poppins,system-ui,sans-serif;letter-spacing:.2px;color:#fff;background:none;
+  box-shadow:0 24px 40px -18px #000,0 0 36px -10px #2f7fe0aa;
+  animation:shr-float 4s ease-in-out infinite;
+  transition:transform .3s cubic-bezier(.2,.9,.25,1.2),box-shadow .3s,padding .45s cubic-bezier(.2,.8,.2,1),gap .45s cubic-bezier(.2,.8,.2,1)}
+.shr-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 28px 46px -18px #000,0 0 50px -6px #4fc3ffcc}
+.shr-fab:active{transform:scale(.95);transition-duration:.12s}
 .shr-fab:focus-visible,.shr-ft-btn:focus-visible,.shr-n:focus-visible,.shr-close:focus-visible,.shr-cp:focus-visible,.shr-sh:focus-visible{outline:2px solid #bfe6ff;outline-offset:3px}
 
-/* anéis de pulso ao redor do botão */
-.shr-fab::before,.shr-fab::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;border:2px solid #7cc8ff;opacity:0;pointer-events:none;animation:shr-ring 3s cubic-bezier(.2,.6,.3,1) infinite}
-.shr-fab::after{animation-delay:1.5s}
+/* fundo de vidro escuro azulado */
+.shr-fab-fx{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;
+  background:radial-gradient(70% 150% at 10% 50%,#3f93f45c,transparent 70%),linear-gradient(180deg,#1c3a86,#0b1743);
+  box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -12px 20px #00000045}
+.shr-fab-fx::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;transform:translateX(-160%) skewX(-22deg);
+  background:linear-gradient(90deg,transparent,#ffffff2e 50%,transparent);animation:shr-shine 6s ease-in-out infinite 1.5s}
 
-/* ícone em círculo de vidro */
-.shr-fab-ic{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
-  background:linear-gradient(145deg,#ffffff48,#ffffff14);box-shadow:inset 0 1px 0 #ffffff77,0 0 0 1px #ffffff26,0 6px 14px -6px #0a2a6b99}
-.shr-fab-ic svg{width:20px;height:20px;transition:transform .4s cubic-bezier(.2,.9,.25,1.3);filter:drop-shadow(0 1px 4px #0a2a6b88)}
+/* borda de luz que gira ao redor */
+.shr-fab::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.6px;pointer-events:none;
+  background:conic-gradient(from var(--shr-a),#ffffff1c 0%,#4fc3ff 9%,#ffffff 15%,#4fc3ff33 27%,#ffffff1c 52%,#2f7fe0 68%,#8fdcff 74%,#ffffff1c 90%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:shr-spin 5s linear infinite}
+.shr-fab:hover::before{animation-duration:2.2s}
+
+/* brilho suave atrás do botão */
+.shr-fab::after{content:"";position:absolute;left:6%;right:6%;top:30%;bottom:-18%;z-index:-1;border-radius:999px;pointer-events:none;
+  background:linear-gradient(90deg,#2f7fe0,#4fc3ff);filter:blur(20px);opacity:.34;animation:shr-glow 3.4s ease-in-out infinite}
+
+/* ícone em círculo brilhante */
+.shr-fab-ic{position:relative;z-index:2;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(145deg,#7cc4ff,#2f7ae8 55%,#1e4fc4);
+  box-shadow:inset 0 1px 0 #ffffffaa,inset 0 -6px 10px #0a2a8a66,0 0 20px #4fc3ffaa,0 8px 16px -6px #000a}
+.shr-fab-ic svg{width:21px;height:21px;transition:transform .4s cubic-bezier(.2,.9,.25,1.3);filter:drop-shadow(0 1px 3px #0a2a6b99)}
 .shr-fab:hover .shr-fab-ic svg{transform:rotate(-14deg) scale(1.12)}
-.shr-fab-tx{position:relative;z-index:1;white-space:nowrap}
+.shr-fab-tx{position:relative;z-index:2;white-space:nowrap;max-width:160px;overflow:hidden;opacity:1;text-shadow:0 1px 8px #0a1a4a;
+  transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+
+/* celular: o texto aparece e depois recolhe, ficando só o ícone */
+.shr-fab.mini{padding:0 8px;gap:0}
+.shr-fab.mini .shr-fab-tx{max-width:0;opacity:0}
 
 /* os três pontinhos do ícone "pulsam" em sequência */
 .shr-fab-ic circle,.shr-ic circle{transform-box:fill-box;transform-origin:center;animation:shr-node 2.6s ease-in-out infinite}
 .shr-fab-ic circle:nth-of-type(2),.shr-ic circle:nth-of-type(2){animation-delay:.25s}
 .shr-fab-ic circle:nth-of-type(3),.shr-ic circle:nth-of-type(3){animation-delay:.5s}
 
-/* faixa de brilho que passa pelo botão */
-.shr-fab-fx{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.shr-fab-fx::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:42%;transform:translateX(-160%) skewX(-22deg);
-  background:linear-gradient(90deg,transparent,#ffffff66 45%,#ffffffb3 50%,#ffffff66 55%,transparent);animation:shr-shine 4.6s ease-in-out infinite}
-
-/* estrelinhas que piscam */
-.shr-sp{position:absolute;z-index:2;width:11px;height:11px;pointer-events:none;background:#fff;opacity:0;
-  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:shr-twinkle 3.2s ease-in-out infinite}
-.shr-sp.s1{top:-6px;right:34px}
-.shr-sp.s2{bottom:-5px;right:14px;width:8px;height:8px;animation-delay:1.1s}
-.shr-sp.s3{top:6px;left:-7px;width:9px;height:9px;animation-delay:2s}
-
-/* celular: vira um botão redondo (a barra de baixo fica livre) */
 @media(max-width:760px){
-  .shr-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:56px;height:56px;padding:0;gap:0;justify-content:center;background-size:300% 100%}
-  .shr-fab-tx{display:none}
-  .shr-fab-ic{width:100%;height:100%;background:none;box-shadow:none}
-  .shr-fab-ic svg{width:25px;height:25px}
-  .shr-sp.s1{top:-5px;right:2px}
-  .shr-sp.s2{bottom:-3px;right:6px}
-  .shr-sp.s3{top:10px;left:-6px}
+  .shr-fab{right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:56px;padding:0 24px 0 7px;gap:11px;font-size:15px}
+  .shr-fab-ic{width:42px;height:42px}
+  .shr-fab-ic svg{width:20px;height:20px}
+  .shr-fab.mini{padding:0 7px;gap:0}
 }
 
 /* =========================================================
@@ -275,6 +277,7 @@ html.shr-lock{overflow:hidden}
    ========================================================= */
 @keyframes shr-flow{from{background-position:0 50%}to{background-position:100% 50%}}
 @keyframes shr-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes shr-glow{0%,100%{opacity:.26}50%{opacity:.5}}
 @keyframes shr-ring{0%{inset:-1px;opacity:.75}70%,100%{inset:-15px;opacity:0}}
 @keyframes shr-ring-sq{0%{inset:0;opacity:.8}70%,100%{inset:-11px;opacity:0}}
 @keyframes shr-shine{0%,55%{transform:translateX(-160%) skewX(-22deg)}100%{transform:translateX(420%) skewX(-22deg)}}
@@ -309,9 +312,8 @@ html.shr-lock{overflow:hidden}
   .shr-hd h2{animation:none;background:none;-webkit-text-fill-color:#fff;color:#fff}
   .shr-pm::after,.shr-t-whatsapp::after,.shr-pv::before{animation:none}
   .shr-tx.fx{animation:shr-up .35s ease}
-  .shr-fab{animation:shr-float 3.8s ease-in-out infinite;background-size:100% 100%}
-  .shr-fab-fx::before{animation-duration:6s}
-  .shr-fab::before,.shr-fab::after{inset:-1px;animation-name:shr-ring-m}
+  .shr-fab::after{animation:none;opacity:.34}
+  .shr-fab-fx::before{animation-duration:8s}
 }
 @media(hover:none){
   .shr-n:hover{transform:none;box-shadow:none;background:linear-gradient(180deg,color-mix(in srgb,var(--b,#2f7fe0) 17%,transparent),#ffffff05)}
