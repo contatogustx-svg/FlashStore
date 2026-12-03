@@ -230,8 +230,14 @@ html.shr-lock{overflow:hidden}
 
 /* cada rede ganha um leve tom da própria cor */
 .shr-n{background:linear-gradient(180deg,color-mix(in srgb,var(--b,#2f7fe0) 17%,transparent),#ffffff05)}
-.shr-t-whatsapp{border-color:#25d36655}
-.shr-t-whatsapp::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:shr-wa 2.8s ease-in-out infinite 1.4s}
+
+/* todas as redes "respiram" com um brilho na cor da própria marca */
+.shr-n{border-color:#ffffff2e;border-color:color-mix(in srgb,var(--b,#2f7fe0) 42%,#ffffff14);box-shadow:0 12px 26px -18px var(--b,#2f7fe0)}
+.shr-n::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(90% 90% at 50% 100%,#ffffff2e,transparent 72%);
+  background:radial-gradient(90% 90% at 50% 100%,color-mix(in srgb,var(--b,#2f7fe0) 48%,transparent),transparent 72%);
+  animation:shr-glow-n 3s ease-in-out infinite;animation-delay:calc(.9s + var(--i,0) * .28s)}
+@keyframes shr-glow-n{0%,100%{opacity:0}50%{opacity:1}}
 
 /* =========================================================
    CELULAR: abre de baixo para cima (arraste para fechar)
@@ -297,7 +303,6 @@ html.shr-lock{overflow:hidden}
 @keyframes shr-draw{to{stroke-dashoffset:0}}
 @keyframes shr-rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.85}85%{opacity:.3}100%{transform:translate(var(--dx,14px),-680px);opacity:0}}
 @keyframes shr-pmshine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@keyframes shr-wa{0%,100%{box-shadow:inset 0 0 0 0 #25d36600}50%{box-shadow:inset 0 0 24px 1px #25d36640}}
 @keyframes shr-conf{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.35)}}
 
 /* =========================================================
@@ -308,7 +313,6 @@ html.shr-lock{overflow:hidden}
 @keyframes shr-ring-m{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
 @keyframes shr-ring-i{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(1.5);opacity:0}}
 @keyframes shr-topsweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(320%)}}
-@keyframes shr-wa-m{0%,100%{opacity:0}50%{opacity:1}}
 @media(max-width:600px),(pointer:coarse){
   /* fundo: sem desfoque, mas com as luzes se movendo */
   .shr-bd{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(70% 60% at 50% 40%,#0a1840f2,#02050dfa)}
@@ -324,8 +328,6 @@ html.shr-lock{overflow:hidden}
   .shr-ic::before{animation-name:shr-ring-i}
   /* título parado, com brilho suave */
   .shr-hd h2{animation:none;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 0 24px #4fc3ff66}
-  /* WhatsApp respirando (só opacidade) e brilho passando na prévia */
-  .shr-t-whatsapp::after{box-shadow:none;animation:shr-wa-m 2.8s ease-in-out infinite 1.4s;opacity:0;background:radial-gradient(90% 90% at 50% 100%,#25d36666,transparent 72%)}
   .shr-pm::after{will-change:transform}
   .shr-tx.fx{animation:shr-up .35s ease}
   .shr-fab::after{animation:none;opacity:.34}
@@ -345,7 +347,7 @@ html.shr-lock{overflow:hidden}
 
 @media(prefers-reduced-motion:reduce){
   .shr-fab,.shr-fab::before,.shr-fab::after,.shr-fab-fx::before,.shr-sp,.shr-fab-ic circle,.shr-ic circle,.shr-ic,.shr-ic::before,
-  .shr-hd h2,.shr-box,.shr-box::before,.shr-bd::before,.shr-bd::after,.shr-pm::after,.shr-t-whatsapp::after,.shr-conf{animation:none!important}
+  .shr-hd h2,.shr-box,.shr-box::before,.shr-bd::before,.shr-bd::after,.shr-pm::after,.shr-n::after,.shr-conf{animation:none!important}
   .shr-sp,.shr-fab::before,.shr-fab::after,.shr-ic::before,.shr-conf,.shr-fx{display:none}
   .shr.on .shr-hd>div,.shr.on .shr-lb,.shr.on .shr-card,.shr.on .shr-pv,.shr.on .shr-sep,.shr.on .shr-n,.shr.on .shr-ft,.shr-tx.fx,.shr-n:hover .shr-i{animation:none!important}
   .shr-box,.shr-bd,.shr-i,.shr-n,.shr-fab,.shr-toast,.shr-sh svg,.shr-close svg{transition:none!important}
