@@ -1,0 +1,57 @@
+/* Flash Store – faixa de marcas passando (início da página)
+   Sem bordas nem cartões: só as logos, com brilho suave e bordas esmaecidas.
+   Movimento só com transform (leve no celular). */
+
+.brandbar{position:relative;overflow:hidden;margin:10px 0 6px;padding:26px 0 20px;animation:bbIn .9s ease both}
+.brandbar::before{content:"";position:absolute;left:50%;top:58%;width:min(980px,92%);height:150px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,#2f7fe024,#22d3ee0f 60%,transparent)}
+
+.bb-t{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 16px 8px;text-align:center;
+  font-size:12.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#8ea6d8}
+.bb-t .ic{width:15px;height:15px;color:#59ccff;filter:drop-shadow(0 0 8px #59ccff)}
+.bb-t b{font-weight:700;background:linear-gradient(90deg,#9fd2ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.bb-view{position:relative;overflow:hidden;padding:18px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
+.bb-view::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;transform:translateX(-140%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,#ffffff12,transparent);animation:bbShine 9s ease-in-out 2.5s infinite}
+
+.bb-track{display:flex;align-items:center;gap:68px;width:max-content;padding-right:68px;will-change:transform;animation:bbMove 60s linear infinite}
+.bb-i{--k:1;flex:none;display:grid;place-items:center;height:56px;cursor:default}
+.bb-i img{display:block;width:auto;max-width:none;opacity:.84;filter:drop-shadow(0 4px 14px #0009);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s}
+.bb-i:hover img{opacity:1;transform:scale(1.13);filter:drop-shadow(0 6px 20px color-mix(in srgb,var(--c) 75%,transparent))}
+
+/* altura de cada logo ajustada para parecerem do mesmo tamanho */
+.bb-i[data-l=netflix] img{height:calc(24px*var(--k))}
+.bb-i[data-l=disney] img{height:calc(44px*var(--k))}
+.bb-i[data-l=prime] img{height:calc(32px*var(--k))}
+.bb-i[data-l=hbo] img{height:calc(46px*var(--k))}
+.bb-i[data-l=spotify] img{height:calc(30px*var(--k))}
+.bb-i[data-l=paramount] img{height:calc(54px*var(--k));width:calc(54px*var(--k))}
+.bb-i[data-l=vivo] img{height:calc(30px*var(--k))}
+.bb-i[data-l=claro] img{height:calc(50px*var(--k));width:calc(50px*var(--k))}
+.bb-i[data-l=tim] img{height:calc(26px*var(--k))}
+
+@media(hover:hover){.bb-view:hover .bb-track{animation-play-state:paused}}
+
+@media(max-width:700px){
+  .brandbar{margin:4px 0 2px;padding:20px 0 14px}
+  .bb-t{font-size:11px;letter-spacing:1.6px;margin-bottom:4px}
+  .bb-track{gap:46px;padding-right:46px;animation-duration:50s}
+  .bb-i{--k:.78;height:46px}
+  .bb-view{padding:12px 0}
+}
+
+@keyframes bbMove{to{transform:translateX(-50%)}}
+@keyframes bbShine{0%,55%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(560%) skewX(-18deg)}}
+@keyframes bbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  .brandbar{animation:none}
+  .bb-view{-webkit-mask-image:none;mask-image:none;overflow:visible}
+  .bb-view::after{display:none}
+  .bb-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;max-width:900px;margin:0 auto;padding:0 16px;gap:26px 44px}
+  .bb-i[aria-hidden="true"]{display:none}
+}
