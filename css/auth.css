@@ -618,3 +618,24 @@ body[data-page="register"]{--chip:url("data:image/svg+xml,%3Csvg xmlns='http://w
 @media(prefers-reduced-motion:reduce){.auth-main .auth-tabs a.on::before,.auth-main .auth-card input.bad{animation:none}}
 /* raio decorativo removido: não fica mais atrás do botão */
 .auth-main .auth-card::after{display:none!important}
+
+
+/* ===================================================================
+   LOGOS PASSANDO — streamings (para a esquerda) e recargas (para a direita)
+   Login e cadastro, computador e celular.
+   =================================================================== */
+.mq{position:relative;overflow:hidden;margin:-4px 0;padding:12px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq-track{display:flex;gap:10px;width:max-content;padding-right:10px;will-change:transform;animation:mqL var(--mq-t,34s) linear infinite}
+.mq.rev{--mq-t:28s}
+.mq.rev .mq-track{animation-name:mqR}
+.mq .lg{flex:none;width:calc(138px*var(--k));animation:none;opacity:1}
+.auth-aside .mq .lg{--k:.9}
+@keyframes mqL{to{transform:translateX(-50%)}}
+@keyframes mqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(hover:hover){.mq:hover .mq-track{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){
+  .mq{-webkit-mask-image:none;mask-image:none;overflow-x:auto}
+  .mq-track{animation:none}
+}
