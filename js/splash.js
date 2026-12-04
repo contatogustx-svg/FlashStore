@@ -7,8 +7,12 @@
   if (!el || root.getAttribute('data-splash') !== 'on') return;
 
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN = reduz ? 800 : 3600, t0 = Date.now(), feito = false, carregou = false, fase = -1;
+  var MIN = reduz ? 800 : 3600, t0 = Date.now(), feito = false, carregou = false, fase = -1, ultimo = -1;
   var area = el.querySelector('.sp-in'), pc = el.querySelector('.sp-pc b'), st = el.querySelector('.sp-st');
+  var fill = el.querySelector('.sp-fill'), knob = el.querySelector('.sp-knob'), bar = el.querySelector('.sp-bar'),
+      lit = el.querySelector('.sp-lit'), scan = el.querySelector('.sp-scan'), glow = el.querySelector('.sp-glow'),
+      logo = el.querySelector('.sp-logo');
+  var barW = 0, logoW = 0;
 
   var FASES = [
     [0,    'Conectando à loja…'],
@@ -18,13 +22,27 @@
     [1,    'Tudo pronto! ⚡']
   ];
 
+  /* mede uma vez (e só de novo se girar a tela): nada é medido durante a animação */
+  function mede() {
+    barW = bar ? bar.offsetWidth : 0; logoW = logo ? logo.offsetWidth : 0;
+  }
+  mede(); setTimeout(mede, 400); window.addEventListener('resize', mede);
+
+  /* escreve só transform/opacity/clip-path: não muda o tamanho de nada na tela */
   function pinta(v) {
-    area.style.setProperty('--p', v.toFixed(4));
-    if (pc) pc.textContent = Math.round(v * 100);
-    var f = 0; for (var i = 0; i < FASES.length; i++) if (v >= FASES[i][0]) f = i;
-    if (f !== fase && st) {
-      fase = f; st.textContent = FASES[f][1];
-      st.classList.remove('sw'); void st.offsetWidth; st.classList.add('sw');
+    if (fill) fill.style.transform = 'scaleX(' + v.toFixed(4) + ')';
+    if (knob) knob.style.transform = 'translate3d(' + (v * barW).toFixed(1) + 'px,0,0)';
+    if (lit) lit.style.clipPath = 'inset(0 ' + ((1 - v) * 100).toFixed(2) + '% 0 0)';
+    if (scan) { scan.style.transform = 'translate3d(' + (v * logoW).toFixed(1) + 'px,0,0)'; scan.style.opacity = (1 - v * v * v).toFixed(3); }
+    if (glow) glow.style.opacity = (0.2 + v * 0.8).toFixed(3);
+    var n = Math.round(v * 100);
+    if (n !== ultimo) {
+      ultimo = n; if (pc) pc.textContent = n;
+      var f = 0; for (var i = 0; i < FASES.length; i++) if (v >= FASES[i][0]) f = i;
+      if (f !== fase && st) {
+        fase = f; st.textContent = FASES[f][1];
+        st.classList.remove('sw'); void st.offsetWidth; st.classList.add('sw');
+      }
     }
   }
   /* sobe sozinha até 99% e só chega a 100% quando o site terminou de carregar */
