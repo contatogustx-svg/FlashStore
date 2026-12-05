@@ -1,13 +1,13 @@
-/* Flash Store – abertura (logo + frase + carregamento).
+/* Flash Store – abertura de 10 segundos (logo + frase + carregamento + vantagens).
    Aparece uma vez por visita (some ao fechar a aba).
    Para ver de novo: abra o site com ?splash no final do endereço.
-   Para mudar a duração: troque o número 3600 (milissegundos). */
+   Para mudar a duração: troque o número 8600 (milissegundos; + ~1 s do "Tudo pronto"). */
 (function () {
   var root = document.documentElement, el = document.getElementById('splash');
   if (!el || root.getAttribute('data-splash') !== 'on') return;
 
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN = reduz ? 800 : 3600, t0 = Date.now(), feito = false, carregou = false, fase = -1, ultimo = -1, comecou = false;
+  var MIN = reduz ? 1200 : 8600, t0 = Date.now(), feito = false, carregou = false, fase = -1, ultimo = -1, comecou = false;
   var area = el.querySelector('.sp-in'), pc = el.querySelector('.sp-pc b'), st = el.querySelector('.sp-st'),
       fill = el.querySelector('.sp-fill'), knob = el.querySelector('.sp-knob'), bar = el.querySelector('.sp-bar'),
       rev = el.querySelector('.sp-rev'), revImg = el.querySelector('.sp-rev img'), scan = el.querySelector('.sp-scan'),
@@ -16,9 +16,9 @@
 
   var FASES = [
     [0,    'Conectando à loja…'],
-    [0.28, 'Carregando as ofertas…'],
-    [0.55, 'Preparando recargas e streamings…'],
-    [0.82, 'Quase pronto…'],
+    [0.25, 'Carregando as ofertas…'],
+    [0.5,  'Preparando recargas e streamings…'],
+    [0.78, 'Quase pronto…'],
     [1,    'Tudo pronto! ⚡']
   ];
 
@@ -37,7 +37,7 @@
     var n = Math.round(v * 100);
     if (n !== ultimo) {
       ultimo = n; if (pc) pc.textContent = n;
-      var f = 0; for (var i = 0; i < FASES.length; i++) if (v >= FASES[i][0]) f = i;
+      var f = 0; for (var i = 0; i < FASES.length; i++) if (n / 100 >= FASES[i][0]) f = i;
       if (f !== fase) {
         fase = f;
         if (st) { st.textContent = FASES[f][1]; st.classList.remove('sw'); void st.offsetWidth; st.classList.add('sw'); }
@@ -45,11 +45,11 @@
       }
     }
   }
-  /* sobe sozinha até 99% e só chega a 100% quando o site terminou de carregar */
+  /* sobe de forma suave até 99% durante os 10 s e só chega a 100% quando o site terminou de carregar */
   function tick() {
     if (feito) return;
-    var t = Math.max(0, Math.min(1, (Date.now() - t0 - 600) / (MIN - 1500)));
-    pinta(Math.min(carregou ? 1 : 0.99, 1 - Math.pow(1 - t, 2)));
+    var t = Math.max(0, Math.min(1, (Date.now() - t0 - 400) / (MIN - 900)));
+    pinta(Math.min(carregou ? 1 : 0.99, t * t * (3 - 2 * t)));
     requestAnimationFrame(tick);
   }
 
@@ -60,7 +60,7 @@
     setTimeout(function () {
       root.setAttribute('data-splash', 'off');
       if (el.parentNode) el.parentNode.removeChild(el);
-    }, 750);
+    }, 800);
   }
   function pronto() {
     carregou = true;
@@ -68,7 +68,7 @@
     setTimeout(function () {
       if (feito) return;
       pinta(1); area.classList.add('done');
-      setTimeout(fechar, 900);                    /* deixa ver o "100%" e o brilho final */
+      setTimeout(fechar, reduz ? 400 : 1000);    /* deixa ver o "100%", o "Tudo pronto!" e o brilho final */
     }, resta);
   }
 
@@ -89,8 +89,7 @@
     }
   } catch (e) { clearTimeout(limite); comeca(); }
 
-  setTimeout(fechar, 9000);                       /* garantia: nunca fica preso */
-  el.addEventListener('click', fechar);
+  setTimeout(fechar, 14000);                      /* garantia: nunca fica preso */
   var pular = el.querySelector('.sp-skip'); if (pular) pular.addEventListener('click', fechar);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') fechar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
 })();
