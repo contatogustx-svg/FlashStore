@@ -23,16 +23,16 @@
   ];
 
   /* mede uma vez (e de novo só se girar a tela): nada é medido durante a animação */
-  function mede() { barW = bar ? bar.offsetWidth : 0; logoW = logo ? Math.round(logo.offsetWidth) : 0; }
+  function mede() { barW = bar ? bar.offsetWidth : 0; logoW = logo ? logo.offsetWidth : 0; }
 
   /* só transform/opacity: não repinta nem muda o tamanho de nada */
   function pinta(v) {
     if (fill) fill.style.transform = 'scaleX(' + v.toFixed(4) + ')';
     if (knob) knob.style.transform = 'translate3d(' + (v * barW).toFixed(1) + 'px,0,0)';
-    var off = Math.round((1 - v) * logoW);
-    if (rev) rev.style.transform = 'translate3d(' + (-off) + 'px,0,0)';
-    if (revImg) revImg.style.transform = 'translate3d(' + off + 'px,0,0)';
-    if (scan) { scan.style.transform = 'translate3d(' + (logoW - off) + 'px,0,0)'; scan.style.opacity = (1 - v * v * v).toFixed(3); }
+    /* a logo "acende" com UM só recorte (clip-path): antes eram duas camadas andando em sentidos opostos,
+       e no celular elas se desencontravam por frações de pixel (a logo parecia tremer) */
+    if (rev) rev.style.clipPath = 'inset(0 ' + ((1 - v) * 100).toFixed(2) + '% 0 0)';
+    if (scan) { scan.style.transform = 'translate3d(' + (v * logoW).toFixed(2) + 'px,0,0)'; scan.style.opacity = (1 - v * v * v).toFixed(3); }
     if (glow) glow.style.opacity = (0.2 + v * 0.8).toFixed(3);
     var n = Math.round(v * 100);
     if (n !== ultimo) {
