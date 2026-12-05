@@ -38,13 +38,15 @@
 <link rel="preload" as="image" href="img/spotify.svg">
 <link rel="preload" as="image" href="img/paramount-plus-logo.svg">
 <script>document.documentElement.className="js"</script>
-<script>(function(){try{var f=/[?&]splash\b/.test(location.search),vista=sessionStorage.getItem("fs_splash");if(f||!vista){sessionStorage.setItem("fs_splash","1");document.documentElement.setAttribute("data-splash","on")}}catch(e){}})()</script>
+<script>(function(){try{var f=/[?&]splash\b/.test(location.search),vista=sessionStorage.getItem("fs_splash"),t=+localStorage.getItem("fs_splash_t")||0;if(f||!vista){sessionStorage.setItem("fs_splash","1");document.documentElement.setAttribute("data-splash","on")}}catch(e){}})()</script>
+<link rel="preload" as="image" href="img/logo-azul.png">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/pages.css?v=5">
-<link rel="stylesheet" href="css/splash.css?v=8">
+<link rel="stylesheet" href="css/splash.css?v=9">
 <link rel="stylesheet" href="css/brands.css?v=1">
 <link rel="stylesheet" href="css/share.css?v=12">
+<link rel="stylesheet" href="css/conta.css?v=1">
 </head>
 <body data-page="site">
 <div id="splash" role="status" aria-label="Flash Store, recargas e streamings pagando menos">
@@ -248,59 +250,86 @@
 
 <section class="page" id="conta" data-tabs="conta">
 <div class="sec"><div class="sec-t"><span class="bub sm"><svg class="ic"><use href="#i-user"/></svg></span><div><h2>Minha Conta</h2><p id="accSub">Entre ou crie sua conta para pagar com Pix e acompanhar seus pedidos.</p></div></div></div>
-<div class="acc-grid">
-<div class="acc-card acc-main" id="accGuest">
-<span class="acc-ic"><svg class="ic"><use href="#i-user"/></svg></span>
+<div class="ct-grid">
+
+<!-- ===== VISITANTE ===== -->
+<div class="ct-card ct-hero" id="accGuest">
+<div class="ct-top"><span class="ct-mark"><svg class="ic"><use href="#i-user"/></svg></span><span class="ct-eyebrow">Área do cliente</span></div>
 <h3>Entre ou crie sua conta</h3>
-<p class="acc-txt">Você pode navegar e montar o carrinho sem conta. Para gerar o Pix, é só ter uma conta com o e-mail confirmado.</p>
-<div class="acc-actions">
-<a class="buy" id="goLogin" href="login.html">Entrar<svg class="ic"><use href="#i-arrow"/></svg></a>
-<a class="acc-alt" id="goReg" href="register.html">Criar conta grátis</a>
+<p class="ct-txt">Você pode navegar e montar o carrinho sem conta. Para gerar o Pix, é só ter uma conta com o e-mail confirmado.</p>
+<div class="ct-actions">
+<a class="ct-btn pri" id="goLogin" href="login.html">Entrar<svg class="ic"><use href="#i-arrow"/></svg></a>
+<a class="ct-btn" id="goReg" href="register.html">Criar conta grátis</a>
 </div>
-<p class="acc-note"><svg class="ic"><use href="#i-shield"/></svg>Seus dados ficam protegidos e a compra é segura.</p>
-</div>
-<div class="acc-card acc-main acc-me" id="accUser" hidden>
-<div class="acc-cover" aria-hidden="true"></div>
-<div class="acc-head">
-<span class="acc-avatar" id="accAvatar">F</span>
-<div class="acc-who"><small>Bem-vindo(a)</small><h3 id="accName">Cliente</h3><div class="acc-chips"><span class="acc-badge wait" id="accStatus">E-mail confirmado</span><span class="acc-since" id="accSince" hidden></span></div></div>
-</div>
-<ul class="acc-rows">
-<li><span class="acc-ri" style="--c:#3d8bff"><svg class="ic"><use href="#i-mail"/></svg></span><div class="acc-rv"><small>E-mail</small><b id="accMail"></b></div><button class="acc-copy" type="button" data-copy="accMail" data-msg="E-mail copiado!" aria-label="Copiar e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></li>
-<li><span class="acc-ri" style="--c:#25d366"><svg class="ic fill"><use href="#i-wa"/></svg></span><div class="acc-rv"><small>WhatsApp</small><b id="accPhone"></b></div><button class="acc-copy" type="button" data-copy="accPhone" data-msg="WhatsApp copiado!" aria-label="Copiar WhatsApp"><svg class="ic"><use href="#i-copy"/></svg></button></li>
+<ul class="ct-perks">
+<li><span><svg class="ic"><use href="#i-bolt"/></svg></span><b>Pix na hora</b><small>Pague e receba rápido</small></li>
+<li><span><svg class="ic fill"><use href="#i-wa"/></svg></span><b>Entrega no WhatsApp</b><small>Direto no seu número</small></li>
+<li><span><svg class="ic"><use href="#i-shield"/></svg></span><b>Compra segura</b><small>Dados protegidos</small></li>
 </ul>
-<div class="acc-verify" id="accVerifyRow" hidden>
-<p class="acc-txt">Confirme seu e-mail para poder gerar o Pix. Enviamos um link para a sua caixa de entrada.</p>
-<div class="acc-row"><button class="acc-alt" id="accResend" type="button">Reenviar e-mail</button><button class="acc-alt" id="accRefresh" type="button">Já confirmei</button></div>
 </div>
-<p class="acc-safe"><svg class="ic"><use href="#i-shield"/></svg><span><b>Conta protegida</b>Seus dados ficam seguros e o pedido chega direto no seu WhatsApp.</span></p>
-<button class="acc-out" id="accLogout" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Sair da conta</button>
-</div>
-<div class="acc-card acc-why" id="accWhy">
-<h3>Como funciona</h3>
-<ol class="acc-steps">
+
+<div class="ct-card ct-how" id="accWhy">
+<div class="ct-head"><span class="ct-eyebrow">Passo a passo</span><h3>Como funciona</h3></div>
+<ol class="ct-steps">
 <li><b>1</b><div><strong>Crie sua conta</strong><span>Leva menos de um minuto.</span></div></li>
 <li><b>2</b><div><strong>Confirme o e-mail</strong><span>Enviamos um link para a sua caixa de entrada.</span></div></li>
 <li><b>3</b><div><strong>Pague com Pix</strong><span>Gere o QR Code e receba o pedido no WhatsApp.</span></div></li>
 </ol>
-<div class="acc-perks"><span><svg class="ic"><use href="#i-check"/></svg>Acompanhe seus pedidos</span><span><svg class="ic"><use href="#i-check"/></svg>Repita uma recarga rápido</span><span><svg class="ic"><use href="#i-check"/></svg>Receba ofertas</span></div>
+<ul class="ct-checks">
+<li><svg class="ic"><use href="#i-check"/></svg>Acompanhe seus pedidos</li>
+<li><svg class="ic"><use href="#i-check"/></svg>Repita uma recarga rápido</li>
+<li><svg class="ic"><use href="#i-check"/></svg>Receba ofertas</li>
+</ul>
 </div>
-<div class="acc-card acc-go" id="accQuick" hidden>
-<div class="acc-go-t"><h3>O que você quer fazer?</h3><p>Escolha um atalho e finalize em poucos cliques.</p></div>
-<div class="acc-group"><h4 class="acc-gt">Comprar</h4><div class="acc-tiles">
-<a class="acc-tile" href="/recargas" style="--c:#3d8bff"><span class="acc-ti"><svg class="ic"><use href="#i-phone"/></svg></span><span class="acc-tt"><b>Recarregar celular</b><small>Vivo, Claro e TIM com desconto</small></span><i class="acc-ar" aria-hidden="true"></i></a>
-<a class="acc-tile" href="/streamings" style="--c:#38bdf8"><span class="acc-ti"><svg class="ic"><use href="#i-tv"/></svg></span><span class="acc-tt"><b>Assinar streaming</b><small>Netflix, Disney+, Prime e mais</small></span><i class="acc-ar" aria-hidden="true"></i></a>
-<button class="acc-tile" type="button" id="accCart" style="--c:#a78bfa"><span class="acc-ti"><svg class="ic"><use href="#i-cart"/></svg></span><span class="acc-tt"><b>Meu carrinho</b><small>Ver itens e finalizar</small></span><i class="acc-n" id="accCartN" hidden>0</i><i class="acc-ar" aria-hidden="true"></i></button>
-<a class="acc-tile" href="https://wa.me/5568992423531?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20da%20Flash%20Store.%20Pode%20me%20passar%20os%20valores%3F" target="_blank" rel="noopener" style="--c:#f5b942"><span class="acc-ti"><svg class="ic"><use href="#i-store"/></svg></span><span class="acc-tt"><b>Seja revendedor</b><small>Valores especiais para revender</small></span><i class="acc-ar" aria-hidden="true"></i></a>
-</div></div>
-<div class="acc-group"><h4 class="acc-gt">Ajuda e conta</h4><div class="acc-tiles">
-<a class="acc-tile" id="accOrder" href="https://wa.me/5568992423531" target="_blank" rel="noopener" style="--c:#6d8bff"><span class="acc-ti"><svg class="ic"><use href="#i-orders"/></svg></span><span class="acc-tt"><b>Acompanhar pedido</b><small>Fale com a gente sobre seu pedido</small></span><i class="acc-ar" aria-hidden="true"></i></a>
-<a class="acc-tile" href="/suporte" style="--c:#22c55e"><span class="acc-ti"><svg class="ic"><use href="#i-headset"/></svg></span><span class="acc-tt"><b>Falar com o suporte</b><small>Atendimento humano no WhatsApp</small></span><i class="acc-ar" aria-hidden="true"></i></a>
-<a class="acc-tile" href="https://chat.whatsapp.com/CN9mEHEJbriBNVHDq09OuQ?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" style="--c:#25d366"><span class="acc-ti"><svg class="ic"><use href="#i-users"/></svg></span><span class="acc-tt"><b>Grupo no WhatsApp</b><small>Ofertas e novidades em primeira mão</small></span><i class="acc-ar" aria-hidden="true"></i></a>
-<button class="acc-tile" type="button" id="accReset" style="--c:#7c8cff"><span class="acc-ti"><svg class="ic"><use href="#i-lock"/></svg></span><span class="acc-tt"><b>Alterar senha</b><small>Enviamos um link para o seu e-mail</small></span><i class="acc-ar" aria-hidden="true"></i></button>
-</div></div>
-<div class="acc-trust"><span><svg class="ic"><use href="#i-bolt"/></svg>Pix em segundos</span><span><svg class="ic"><use href="#i-wa"/></svg>Entrega no WhatsApp</span><span><svg class="ic"><use href="#i-shield"/></svg>Compra segura</span></div>
+
+<!-- ===== LOGADO ===== -->
+<div class="ct-card ct-profile" id="accUser" hidden>
+<div class="ct-cover" aria-hidden="true"></div>
+<div class="ct-id">
+<span class="ct-avatar" id="accAvatar">F</span>
+<div class="ct-who"><small>Bem-vindo(a)</small><h3 id="accName">Cliente</h3>
+<div class="ct-chips"><span class="acc-badge wait" id="accStatus">E-mail confirmado</span><span class="ct-since" id="accSince" hidden></span></div></div>
 </div>
+<div class="ct-body">
+<ul class="ct-info">
+<li><span class="ct-ri" style="--c:#3d8bff"><svg class="ic"><use href="#i-mail"/></svg></span><div class="ct-rv"><small>E-mail</small><b id="accMail"></b></div><button class="ct-copy" type="button" data-copy="accMail" data-msg="E-mail copiado!" aria-label="Copiar e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></li>
+<li><span class="ct-ri" style="--c:#25d366"><svg class="ic fill"><use href="#i-wa"/></svg></span><div class="ct-rv"><small>WhatsApp</small><b id="accPhone"></b></div><button class="ct-copy" type="button" data-copy="accPhone" data-msg="WhatsApp copiado!" aria-label="Copiar WhatsApp"><svg class="ic"><use href="#i-copy"/></svg></button></li>
+</ul>
+<div class="ct-verify" id="accVerifyRow" hidden>
+<p>Confirme seu e-mail para poder gerar o Pix. Enviamos um link para a sua caixa de entrada.</p>
+<div class="ct-vbtn"><button class="ct-btn sm" id="accResend" type="button">Reenviar e-mail</button><button class="ct-btn sm pri" id="accRefresh" type="button">Já confirmei</button></div>
+</div>
+<p class="ct-safe"><svg class="ic"><use href="#i-shield"/></svg><span><b>Conta protegida</b>Seus dados ficam seguros e o pedido chega direto no seu WhatsApp.</span></p>
+<button class="ct-out" id="accLogout" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Sair da conta</button>
+</div>
+</div>
+
+<div class="ct-card ct-go" id="accQuick" hidden>
+<div class="ct-head"><span class="ct-eyebrow">Atalhos</span><h3>O que você quer fazer?</h3><p>Escolha um atalho e finalize em poucos cliques.</p></div>
+
+<div class="ct-group"><h4>Comprar</h4>
+<div class="ct-big">
+<a class="ct-tile" href="/recargas" style="--c:#3d8bff"><span class="ct-ti"><svg class="ic"><use href="#i-phone"/></svg></span><b>Recarregar celular</b><small>Vivo, Claro e TIM com desconto</small><i class="ct-ar" aria-hidden="true"></i></a>
+<a class="ct-tile" href="/streamings" style="--c:#38bdf8"><span class="ct-ti"><svg class="ic"><use href="#i-tv"/></svg></span><b>Assinar streaming</b><small>Netflix, Disney+, Prime e mais</small><i class="ct-ar" aria-hidden="true"></i></a>
+</div></div>
+
+<div class="ct-group"><h4>Meus pedidos</h4>
+<div class="ct-list">
+<button class="ct-row" type="button" id="accCart" style="--c:#a78bfa"><span class="ct-ti"><svg class="ic"><use href="#i-cart"/></svg></span><span class="ct-tt"><b>Meu carrinho</b><small>Ver itens e finalizar</small></span><i class="ct-n" id="accCartN" hidden>0</i><i class="ct-ar" aria-hidden="true"></i></button>
+<a class="ct-row" id="accOrder" href="https://wa.me/5568992423531" target="_blank" rel="noopener" style="--c:#6d8bff"><span class="ct-ti"><svg class="ic"><use href="#i-orders"/></svg></span><span class="ct-tt"><b>Acompanhar pedido</b><small>Fale com a gente sobre seu pedido</small></span><i class="ct-ar" aria-hidden="true"></i></a>
+<button class="ct-row" type="button" id="accReset" style="--c:#7c8cff"><span class="ct-ti"><svg class="ic"><use href="#i-lock"/></svg></span><span class="ct-tt"><b>Alterar senha</b><small>Enviamos um link para o seu e-mail</small></span><i class="ct-ar" aria-hidden="true"></i></button>
+</div></div>
+
+<div class="ct-group"><h4>Ajuda e mais</h4>
+<div class="ct-list">
+<a class="ct-row" href="/suporte" style="--c:#22c55e"><span class="ct-ti"><svg class="ic"><use href="#i-headset"/></svg></span><span class="ct-tt"><b>Falar com o suporte</b><small>Atendimento humano no WhatsApp</small></span><i class="ct-ar" aria-hidden="true"></i></a>
+<a class="ct-row" href="https://chat.whatsapp.com/CN9mEHEJbriBNVHDq09OuQ?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" style="--c:#25d366"><span class="ct-ti"><svg class="ic"><use href="#i-users"/></svg></span><span class="ct-tt"><b>Grupo no WhatsApp</b><small>Ofertas e novidades em primeira mão</small></span><i class="ct-ar" aria-hidden="true"></i></a>
+<a class="ct-row" href="https://wa.me/5568992423531?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20da%20Flash%20Store.%20Pode%20me%20passar%20os%20valores%3F" target="_blank" rel="noopener" style="--c:#f5b942"><span class="ct-ti"><svg class="ic"><use href="#i-store"/></svg></span><span class="ct-tt"><b>Seja revendedor</b><small>Valores especiais para revender</small></span><i class="ct-ar" aria-hidden="true"></i></a>
+</div></div>
+
+<div class="ct-trust"><span><svg class="ic"><use href="#i-bolt"/></svg>Pix em segundos</span><span><svg class="ic"><use href="#i-wa"/></svg>Entrega no WhatsApp</span><span><svg class="ic"><use href="#i-shield"/></svg>Compra segura</span></div>
+</div>
+
 </div>
 </section>
 
@@ -445,6 +474,6 @@
 <script src="js/script.js" defer></script>
 <script type="module" src="js/auth.js"></script>
 <script src="js/share.js?v=6" defer></script>
-<script src="js/splash.js?v=6" defer></script>
+<script src="js/splash.js?v=7" defer></script>
 </body>
 </html>
