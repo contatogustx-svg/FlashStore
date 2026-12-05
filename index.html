@@ -38,7 +38,7 @@
 <link rel="preload" as="image" href="img/spotify.svg">
 <link rel="preload" as="image" href="img/paramount-plus-logo.svg">
 <script>document.documentElement.className="js"</script>
-<script>(function(){try{if(/[?&]splash\b/.test(location.search)||!sessionStorage.getItem("fs_splash"))document.documentElement.setAttribute("data-splash","on")}catch(e){}})()</script>
+<script>(function(){try{var f=/[?&]splash\b/.test(location.search),vista=sessionStorage.getItem("fs_splash"),t=+localStorage.getItem("fs_splash_t")||0;if(f||(!vista&&Date.now()-t>18e5)){sessionStorage.setItem("fs_splash","1");localStorage.setItem("fs_splash_t",String(Date.now()));document.documentElement.setAttribute("data-splash","on")}}catch(e){}})()</script>
 <link rel="preload" as="image" href="img/logo-azul.png">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/auth.css">
