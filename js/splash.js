@@ -7,11 +7,11 @@
   if (!el || root.getAttribute('data-splash') !== 'on') return;
 
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN = reduz ? 800 : 3600, t0 = Date.now(), feito = false, carregou = false, fase = -1, ultimo = -1;
-  var area = el.querySelector('.sp-in'), pc = el.querySelector('.sp-pc b'), st = el.querySelector('.sp-st');
-  var fill = el.querySelector('.sp-fill'), knob = el.querySelector('.sp-knob'), bar = el.querySelector('.sp-bar'),
-      lit = el.querySelector('.sp-lit'), scan = el.querySelector('.sp-scan'), glow = el.querySelector('.sp-glow'),
-      logo = el.querySelector('.sp-logo');
+  var MIN = reduz ? 800 : 3600, t0 = Date.now(), feito = false, carregou = false, fase = -1, ultimo = -1, comecou = false;
+  var area = el.querySelector('.sp-in'), pc = el.querySelector('.sp-pc b'), st = el.querySelector('.sp-st'),
+      fill = el.querySelector('.sp-fill'), knob = el.querySelector('.sp-knob'), bar = el.querySelector('.sp-bar'),
+      rev = el.querySelector('.sp-rev'), revImg = el.querySelector('.sp-rev img'), scan = el.querySelector('.sp-scan'),
+      glow = el.querySelector('.sp-glow'), logo = el.querySelector('.sp-logo'), dots = el.querySelectorAll('.sp-steps i');
   var barW = 0, logoW = 0;
 
   var FASES = [
@@ -22,26 +22,26 @@
     [1,    'Tudo pronto! ⚡']
   ];
 
-  /* mede uma vez (e só de novo se girar a tela): nada é medido durante a animação */
-  function mede() {
-    barW = bar ? bar.offsetWidth : 0; logoW = logo ? logo.offsetWidth : 0;
-  }
-  mede(); setTimeout(mede, 400); window.addEventListener('resize', mede);
+  /* mede uma vez (e de novo só se girar a tela): nada é medido durante a animação */
+  function mede() { barW = bar ? bar.offsetWidth : 0; logoW = logo ? Math.round(logo.offsetWidth) : 0; }
 
-  /* escreve só transform/opacity/clip-path: não muda o tamanho de nada na tela */
+  /* só transform/opacity: não repinta nem muda o tamanho de nada */
   function pinta(v) {
     if (fill) fill.style.transform = 'scaleX(' + v.toFixed(4) + ')';
     if (knob) knob.style.transform = 'translate3d(' + (v * barW).toFixed(1) + 'px,0,0)';
-    if (lit) lit.style.clipPath = 'inset(0 ' + ((1 - v) * 100).toFixed(2) + '% 0 0)';
-    if (scan) { scan.style.transform = 'translate3d(' + (v * logoW).toFixed(1) + 'px,0,0)'; scan.style.opacity = (1 - v * v * v).toFixed(3); }
+    var off = Math.round((1 - v) * logoW);
+    if (rev) rev.style.transform = 'translate3d(' + (-off) + 'px,0,0)';
+    if (revImg) revImg.style.transform = 'translate3d(' + off + 'px,0,0)';
+    if (scan) { scan.style.transform = 'translate3d(' + (logoW - off) + 'px,0,0)'; scan.style.opacity = (1 - v * v * v).toFixed(3); }
     if (glow) glow.style.opacity = (0.2 + v * 0.8).toFixed(3);
     var n = Math.round(v * 100);
     if (n !== ultimo) {
       ultimo = n; if (pc) pc.textContent = n;
       var f = 0; for (var i = 0; i < FASES.length; i++) if (v >= FASES[i][0]) f = i;
-      if (f !== fase && st) {
-        fase = f; st.textContent = FASES[f][1];
-        st.classList.remove('sw'); void st.offsetWidth; st.classList.add('sw');
+      if (f !== fase) {
+        fase = f;
+        if (st) { st.textContent = FASES[f][1]; st.classList.remove('sw'); void st.offsetWidth; st.classList.add('sw'); }
+        for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('on', d <= Math.min(f, dots.length - 1));
       }
     }
   }
@@ -52,7 +52,6 @@
     pinta(Math.min(carregou ? 1 : 0.99, 1 - Math.pow(1 - t, 2)));
     requestAnimationFrame(tick);
   }
-  pinta(0); requestAnimationFrame(tick);
 
   function fechar() {
     if (feito) return; feito = true;
@@ -73,8 +72,24 @@
     }, resta);
   }
 
-  if (document.readyState === 'complete') pronto(); else window.addEventListener('load', pronto);
-  setTimeout(fechar, 8000);                       /* garantia: nunca fica preso */
+  /* só começa depois da fonte carregar (no máximo 1,4 s): assim o texto nunca muda de tamanho no meio */
+  function comeca() {
+    if (comecou || feito) return; comecou = true;
+    el.classList.add('sp-go');
+    t0 = Date.now(); mede(); setTimeout(mede, 400); pinta(0); requestAnimationFrame(tick);
+    if (document.readyState === 'complete') pronto(); else window.addEventListener('load', pronto);
+  }
+  mede(); pinta(0);
+  window.addEventListener('resize', mede);
+  var limite = setTimeout(comeca, 1400);
+  try {
+    if (document.fonts && document.fonts.load) {
+      Promise.all([document.fonts.load('700 40px Poppins'), document.fonts.load('500 16px Poppins'), document.fonts.load('600 14px Poppins')])
+        .then(function () { clearTimeout(limite); comeca(); }, function () { clearTimeout(limite); comeca(); });
+    }
+  } catch (e) { clearTimeout(limite); comeca(); }
+
+  setTimeout(fechar, 9000);                       /* garantia: nunca fica preso */
   el.addEventListener('click', fechar);
   var pular = el.querySelector('.sp-skip'); if (pular) pular.addEventListener('click', fechar);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') fechar(); });
