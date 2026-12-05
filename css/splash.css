@@ -160,9 +160,13 @@ html[data-splash="on"],html[data-splash="on"] body{overflow:hidden}
   .sp-rib path{animation:none;stroke-dashoffset:0}
   .sp-logo{animation-name:sp-logo-m}
   .sp-t .w{animation-name:sp-word-m}
-  .sp-eb{margin-bottom:12px;font-size:11px;letter-spacing:3.4px}
+  .sp-eb{margin-bottom:30px;font-size:11px;letter-spacing:3.4px}
   .sp-eb i{width:30px}
-  .sp-stage{margin-bottom:20px}
+  /* anéis menores: ficam em volta da logo sem invadir o texto */
+  .sp-stage{width:min(72vw,320px);margin-bottom:36px}
+  .sp-plate{width:98%;margin:-49% 0 0 -49%}
+  .sp-arc{width:96%;margin:-48% 0 0 -48%}
+  .sp-arc.r2{width:82%;margin:-41% 0 0 -41%}
   .sp-loader{margin-top:18px}
   .sp-slides{height:58px;margin-top:16px}
   .sp-sl,.sp-final{gap:12px;padding:0 14px}
@@ -171,7 +175,9 @@ html[data-splash="on"],html[data-splash="on"] body{overflow:hidden}
   .sp-sl small,.sp-final small{font-size:11.5px}
   .sp-track{gap:40px;padding-right:40px}
   .sp-track img{height:22px}
-  .sp-brands{height:calc(64px + env(safe-area-inset-bottom,0px))}
+  /* faixa de marcas encaixada dentro da moldura (sem cobrir os cantos) */
+  .sp-brands{left:11px;right:11px;bottom:11px;height:56px;padding-bottom:0;border-radius:0 0 18px 18px;border-top:1px solid #ffffff14;box-shadow:0 -22px 34px 6px #040816}
+  .sp-wrap{padding-bottom:88px}
 }
 @media(max-height:780px) and (min-width:601px){
   .sp-stage{width:min(36vw,300px);margin-bottom:20px}
@@ -181,7 +187,7 @@ html[data-splash="on"],html[data-splash="on"] body{overflow:hidden}
 }
 @media(max-height:700px){
   .sp-eb{display:none}
-  .sp-stage{width:min(52vw,250px);margin-bottom:12px}
+  .sp-stage{width:min(56vw,250px);margin:22px 0 28px}
   .sp-steps{display:none}
 }
 @media(max-height:600px){.sp-slides{display:none}}
