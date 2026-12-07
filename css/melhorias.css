@@ -1,10 +1,11 @@
 /* =====================================================================
-   FlashStore · melhorias.css  (v1)
+   FlashStore · melhorias.css  (v2)
    Acabamento de visual e usabilidade para COMPUTADOR e CELULAR.
 
-   >>> NÃO altera nenhuma cor, gradiente ou brilho do site. <<<
-   Só mexe em: área de toque, tamanho de texto, espaçamento, alinhamento,
-   menu em telas médias, botão "Compartilhar" e rolagem lateral.
+   >>> Mantém a mesma paleta de cores do site (nenhuma cor nova). <<<
+   Mexe em: área de toque, tamanho de texto, espaçamento, alinhamento,
+   menu em telas médias, botão "Compartilhar", rolagem lateral e a
+   profundidade/suavidade do fundo (seção 11).
 
    Este arquivo deve ser carregado POR ÚLTIMO (depois dos outros .css).
    Para desfazer tudo: remova a linha <link> que chama este arquivo.
@@ -112,6 +113,19 @@ button,.opt,.amt,.cta,.buy,.ghost,.all,.cart{touch-action:manipulation}
 
 /* ---------- 9. Telas de login / cadastro: fundo não pode passar da largura da tela ---------- */
 .auth-bg{max-width:100%;overflow:hidden}
+
+
+/* ---------- 11. Fundo e transições (mesma paleta, só mais profundidade e suavidade) ---------- */
+/* a luz do destaque (hero) some suave no topo, sem "corte" seco entre a faixa de logos e o destaque */
+.hero::before{
+  -webkit-mask-image:linear-gradient(transparent,#000 20%,#000 72%,transparent);
+  mask-image:linear-gradient(transparent,#000 20%,#000 72%,transparent);
+}
+/* vinheta leve nas bordas: usa o tom mais escuro do próprio fundo e dá profundidade ao centro */
+body[data-page="site"]::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 40%,transparent 62%,#03060c99);
+}
 
 
 /* ---------- 10. Quem prefere menos movimento ---------- */
