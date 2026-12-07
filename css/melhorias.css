@@ -1,0 +1,120 @@
+/* =====================================================================
+   FlashStore · melhorias.css  (v1)
+   Acabamento de visual e usabilidade para COMPUTADOR e CELULAR.
+
+   >>> NÃO altera nenhuma cor, gradiente ou brilho do site. <<<
+   Só mexe em: área de toque, tamanho de texto, espaçamento, alinhamento,
+   menu em telas médias, botão "Compartilhar" e rolagem lateral.
+
+   Este arquivo deve ser carregado POR ÚLTIMO (depois dos outros .css).
+   Para desfazer tudo: remova a linha <link> que chama este arquivo.
+   ===================================================================== */
+
+
+/* ---------- 1. Base: texto mais nítido e quebras de linha mais bonitas ---------- */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  overflow-x:clip;               /* evita "balançar" para o lado no celular */
+}
+body{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,.resale-main h2,.help h3{text-wrap:balance}   /* títulos sem palavra sozinha na última linha */
+p,li{text-wrap:pretty}
+
+/* toque no celular: sem "flash" cinza e sem zoom ao tocar duas vezes */
+a,button,label,.opt,.amt{-webkit-tap-highlight-color:transparent}
+button,.opt,.amt,.cta,.buy,.ghost,.all,.cart{touch-action:manipulation}
+
+
+/* ---------- 2. Áreas de toque (mínimo recomendado: 44px) ---------- */
+/* bolinhas dos carrosséis: continuam do mesmo tamanho, mas o dedo "acerta" mais fácil */
+.car-dots button,
+.rail-dots button{position:relative}
+.car-dots button::before,
+.rail-dots button::before{content:"";position:absolute;inset:-18px -4px}
+
+/* abas do destaque (Netflix / Disney / Prime...) */
+.hero .hdots{margin-top:12px}
+.hero .hdots button{padding-top:17px;min-height:44px}
+
+/* botões pequenos do rodapé */
+.ft-mini a,
+.shr-ft-btn{min-height:44px}
+
+
+/* ---------- 3. Textos pequenos demais ---------- */
+.wrap .cats .tag{font-size:10px}                 /* etiqueta "Em breve" */
+.rt-head span{font-size:11px}                    /* "Preço sob consulta" */
+@media(max-width:560px){
+  .wrap .cats .tag{font-size:9.5px}
+}
+
+
+/* ---------- 4. Menu e carrinho em telas médias (notebook pequeno / tablet deitado) ---------- */
+.cart,
+.cart .lbl{white-space:nowrap}                   /* "Meu Carrinho" nunca quebra em 2 linhas */
+@media(min-width:1001px) and (max-width:1180px){
+  .nav{gap:12px}
+  nav a{padding:9px 10px;gap:6px;font-size:13.5px}
+}
+
+
+/* ---------- 5. Destaque (hero) em tablet: menos espaço vazio em volta da logo ---------- */
+@media(min-width:561px) and (max-width:1000px){
+  .stage{height:220px}
+  .brand img{height:140px}
+}
+
+
+/* ---------- 6. Celular: botão "Compartilhar" sempre compacto (não cobre o conteúdo) ---------- */
+@media(max-width:760px){
+  .shr-fab,
+  .shr-fab.mini{padding:0 7px;gap:0}
+  .shr-fab .shr-fab-tx{max-width:0;opacity:0}
+}
+
+
+/* ---------- 7. Computador: "Compartilhar" não cobre mais o "Voltar ao topo" ---------- */
+@media(min-width:761px){
+  .sf .ft-bot-in{
+    flex-wrap:wrap;
+    row-gap:12px;
+    padding-right:max(4px,calc(240px - max(24px,(100vw - 1220px) / 2)));
+  }
+}
+
+
+/* ---------- 8. Aparelhos de toque: sem efeito de "hover" que fica preso ---------- */
+@media(hover:none){
+  .card:hover,
+  #recargas .card:hover,
+  #streamings .card:hover,
+  .cats a:hover,
+  .cta:hover,
+  .all:hover,
+  .ft-top:hover,
+  .shr-ft-btn:hover{transform:none}
+}
+
+/* resposta ao toque/clique nos botões principais */
+.buy:active,
+.cta:active,
+.ghost:active,
+.all:active,
+.cart:active,
+.cats a:active,
+.ft-top:active{transform:scale(.97)}
+
+
+/* ---------- 9. Telas de login / cadastro: fundo não pode passar da largura da tela ---------- */
+.auth-bg{max-width:100%;overflow:hidden}
+
+
+/* ---------- 10. Quem prefere menos movimento ---------- */
+@media(prefers-reduced-motion:reduce){
+  .buy:active,.cta:active,.ghost:active,.all:active,.cart:active,.cats a:active,.ft-top:active{transform:none}
+}
