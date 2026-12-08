@@ -2573,3 +2573,39 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
   .wrap .cats a.feat .mini{flex-wrap:wrap}
   .wrap .cats a.feat .mini i{flex:1 0 28%}
 }
+
+/* ---------- v16: bem mais espaço e acabamento mais limpo ---------- */
+.hero .tagline{flex-direction:column;align-items:center;justify-content:center;gap:26px;margin-top:72px;padding:64px 0 0}
+.hero .tagline h3{width:auto;margin:0;font-size:42px;text-align:center}
+.hero .tagline .pts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.hero .tagline .pts p{padding:11px 22px 11px 12px;border-radius:99px;background:#ffffff0a;border:1px solid #ffffff17}
+.hero+.wrap>.cats{gap:32px;margin:60px 0 112px}
+.wrap .cats a.feat{padding:48px 44px;border-radius:32px;column-gap:26px;background:radial-gradient(80% 90% at 0 0,color-mix(in srgb,var(--c) 24%,transparent),transparent 70%),#0b1431}
+.wrap .cats a.feat .ct b{font-size:25px}
+.wrap .cats a.feat .ct small{margin-top:4px}
+.wrap .cats a.feat .mini{gap:14px;margin-top:40px;padding:0;border:0}
+.wrap .cats a.feat .mini i{height:58px;border-radius:16px;background:#ffffff0b;box-shadow:none}
+.wrap .cats a:not(.feat),.wrap .cats a[data-soon]{gap:30px;min-height:216px;padding:36px 30px;border-radius:28px;background:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),#0b1431}
+.wrap .cats a:not(.feat) .ct{gap:10px}
+.wrap .cats a[data-soon] .tag{top:36px;right:26px}
+
+@media(max-width:1000px){
+  .hero .tagline{margin-top:56px;padding-top:48px}
+  .hero .tagline h3{font-size:34px}
+  .hero+.wrap>.cats{gap:22px;margin:44px 0 80px}
+  .wrap .cats a.feat{padding:36px 30px}
+}
+@media(max-width:560px){
+  .hero .tagline{display:flex;flex-direction:column;gap:22px;margin-top:44px;padding-top:44px}
+  .hero .tagline h3{font-size:clamp(24px,7.4vw,30px)}
+  .hero .tagline .pts{gap:10px}
+  .hero .tagline .pts p{padding:8px 14px 8px 9px}
+  .hero+.wrap>.cats{gap:18px;margin:36px 0 64px}
+  .wrap .cats a.feat{column-gap:14px;padding:30px 20px;border-radius:26px}
+  .wrap .cats a.feat .ct b{font-size:17px}
+  .wrap .cats a.feat .mini{gap:8px;margin-top:28px}
+  .wrap .cats a.feat .mini i{height:44px}
+  .wrap .cats a:not(.feat),.wrap .cats a[data-soon]{gap:24px;min-height:212px;padding:26px 18px;border-radius:22px}
+  .wrap .cats a:not(.feat) .ct{gap:8px}
+}
+@media(max-width:339px){.wrap .cats a:not(.feat),.wrap .cats a[data-soon]{min-height:0}}
