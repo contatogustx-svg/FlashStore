@@ -2611,12 +2611,12 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
 @media(max-width:339px){.wrap .cats a:not(.feat),.wrap .cats a[data-soon]{min-height:0}}
 
 /* ---------- afasta os cartões pequenos dos grandes (Recargas/Streamings) ---------- */
-.wrap .cats>a:nth-child(n+3){margin-top:24px}          /* computador: 56px no total */
+.wrap .cats>a:nth-child(n+3){margin-top:64px}          /* computador: 96px no total */
 @media(max-width:1000px){
   .wrap .cats>a:nth-child(n+3){margin-top:0}
-  .wrap .cats>a:nth-child(3),.wrap .cats>a:nth-child(4){margin-top:18px}  /* tablet: 40px */
+  .wrap .cats>a:nth-child(3),.wrap .cats>a:nth-child(4){margin-top:50px}  /* tablet: 72px */
 }
 @media(max-width:560px){
-  .wrap .cats>a:nth-child(3),.wrap .cats>a:nth-child(4){margin-top:16px}  /* celular: 34px */
+  .wrap .cats>a:nth-child(3),.wrap .cats>a:nth-child(4){margin-top:38px}  /* celular: 56px */
 }
 @media(max-width:339px){.wrap .cats>a:nth-child(4){margin-top:0}}
