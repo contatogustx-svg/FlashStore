@@ -2512,3 +2512,49 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
   .wrap .cats a.feat .mini i{height:34px}
 }
 @media(prefers-reduced-motion:reduce){.hero .tagline p{transition:none}}
+
+
+/* ===================================================================
+   CATEGORIAS v14 — espaçamento e visual (computador, tablet e celular)
+   =================================================================== */
+.wrap .cats{--gap:16px;gap:var(--gap);margin-top:8px}
+.hero .tagline{padding:22px 30px;gap:14px 12px;border-radius:22px}
+.hero .tagline h3{font-size:28px;letter-spacing:-.3px}
+.hero .tagline p{padding:8px 18px 8px 8px;border:1px solid #6ea8ff2e;background:#ffffff0a;font-size:14px}
+.wrap .cats a.feat{padding:30px 28px;min-height:156px}
+.wrap .cats a.feat .ct b{margin-bottom:4px}
+.wrap .cats a:not(.feat){align-items:center;min-height:124px;padding:22px 18px;gap:16px;border-radius:22px}
+.wrap .cats a:not(.feat) .ct{gap:5px}
+.wrap .cats a[data-soon]{padding:22px 18px}
+.wrap .cats a[data-soon] .tag{display:block;top:10px;bottom:auto;right:12px}
+
+/* tablet e notebook pequeno: 2 colunas, texto com folga */
+@media(max-width:1000px){
+  .wrap .cats{--gap:14px}
+  .hero .tagline{justify-content:center;padding:20px}
+  .hero .tagline h3{width:100%;text-align:center}
+}
+
+/* celular */
+@media(max-width:560px){
+  .wrap .cats{--gap:12px;margin-top:0}
+  .hero .tagline{gap:14px 8px;padding:20px 12px 14px;border-radius:20px}
+  .hero .tagline h3{font-size:clamp(20px,6.2vw,25px);padding:0}
+  .hero .tagline p{margin:0;padding:12px 4px;gap:8px;border-radius:14px;font-size:12px}
+  .wrap .cats a.feat{min-height:0;padding:18px 14px;row-gap:16px}
+  .wrap .cats a.feat .ct b{margin:0}
+  .wrap .cats a:not(.feat),.wrap .cats a[data-soon]{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:12px;padding:18px 10px;min-height:0}
+  /* etiqueta "Em breve" embaixo do texto, centralizada, sem encostar no ícone */
+  .wrap .cats a[data-soon] .tag{position:static;margin-top:auto;font-size:9px;padding:3px 10px}
+}
+@media(max-width:339px){
+  .wrap .cats a:not(.feat){grid-column:1/-1}
+  .wrap .cats a.feat .mini{flex-wrap:wrap}
+  .wrap .cats a.feat .mini i{flex:1 0 28%}
+}
+/* aproxima os cartões da faixa (só na Início) */
+.hero .hero-grid{padding-bottom:0}
+.hero{margin-bottom:0;padding-bottom:0}
+.wrap .cats{margin-top:0;padding-top:0}
+.hero+.wrap>.cats{margin-top:20px}
+@media(max-width:560px){.hero+.wrap>.cats{margin-top:14px}}
