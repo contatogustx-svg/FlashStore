@@ -1,5 +1,5 @@
 /* ===================================================================
-   HERO v7 — "palco de cinema"
+   HERO v7 — logo limpa + efeito de cada marca
    Fica por último (depois de melhorias.css) de propósito: só sobrescreve
    o visual do destaque do início. O JS não mudou: a cor de cada slide
    continua vindo de --brand.
@@ -24,8 +24,8 @@
 .hero::before{
   inset:-10% -6% 0;
   background:
-    radial-gradient(34% 56% at 76% 46%,color-mix(in srgb,var(--brand) 50%,transparent),transparent 72%),
-    radial-gradient(26% 38% at 96% 6%,color-mix(in srgb,var(--brand) 38%,#6a45ff),transparent 70%),
+    radial-gradient(34% 56% at 76% 46%,color-mix(in srgb,var(--brand) 42%,transparent),transparent 72%),
+    radial-gradient(26% 38% at 96% 6%,color-mix(in srgb,var(--brand) 24%,#6a45ff),transparent 70%),
     radial-gradient(34% 50% at 6% 22%,#2a5bdc66,transparent 72%),
     radial-gradient(40% 40% at 38% 112%,#5a2fd04a,transparent 72%);
   opacity:.9;
@@ -92,87 +92,53 @@
 .hero .from-p .fp-l{color:var(--b-soft);opacity:.9}
 .hero .from-t::before{background:linear-gradient(180deg,transparent,#ffffff30,transparent);width:1px}
 
-/* ---------- 3) Vitrine da logo ---------- */
+/* ---------- 3) Vitrine da logo: limpa, só com o efeito próprio de cada marca ---------- */
 .hero .stage{height:auto;min-height:0;padding:0;overflow:visible}
+/* sem holofote, sem pedestal, sem anéis, sem luz atrás da logo */
+.hero .stage::before,.hero .stage::after,
+.hero .show::before,.hero .show::after,
+.hero .show .brand::before,.hero .show .brand::after{content:none;display:none;animation:none}
 
-/* medidas da vitrine (mudam por tamanho de tela) */
-.hero .show{
-  --bh:350px;                       /* altura do palco da logo */
-  --py:calc(var(--bh) * .80);       /* altura do centro do pedestal */
-  --pw:350px;                       /* largura do pedestal */
-  --rw:460px;                       /* diâmetro da luz que gira */
-  --s:1;                            /* escala da logo */
-  width:min(100%,540px)}
-
-/* holofote: cone de luz que desce do alto até o pedestal */
-.hero .stage::before{
-  content:"";position:absolute;z-index:-1;left:50%;top:-240px;bottom:0;
-  width:min(118%,660px);height:auto;aspect-ratio:auto;border-radius:0;
-  transform:translateX(-50%);filter:blur(10px);opacity:.55;animation:h7Beam 6s ease-in-out infinite;
-  background:linear-gradient(180deg,transparent 4%,color-mix(in srgb,var(--brand) 34%,transparent) 62%,color-mix(in srgb,var(--brand) 16%,transparent));
-  clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
-
-/* pedestal de vidro (elipse com brilho + anéis) */
-.hero .show::before{
-  content:"";display:block;position:absolute;z-index:0;inset:auto;padding:0;
-  left:50%;top:var(--py);width:var(--pw);height:calc(var(--pw) * .27);
-  translate:-50% -50%;border-radius:50%;
-  -webkit-mask:none;mask:none;animation:h7Pulse 5s ease-in-out infinite;
-  background:
-    radial-gradient(closest-side,color-mix(in srgb,var(--brand) 70%,#fff 14%) 0,color-mix(in srgb,var(--brand) 42%,transparent) 45%,color-mix(in srgb,var(--brand) 10%,transparent) 86%,transparent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb,var(--brand) 50%,#ffffff55),
-    inset 0 6px 18px -6px #ffffff40,
-    0 0 0 14px color-mix(in srgb,var(--brand) 8%,transparent),
-    0 0 0 15px color-mix(in srgb,var(--brand) 28%,transparent),
-    0 0 0 34px color-mix(in srgb,var(--brand) 4%,transparent),
-    0 0 70px -4px color-mix(in srgb,var(--brand) 60%,transparent)}
-
-/* luz que gira em volta do pedestal (um cometa na cor da marca) */
-.hero .show::after{
-  content:"";display:block;position:absolute;z-index:0;inset:auto;
-  left:50%;top:var(--py);width:var(--rw);height:auto;aspect-ratio:1;
-  translate:-50% -50%;border-radius:50%;opacity:1;transition:none;
-  transform:rotateX(74deg) rotateZ(0deg);
-  background:conic-gradient(from 0deg,transparent 0 58%,color-mix(in srgb,var(--brand) 70%,#fff 12%) 97%,transparent 100%);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
-  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
-  filter:drop-shadow(0 0 6px var(--brand));
-  animation:h7Orbit 8s linear infinite}
-
-/* palco: a logo "pousa" sempre na mesma altura, acima do pedestal */
+.hero .show{--bh:340px;--s:1;width:min(100%,560px);padding:0;overflow:visible;border-radius:0;background:none;box-shadow:none}
 .hero .show .brand{
-  height:var(--bh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  padding-bottom:calc(var(--bh) - var(--py) + 50px)}
-.hero .show .brand::after{display:none}
-.hero .show .brand::before{
-  left:50%;top:calc(var(--py) - 100px);width:96%;height:70%;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 38%,transparent),transparent)}
-
+  position:relative;z-index:1;height:var(--bh);display:grid;place-items:center;padding:0;overflow:visible;
+  border:0;border-radius:0;background:none;box-shadow:none}
 .hero .show .brand img{
-  width:calc(340px * var(--s));height:auto;max-width:82%;aspect-ratio:320/104;margin:0;
-  object-fit:contain;
-  filter:drop-shadow(0 0 28px color-mix(in srgb,var(--brand) 46%,transparent)) drop-shadow(0 12px 16px #000a);
-  -webkit-box-reflect:below 2px linear-gradient(transparent 56%,#ffffff2b)}
-.hero .show .brand b{margin:0;font-size:46px;font-weight:800;font-style:italic}
-/* proporção e tamanho de cada logo (para todas parecerem do mesmo peso) */
+  width:calc(400px * var(--s));height:auto;max-width:88%;aspect-ratio:320/104;margin:0;object-fit:contain;
+  filter:drop-shadow(0 10px 18px #000a);-webkit-box-reflect:initial}
+.hero .show .brand b{margin:0;font-size:56px;font-weight:800;font-style:italic}
 .hero .show[data-fx="netflix"]   .brand img{aspect-ratio:320/104}
-.hero .show[data-fx="disney"]    .brand img{aspect-ratio:320/186;width:calc(250px * var(--s))}
-.hero .show[data-fx="prime"]     .brand img{aspect-ratio:320/112;width:calc(300px * var(--s))}
-.hero .show[data-fx="hbo"]       .brand img{aspect-ratio:320/238;width:calc(204px * var(--s))}
-.hero .show[data-fx="spotify"]   .brand img{aspect-ratio:1051/316;width:calc(330px * var(--s))}
-.hero .show[data-fx="paramount"] .brand img{aspect-ratio:586/370;width:calc(236px * var(--s))}
+.hero .show[data-fx="disney"]    .brand img{aspect-ratio:320/186;width:calc(300px * var(--s))}
+.hero .show[data-fx="prime"]     .brand img{aspect-ratio:320/112;width:calc(360px * var(--s))}
+.hero .show[data-fx="hbo"]       .brand img{aspect-ratio:320/238;width:calc(240px * var(--s))}
+.hero .show[data-fx="spotify"]   .brand img{aspect-ratio:1051/316;width:calc(380px * var(--s))}
+.hero .show[data-fx="paramount"] .brand img{aspect-ratio:586/370;width:calc(290px * var(--s))}
 
-/* o efeito próprio de cada marca fica atrás da logo, sem invadir o pedestal */
-.hero .show[data-fx="spotify"] .fx-eq{height:46%;bottom:22%}
-.hero .show[data-fx="prime"] .fx-swoosh{display:none}
+/* efeito da marca: ocupa o palco todo e se dissolve nas bordas */
+.hero .show .fx{
+  inset:-6% -16%;
+  -webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 40%,transparent 100%)}
 
-/* benefícios: pílulas de vidro */
-.hero .show .meta{position:relative;z-index:2;gap:10px;margin-top:4px}
+/* Netflix: faixas de luz vermelhas, como na abertura */
+.fx-beams i{opacity:0}
+@keyframes h7Beam2{0%,100%{opacity:0;transform:translateX(-30px) scaleY(.85)}50%{opacity:.8;transform:translateX(30px) scaleY(1)}}
+.fx-beams i{animation-name:h7Beam2}
+/* Spotify: equalizador atrás da logo */
+.hero .show[data-fx="spotify"] .fx-eq{height:62%;bottom:4%}
+.fx-eq i{opacity:.8}
+/* Prime Video: traço de luz que corre por baixo da logo */
+.hero .show[data-fx="prime"] .fx-swoosh{display:block;left:16%;right:16%;bottom:20%;height:30%}
+/* HBO Max: chuvisco de TV mais visível */
+.hero .show[data-fx="hbo"] .fx-static{opacity:.16}
+/* Paramount+: só as estrelas (sem raios girando) */
+.hero .show[data-fx="paramount"] .fx-rays{display:none}
+
+/* benefícios: duas pílulas de vidro soltas embaixo */
+.hero .show .meta{
+  position:relative;z-index:2;display:flex;justify-content:center;gap:12px;margin:0;border:0;background:none}
 .hero .show .meta span{
-  padding:10px 18px 10px 10px;font-weight:500;color:#e8eefc;
+  flex:0 0 auto;padding:10px 18px 10px 10px;border-radius:99px;font-size:13.5px;font-weight:500;color:#eaf0fd;
   background:var(--glass);border:1px solid var(--edge);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 12px 26px -16px var(--b-glow),inset 0 1px 0 #ffffff1c}
@@ -182,28 +148,21 @@
   color:var(--b-soft);background:color-mix(in srgb,var(--brand) 26%,transparent);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 45%,transparent)}
 
+/* título maior */
+.hero h1{font-size:clamp(50px,5.6vw,76px)}
+
 /* ---------- 4) Tablet ---------- */
 @media(max-width:1000px){
-  .hero .show{--bh:310px;--pw:310px;--rw:410px;--s:.9;width:min(100%,460px)}
-  .hero .stage{padding:0}
-  .hero .stage::before{top:-160px}
+  .hero .show{--bh:290px;--s:.88;width:min(100%,480px)}
 }
 
 /* ---------- 5) Celular ---------- */
 @media(max-width:560px){
-  .hero .show{--bh:250px;--py:calc(var(--bh) * .78);--pw:250px;--rw:320px;--s:.68;width:min(100%,360px)}
-  .hero .stage::before{top:-90px;filter:blur(8px);opacity:.5}
-  .hero .show .brand{padding-bottom:calc(var(--bh) - var(--py) + 36px)}
-  .hero .show .brand::before{top:calc(var(--py) - 80px)}
-  .hero .show .meta{gap:8px;margin-top:0}
+  .hero .show{--bh:210px;--s:.64;width:min(100%,360px)}
+  .hero .show .brand b{font-size:40px}
+  .hero .show .meta{gap:8px}
   .hero .show .meta span{padding:8px 13px 8px 8px;font-size:12px}
   .hero .cta{padding:7px 7px 7px 24px;justify-content:space-between;width:100%}
   .hero .ghost{justify-content:center}
-  .hero h1{filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--brand) 38%,transparent))}
-}
-
-/* ---------- 6) Leve e acessível ---------- */
-@media(prefers-reduced-motion:reduce){
-  .hero .show::before,.hero .show::after,.hero .stage::before{animation:none!important}
-  .hero .show::after{transform:rotateX(74deg) rotateZ(40deg)}
+  .hero h1{font-size:clamp(40px,12vw,56px);filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--brand) 38%,transparent))}
 }
