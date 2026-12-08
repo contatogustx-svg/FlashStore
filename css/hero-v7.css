@@ -1,0 +1,209 @@
+/* ===================================================================
+   HERO v7 — "palco de cinema"
+   Fica por último (depois de melhorias.css) de propósito: só sobrescreve
+   o visual do destaque do início. O JS não mudou: a cor de cada slide
+   continua vindo de --brand.
+
+   Ideia: um holofote desce do alto, acende a logo sobre um pedestal de
+   vidro, e uma luz da cor da marca fica girando em volta. Fundo com
+   cor da marca + um segundo tom (violeta) para dar profundidade.
+   =================================================================== */
+
+@keyframes h7Orbit{to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes h7Pulse{50%{opacity:.7;transform:scale(1.05)}}
+@keyframes h7Beam{50%{opacity:.78}}
+
+.hero{
+  --b-soft:color-mix(in srgb,var(--brand) 52%,#fff);   /* tom claro da marca: ícones e textos pequenos */
+  --b-glow:color-mix(in srgb,var(--brand) 60%,transparent);
+  --glass:linear-gradient(180deg,#ffffff16,#ffffff06);
+  --edge:color-mix(in srgb,var(--brand) 30%,#ffffff22);
+}
+
+/* ---------- 1) Fundo ---------- */
+.hero::before{
+  inset:-10% -6% 0;
+  background:
+    radial-gradient(34% 56% at 76% 46%,color-mix(in srgb,var(--brand) 50%,transparent),transparent 72%),
+    radial-gradient(26% 38% at 96% 6%,color-mix(in srgb,var(--brand) 38%,#6a45ff),transparent 70%),
+    radial-gradient(34% 50% at 6% 22%,#2a5bdc66,transparent 72%),
+    radial-gradient(40% 40% at 38% 112%,#5a2fd04a,transparent 72%);
+  opacity:.9;
+}
+/* estrelas + grão fino de filme (dá textura, tira o aspecto "chapado") */
+.hero::after{
+  opacity:.6;
+  background-image:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),
+    radial-gradient(1.6px 1.6px at 18% 22%,#ffffffcc,#0000),radial-gradient(1px 1px at 72% 12%,#ffffffa0,#0000),
+    radial-gradient(2px 2px at 44% 68%,#a6d8ffd0,#0000),radial-gradient(1px 1px at 88% 78%,#ffffff90,#0000),
+    radial-gradient(1.5px 1.5px at 8% 84%,#ffffffb0,#0000),radial-gradient(1px 1px at 58% 36%,#ffffff80,#0000),
+    radial-gradient(1.4px 1.4px at 33% 8%,#ffffffa0,#0000),radial-gradient(1px 1px at 94% 44%,#a6d8ffb0,#0000);
+  background-size:180px 180px,340px 300px,340px 300px,340px 300px,340px 300px,340px 300px,340px 300px,340px 300px,340px 300px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 62% 42%,#000 20%,transparent 85%);
+  mask-image:radial-gradient(ellipse 70% 80% at 62% 42%,#000 20%,transparent 85%);
+}
+
+/* ---------- 2) Texto da esquerda ---------- */
+/* etiqueta: chip de vidro com a cor da marca */
+.hero .hero-text .pill{
+  padding:7px 15px 7px 11px;margin-bottom:18px;border-radius:99px;
+  border:1px solid color-mix(in srgb,var(--brand) 42%,#ffffff1c);
+  background:color-mix(in srgb,var(--brand) 14%,#ffffff07);
+  color:var(--b-soft);font-size:13px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 10px 26px -14px var(--b-glow),inset 0 1px 0 #ffffff1c}
+.hero .hero-text .pill .ic{width:15px;height:15px;color:inherit}
+
+/* título: branco com leve descida para azul-gelo; a 2ª palavra leva a cor da marca */
+.hero h1{
+  padding-right:.12em;text-shadow:none;
+  background:linear-gradient(180deg,#fff 28%,#bccaee 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 12px 38px color-mix(in srgb,var(--brand) 42%,transparent))}
+.hero h1 .grad{
+  padding-right:.1em;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--brand) 42%,#fff),color-mix(in srgb,var(--brand) 92%,#fff 8%) 70%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h2{color:#d9e2f7;font-weight:500}
+
+/* benefícios: bolinhas na cor da marca (antes eram sempre azuis) */
+.hero .checks{gap:12px}
+.hero .checks li{color:#d3dcf1}
+.hero .checks .ic{
+  background:color-mix(in srgb,var(--brand) 26%,#ffffff08);color:var(--b-soft);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 50%,transparent),0 6px 16px -8px var(--b-glow)}
+
+/* botões: principal branco (contraste em qualquer marca) + vidro */
+.hero .cta{
+  gap:18px;padding:7px 7px 7px 26px;border-radius:99px;
+  background:#fff;color:#070b1c;font-weight:700;font-size:16px;
+  box-shadow:0 16px 36px -12px color-mix(in srgb,var(--brand) 80%,transparent),0 0 0 1px #ffffff40,inset 0 -2px 0 #0000001a}
+.hero .cta .ic{
+  box-sizing:content-box;width:16px;height:16px;padding:11px;border-radius:50%;
+  background:#070b1c;color:#fff;stroke-width:2.4;transition:transform .3s cubic-bezier(.3,1,.4,1)}
+.hero .cta:hover .ic{transform:translateX(3px)}
+.hero .ghost{
+  padding:15px 24px;border-radius:99px;font-size:15px;color:#e9effc;
+  border:1px solid #ffffff2b;background:#ffffff0d;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero .ghost:hover{border-color:color-mix(in srgb,var(--brand) 60%,#fff);background:color-mix(in srgb,var(--brand) 16%,#ffffff0a)}
+
+/* preço */
+.hero .from-p .fp-v b{font-size:34px;font-variant-numeric:tabular-nums}
+.hero .from-p .fp-l{color:var(--b-soft);opacity:.9}
+.hero .from-t::before{background:linear-gradient(180deg,transparent,#ffffff30,transparent);width:1px}
+
+/* ---------- 3) Vitrine da logo ---------- */
+.hero .stage{height:auto;min-height:0;padding:0;overflow:visible}
+
+/* medidas da vitrine (mudam por tamanho de tela) */
+.hero .show{
+  --bh:350px;                       /* altura do palco da logo */
+  --py:calc(var(--bh) * .80);       /* altura do centro do pedestal */
+  --pw:350px;                       /* largura do pedestal */
+  --rw:460px;                       /* diâmetro da luz que gira */
+  --s:1;                            /* escala da logo */
+  width:min(100%,540px)}
+
+/* holofote: cone de luz que desce do alto até o pedestal */
+.hero .stage::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-240px;bottom:0;
+  width:min(118%,660px);height:auto;aspect-ratio:auto;border-radius:0;
+  transform:translateX(-50%);filter:blur(10px);opacity:.55;animation:h7Beam 6s ease-in-out infinite;
+  background:linear-gradient(180deg,transparent 4%,color-mix(in srgb,var(--brand) 34%,transparent) 62%,color-mix(in srgb,var(--brand) 16%,transparent));
+  clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+
+/* pedestal de vidro (elipse com brilho + anéis) */
+.hero .show::before{
+  content:"";display:block;position:absolute;z-index:0;inset:auto;padding:0;
+  left:50%;top:var(--py);width:var(--pw);height:calc(var(--pw) * .27);
+  translate:-50% -50%;border-radius:50%;
+  -webkit-mask:none;mask:none;animation:h7Pulse 5s ease-in-out infinite;
+  background:
+    radial-gradient(closest-side,color-mix(in srgb,var(--brand) 70%,#fff 14%) 0,color-mix(in srgb,var(--brand) 42%,transparent) 45%,color-mix(in srgb,var(--brand) 10%,transparent) 86%,transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb,var(--brand) 50%,#ffffff55),
+    inset 0 6px 18px -6px #ffffff40,
+    0 0 0 14px color-mix(in srgb,var(--brand) 8%,transparent),
+    0 0 0 15px color-mix(in srgb,var(--brand) 28%,transparent),
+    0 0 0 34px color-mix(in srgb,var(--brand) 4%,transparent),
+    0 0 70px -4px color-mix(in srgb,var(--brand) 60%,transparent)}
+
+/* luz que gira em volta do pedestal (um cometa na cor da marca) */
+.hero .show::after{
+  content:"";display:block;position:absolute;z-index:0;inset:auto;
+  left:50%;top:var(--py);width:var(--rw);height:auto;aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%;opacity:1;transition:none;
+  transform:rotateX(74deg) rotateZ(0deg);
+  background:conic-gradient(from 0deg,transparent 0 58%,color-mix(in srgb,var(--brand) 70%,#fff 12%) 97%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  filter:drop-shadow(0 0 6px var(--brand));
+  animation:h7Orbit 8s linear infinite}
+
+/* palco: a logo "pousa" sempre na mesma altura, acima do pedestal */
+.hero .show .brand{
+  height:var(--bh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:calc(var(--bh) - var(--py) + 50px)}
+.hero .show .brand::after{display:none}
+.hero .show .brand::before{
+  left:50%;top:calc(var(--py) - 100px);width:96%;height:70%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 38%,transparent),transparent)}
+
+.hero .show .brand img{
+  width:calc(340px * var(--s));height:auto;max-width:82%;aspect-ratio:320/104;margin:0;
+  object-fit:contain;
+  filter:drop-shadow(0 0 28px color-mix(in srgb,var(--brand) 46%,transparent)) drop-shadow(0 12px 16px #000a);
+  -webkit-box-reflect:below 2px linear-gradient(transparent 56%,#ffffff2b)}
+.hero .show .brand b{margin:0;font-size:46px;font-weight:800;font-style:italic}
+/* proporção e tamanho de cada logo (para todas parecerem do mesmo peso) */
+.hero .show[data-fx="netflix"]   .brand img{aspect-ratio:320/104}
+.hero .show[data-fx="disney"]    .brand img{aspect-ratio:320/186;width:calc(250px * var(--s))}
+.hero .show[data-fx="prime"]     .brand img{aspect-ratio:320/112;width:calc(300px * var(--s))}
+.hero .show[data-fx="hbo"]       .brand img{aspect-ratio:320/238;width:calc(204px * var(--s))}
+.hero .show[data-fx="spotify"]   .brand img{aspect-ratio:1051/316;width:calc(330px * var(--s))}
+.hero .show[data-fx="paramount"] .brand img{aspect-ratio:586/370;width:calc(236px * var(--s))}
+
+/* o efeito próprio de cada marca fica atrás da logo, sem invadir o pedestal */
+.hero .show[data-fx="spotify"] .fx-eq{height:46%;bottom:22%}
+.hero .show[data-fx="prime"] .fx-swoosh{display:none}
+
+/* benefícios: pílulas de vidro */
+.hero .show .meta{position:relative;z-index:2;gap:10px;margin-top:4px}
+.hero .show .meta span{
+  padding:10px 18px 10px 10px;font-weight:500;color:#e8eefc;
+  background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 12px 26px -16px var(--b-glow),inset 0 1px 0 #ffffff1c}
+.hero .show .meta span+span{border-left:1px solid var(--edge)}
+.hero .show .meta .ic{
+  box-sizing:content-box;width:14px;height:14px;padding:6px;border-radius:50%;
+  color:var(--b-soft);background:color-mix(in srgb,var(--brand) 26%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 45%,transparent)}
+
+/* ---------- 4) Tablet ---------- */
+@media(max-width:1000px){
+  .hero .show{--bh:310px;--pw:310px;--rw:410px;--s:.9;width:min(100%,460px)}
+  .hero .stage{padding:0}
+  .hero .stage::before{top:-160px}
+}
+
+/* ---------- 5) Celular ---------- */
+@media(max-width:560px){
+  .hero .show{--bh:250px;--py:calc(var(--bh) * .78);--pw:250px;--rw:320px;--s:.68;width:min(100%,360px)}
+  .hero .stage::before{top:-90px;filter:blur(8px);opacity:.5}
+  .hero .show .brand{padding-bottom:calc(var(--bh) - var(--py) + 36px)}
+  .hero .show .brand::before{top:calc(var(--py) - 80px)}
+  .hero .show .meta{gap:8px;margin-top:0}
+  .hero .show .meta span{padding:8px 13px 8px 8px;font-size:12px}
+  .hero .cta{padding:7px 7px 7px 24px;justify-content:space-between;width:100%}
+  .hero .ghost{justify-content:center}
+  .hero h1{filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--brand) 38%,transparent))}
+}
+
+/* ---------- 6) Leve e acessível ---------- */
+@media(prefers-reduced-motion:reduce){
+  .hero .show::before,.hero .show::after,.hero .stage::before{animation:none!important}
+  .hero .show::after{transform:rotateX(74deg) rotateZ(40deg)}
+}
