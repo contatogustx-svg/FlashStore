@@ -2709,3 +2709,8 @@ header #cartBtn i{position:static;display:grid;place-items:center;min-width:26px
   header #cartBtn .ic{width:23px;height:23px}
   header #cartBtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;border:2px solid #060a14;background:#fff;font-size:11px}
 }
+
+/* ---------- logos dos produtos no carrinho: sempre encaixadas ---------- */
+.drawer .item .tile,.drawer .item .tile.logo{position:relative;display:grid;place-items:center;overflow:hidden;box-sizing:border-box;padding:0}
+.drawer .item .tile.logo img{position:absolute;inset:0;margin:auto;box-sizing:border-box;display:block;width:80%!important;height:62%!important;max-width:none!important;max-height:none!important;padding:0;object-fit:contain;object-position:center;transform:none!important}
+.drawer .item .tile.word{padding:4px;text-align:center;line-height:1.05;font-size:12px;white-space:normal;overflow-wrap:anywhere}
