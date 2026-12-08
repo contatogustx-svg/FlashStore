@@ -2714,3 +2714,5 @@ header #cartBtn i{position:static;display:grid;place-items:center;min-width:26px
 .drawer .item .tile,.drawer .item .tile.logo{position:relative;display:grid;place-items:center;overflow:hidden;box-sizing:border-box;padding:0}
 .drawer .item .tile.logo img{position:absolute;inset:0;margin:auto;box-sizing:border-box;display:block;width:80%!important;height:62%!important;max-width:none!important;max-height:none!important;padding:0;object-fit:contain;object-position:center;transform:none!important}
 .drawer .item .tile.word{padding:4px;text-align:center;line-height:1.05;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+/* Claro é redonda: precisa de largura e altura iguais para o aro não virar oval */
+.drawer .item .tile.logo[data-logo=claro] img{width:74%!important;height:74%!important;aspect-ratio:1/1;border-radius:50%}
