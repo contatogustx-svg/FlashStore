@@ -2515,46 +2515,61 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
 
 
 /* ===================================================================
-   CATEGORIAS v14 — espaçamento e visual (computador, tablet e celular)
+   CATEGORIAS v15 — mais respiro e novo visual (computador e celular)
    =================================================================== */
-.wrap .cats{--gap:16px;gap:var(--gap);margin-top:8px}
-.hero .tagline{padding:22px 30px;gap:14px 12px;border-radius:22px}
-.hero .tagline h3{font-size:28px;letter-spacing:-.3px}
-.hero .tagline p{padding:8px 18px 8px 8px;border:1px solid #6ea8ff2e;background:#ffffff0a;font-size:14px}
-.wrap .cats a.feat{padding:30px 28px;min-height:156px}
-.wrap .cats a.feat .ct b{margin-bottom:4px}
-.wrap .cats a:not(.feat){align-items:center;min-height:124px;padding:22px 18px;gap:16px;border-radius:22px}
-.wrap .cats a:not(.feat) .ct{gap:5px}
-.wrap .cats a[data-soon]{padding:22px 18px}
-.wrap .cats a[data-soon] .tag{display:block;top:10px;bottom:auto;right:12px}
+.hero,.hero .hero-grid{margin-bottom:0;padding-bottom:0}
 
-/* tablet e notebook pequeno: 2 colunas, texto com folga */
+/* faixa vira título aberto, sem caixa */
+.hero .tagline{margin-top:40px;padding:36px 4px 0;gap:16px 32px;justify-content:flex-start;border:0;border-top:1px solid #ffffff17;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.hero .tagline::before,.hero .tagline::after{display:none}
+.hero .tagline h3{width:auto;margin:0 auto 0 0;padding:0;font-size:34px;letter-spacing:-.5px;text-align:left}
+.hero .tagline p,.hero .tagline p:hover{padding:0;border:0;background:none;box-shadow:none;transform:none;font-size:15px;gap:10px}
+
+.hero+.wrap>.cats{margin:32px 0 72px;padding:0;gap:24px}
+
+/* cartões grandes: ícone + texto em cima, logos embaixo */
+.wrap .cats a.feat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;align-content:space-between;column-gap:22px;row-gap:6px;min-height:0;padding:36px;border-radius:28px}
+.wrap .cats a.feat .ct{display:contents}
+.wrap .cats a.feat .bub{grid-area:1/1/3/2;width:76px;height:76px}
+.wrap .cats a.feat .ct b{grid-area:1/2;align-self:end;margin:0;font-size:23px}
+.wrap .cats a.feat .ct small{display:block;grid-area:2/2;align-self:start;font-size:14px}
+.wrap .cats a.feat .go{grid-area:1/3/3/4;margin:0}
+.wrap .cats a.feat .mini{grid-area:3/1/4/-1;display:flex;gap:10px;margin:0;padding-top:26px;margin-top:22px;border-top:1px solid #ffffff14}
+.wrap .cats a.feat .mini i{flex:1 1 0;min-width:0;height:48px;padding:0 8px;border-radius:14px}
+.wrap .cats a.feat .mini img{max-width:100%}
+
+/* cartões pequenos: em coluna, com folga */
+.wrap .cats a:not(.feat),.wrap .cats a[data-soon]{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:22px;min-height:176px;padding:28px 24px;border-radius:24px}
+.wrap .cats a:not(.feat) .ct b{font-size:16px}
+.wrap .cats a:not(.feat) .ct small{font-size:13px;line-height:1.5}
+.wrap .cats a[data-soon] .tag{position:absolute;display:block;top:28px;right:20px;bottom:auto;margin:0}
+
 @media(max-width:1000px){
-  .wrap .cats{--gap:14px}
-  .hero .tagline{justify-content:center;padding:20px}
+  .hero .tagline{justify-content:center;margin-top:32px;padding-top:30px}
   .hero .tagline h3{width:100%;text-align:center}
+  .hero+.wrap>.cats{gap:18px;margin:28px 0 56px}
 }
-
-/* celular */
 @media(max-width:560px){
-  .wrap .cats{--gap:12px;margin-top:0}
-  .hero .tagline{gap:14px 8px;padding:20px 12px 14px;border-radius:20px}
-  .hero .tagline h3{font-size:clamp(20px,6.2vw,25px);padding:0}
-  .hero .tagline p{margin:0;padding:12px 4px;gap:8px;border-radius:14px;font-size:12px}
-  .wrap .cats a.feat{min-height:0;padding:18px 14px;row-gap:16px}
-  .wrap .cats a.feat .ct b{margin:0}
-  .wrap .cats a:not(.feat),.wrap .cats a[data-soon]{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:12px;padding:18px 10px;min-height:0}
-  /* etiqueta "Em breve" embaixo do texto, centralizada, sem encostar no ícone */
-  .wrap .cats a[data-soon] .tag{position:static;margin-top:auto;font-size:9px;padding:3px 10px}
+  .hero .tagline{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:28px;padding:28px 0 0}
+  .hero .tagline h3{font-size:clamp(23px,7vw,28px)}
+  .hero .tagline p{flex-direction:row;font-size:13px;padding:0;gap:7px}
+  .hero .tagline .ic{width:12px;height:12px;padding:4px}
+  .hero+.wrap>.cats{gap:14px;margin:26px 0 48px}
+  .wrap .cats a.feat{column-gap:14px;padding:24px 18px;border-radius:24px}
+  .wrap .cats a.feat .bub{width:56px;height:56px}
+  .wrap .cats a.feat .ct b{font-size:17px}
+  .wrap .cats a.feat .ct small{font-size:12px}
+  .wrap .cats a.feat .go{width:36px;height:36px}
+  .wrap .cats a.feat .mini{gap:6px;margin-top:18px;padding-top:18px}
+  .wrap .cats a.feat .mini i{height:40px;padding:0 4px}
+  .wrap .cats a:not(.feat),.wrap .cats a[data-soon]{align-items:flex-start;text-align:left;gap:18px;min-height:186px;padding:20px 16px}
+  .wrap .cats a:not(.feat) .ct b{font-size:14px}
+  .wrap .cats a:not(.feat) .ct small{font-size:12px}
+  .wrap .cats a[data-soon] .tag{position:static;margin-top:auto}
 }
 @media(max-width:339px){
-  .wrap .cats a:not(.feat){grid-column:1/-1}
+  .wrap .cats a:not(.feat){grid-column:1/-1;min-height:0}
+  .wrap .cats a.feat .go{display:none}
   .wrap .cats a.feat .mini{flex-wrap:wrap}
   .wrap .cats a.feat .mini i{flex:1 0 28%}
 }
-/* aproxima os cartões da faixa (só na Início) */
-.hero .hero-grid{padding-bottom:0}
-.hero{margin-bottom:0;padding-bottom:0}
-.wrap .cats{margin-top:0;padding-top:0}
-.hero+.wrap>.cats{margin-top:20px}
-@media(max-width:560px){.hero+.wrap>.cats{margin-top:14px}}
