@@ -2620,3 +2620,51 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
   .wrap .cats>a:nth-child(3),.wrap .cats>a:nth-child(4){margin-top:38px}  /* celular: 56px */
 }
 @media(max-width:339px){.wrap .cats>a:nth-child(4){margin-top:0}}
+
+/* ===================================================================
+   CARRINHO v2 — visual limpo e profissional (computador e celular)
+   =================================================================== */
+.drawer{width:min(480px,100%);background:#0a1022}
+.drawer .d-head{padding:24px 28px 18px}
+.drawer .stp{padding:0 28px 20px;margin:0;gap:10px;border-bottom:1px solid #ffffff12}
+.drawer .d-body{padding:24px 28px}
+.drawer .items{display:grid;gap:14px}
+.drawer .item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"tile info price" "qty qty rm";align-items:start;gap:0 16px;padding:20px;border-radius:20px;border:1px solid #ffffff17;background:#111a36;box-shadow:none}
+.drawer .item .tile{grid-area:tile;width:64px;height:64px;border-radius:16px;box-shadow:none}
+.drawer .item .info{grid-area:info;display:grid;gap:8px;justify-items:start}
+.drawer .item .info b{font-size:15.5px;line-height:1.3}
+.drawer .item .pr{grid-area:price;justify-self:end;text-align:right}
+.drawer .item .qty,.drawer .item .rm{margin-top:18px;align-self:center}
+.drawer .item .qty{grid-area:qty;justify-self:start}
+.drawer .item .rm{grid-area:rm;justify-self:end}
+.drawer .cm-link{margin-top:16px;padding:15px;border-radius:16px;border:1px solid #ffffff1c;background:transparent}
+.drawer .cm-link:hover{background:#ffffff0a;border-color:#4fa3ff80}
+.drawer .perks{margin-top:24px;padding:18px 8px;border:0;border-radius:18px;background:#ffffff08}
+.drawer .perks li+li{border-left:1px solid #ffffff12}
+.drawer .d-foot{padding:20px 28px calc(20px + env(safe-area-inset-bottom,0px));gap:14px;background:#0d1530;box-shadow:none}
+.drawer .d-foot .sum{padding:0 2px;border:0;border-radius:0;background:none;display:flex;align-items:baseline;justify-content:space-between}
+.drawer .d-foot .sum span{font-size:15px}
+.drawer .d-foot .sum b{font-size:30px}
+.drawer .buy.big{min-height:56px;border-radius:16px;box-shadow:0 12px 26px -14px #3b8fff}
+/* etapa "Seus dados" */
+#viewForm .sum{padding:20px 22px;margin-bottom:24px;border-radius:18px;background:#111a36;border:1px solid #ffffff17}
+#viewForm label{margin-bottom:20px}
+#viewForm input{min-height:54px;border-radius:14px;background:#0f1730;border-color:#ffffff1f}
+#viewForm input:focus{border-color:#4fa3ff;box-shadow:0 0 0 4px #4fa3ff26}
+#viewForm .buy.big{width:100%;margin-top:6px}
+#viewForm .back{display:block;width:100%;margin-top:14px;padding:12px}
+
+/* computador: painel flutuante */
+@media(min-width:700px){
+  .drawer{top:16px;right:16px;bottom:16px;border:1px solid #ffffff1c;border-radius:26px;overflow:hidden}
+}
+@media(max-width:560px){
+  .drawer{width:100%}
+  .drawer .d-head{padding:18px 18px 14px}
+  .drawer .stp{padding:0 18px 16px}
+  .drawer .d-body{padding:18px}
+  .drawer .item{grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;padding:16px}
+  .drawer .item .tile{width:52px;height:52px;border-radius:14px}
+  .drawer .item .info b{font-size:14px}
+  .drawer .d-foot{padding-left:18px;padding-right:18px}
+}
