@@ -353,3 +353,21 @@ html.shr-lock{overflow:hidden}
   .shr.on .shr-hd>div,.shr.on .shr-lb,.shr.on .shr-card,.shr.on .shr-pv,.shr.on .shr-sep,.shr.on .shr-n,.shr.on .shr-ft,.shr-tx.fx,.shr-n:hover .shr-i{animation:none!important}
   .shr-box,.shr-bd,.shr-i,.shr-n,.shr-fab,.shr-toast,.shr-sh svg,.shr-close svg{transition:none!important}
 }
+
+/* =========================================================
+   BOTÃO FLUTUANTE v2 — branco, combinando com o do carrinho
+   ========================================================= */
+.shr-fab{height:54px;gap:11px;padding:0 22px 0 7px;border-radius:18px;background:#fff;color:#10244f;font-size:15px;animation:none;box-shadow:0 18px 34px -14px #000c,0 0 0 1px #10244f14}
+.shr-fab:hover{transform:translateY(-3px);box-shadow:0 22px 40px -14px #000c,0 0 0 4px #4fa3ff55}
+.shr-fab::before,.shr-fab::after,.shr-fab-fx{display:none}
+.shr-fab-ic{width:40px;height:40px;border:0;border-radius:13px;background:linear-gradient(135deg,#2a74dc,#4fa3ff);color:#fff;box-shadow:none;font-size:20px;animation:none}
+.shr-fab-ic::before,.shr-fab-ic::after{display:none}
+.shr-fab-tx{color:#10244f;text-shadow:none}
+.shr-fab:hover .shr-fab-ic svg{animation:shr-tilt .6s ease}
+@keyframes shr-tilt{35%{transform:rotate(-18deg) scale(1.15)}70%{transform:rotate(8deg)}}
+.shr-fab.mini{padding:0 7px;gap:0}
+@media(max-width:760px){
+  .shr-fab{height:52px;padding:0 18px 0 6px;font-size:14px}
+  .shr-fab.mini{padding:0 6px}
+}
+@media(prefers-reduced-motion:reduce){.shr-fab:hover,.shr-fab:hover .shr-fab-ic svg{transform:none;animation:none}}
