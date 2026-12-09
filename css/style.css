@@ -2718,3 +2718,14 @@ header #cartBtn i::after{content:")"}
   header #cartBtn i{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;min-width:21px;height:21px;margin:0;padding:0 5px;border:2px solid #0a1228;border-radius:99px;background:#2f7fe6;color:#fff;font-size:11px}
   header #cartBtn i::before,header #cartBtn i::after{content:none}
 }
+
+/* ---------- animações do botão do carrinho ---------- */
+header #cartBtn:hover{transform:translateY(-2px)}
+header #cartBtn:hover .ic{animation:cart-roll .6s ease}
+header #cartBtn.bump{animation:cart-bump .6s ease}
+header #cartBtn.bump .ic{animation:cart-roll .6s ease}
+header #cartBtn.bump i{animation:cart-pop .6s ease}
+@keyframes cart-roll{30%{transform:translateX(-3px) rotate(-12deg)}65%{transform:translateX(3px) rotate(8deg)}}
+@keyframes cart-bump{35%{transform:scale(1.1);box-shadow:0 0 0 6px #4fa3ff55}70%{transform:scale(.97)}}
+@keyframes cart-pop{40%{scale:1.45}}
+@media(prefers-reduced-motion:reduce){header #cartBtn,header #cartBtn *{animation:none!important}header #cartBtn:hover{transform:none}}
