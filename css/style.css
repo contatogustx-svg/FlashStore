@@ -107,7 +107,7 @@ footer .ct li{display:flex;align-items:center;gap:10px}footer .ct .ic{color:#62a
 .trust{grid-template-columns:repeat(2,1fr)}.trust div:nth-child(3){border-left:0}.trust div:nth-child(n+3){border-top:1px solid var(--line)}
 .fgrid{grid-template-columns:1fr 1fr}.nav{flex-wrap:wrap}nav{order:3;width:100%;margin:0}}
 @media(max-width:560px){.cart .lbl{display:none}.sec .all{display:none}.card .top{font-size:27px}.fgrid{grid-template-columns:1fr}.help-in{text-align:center;justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 /* ajustes responsivos extras */
 body{overflow-x:clip}
@@ -2491,7 +2491,7 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
 .wrap .cats a.feat::before{left:0;right:0;top:0;height:auto;bottom:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:1;
   background:conic-gradient(from var(--a,0deg),#0000 0 62%,color-mix(in srgb,var(--c) 85%,#fff) 80%,#ffffff 88%,#0000 96%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
-@media(prefers-reduced-motion:no-preference){.wrap .cats a.feat::before{animation:spin 8s linear infinite}}
+.wrap .cats a.feat::before{animation:spin 8s linear infinite}
 .wrap .cats a.feat .go{width:46px;height:46px;border-color:color-mix(in srgb,var(--c) 55%,#fff 0%);background:color-mix(in srgb,var(--c) 22%,#0a1330);color:#fff;box-shadow:0 8px 20px -6px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 #ffffff33}
 .wrap .cats a.feat:hover .go{background:linear-gradient(135deg,var(--c),#4fc3ff);transform:translateX(5px)}
 .wrap .cats a.feat .mini i{border-radius:11px;background:linear-gradient(180deg,#ffffff16,#ffffff08);border-color:#ffffff22}
@@ -2691,7 +2691,6 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
 .drawer .perks .ic{box-sizing:content-box;width:18px;height:18px;padding:9px;border-radius:12px;background:#2a74dc26;border:1px solid #4fa3ff40;color:#8fc4ff}
 .drawer .d-foot{background:linear-gradient(180deg,#111d40,#0b1329);border-top-color:#6ea8ff33;border-radius:22px 22px 0 0;box-shadow:0 -16px 34px -20px #000}
 .drawer .buy.big{box-shadow:inset 0 1px 0 #ffffff40,0 14px 28px -14px #3b8fff}
-@media(prefers-reduced-motion:reduce){.drawer .d-x,.drawer .d-x::before,.drawer .d-x::after{transition:none}}
 
 /* ---------- logos dos produtos no carrinho: sempre encaixadas ---------- */
 .drawer .item .tile,.drawer .item .tile.logo{position:relative;display:grid;place-items:center;overflow:hidden;box-sizing:border-box;padding:0}
@@ -2728,7 +2727,6 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 @keyframes cart-roll{30%{transform:translateX(-3px) rotate(-12deg)}65%{transform:translateX(3px) rotate(8deg)}}
 @keyframes cart-bump{35%{transform:scale(1.1);box-shadow:0 0 0 6px #4fa3ff55}70%{transform:scale(.97)}}
 @keyframes cart-pop{40%{scale:1.45}}
-@media(prefers-reduced-motion:reduce){header #cartBtn,header #cartBtn *{animation:none!important}header #cartBtn:hover{transform:none}}
 
 /* ===================================================================
    FORMULÁRIO E RESUMO v4 — compacto, com ícones e verde Pix
@@ -2836,7 +2834,6 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 /* etiqueta do plano: sem o quadrado atrás */
 .drawer.drawer .item .info>*:has(>*){background:none!important;border:0!important;padding:0!important}
 .drawer .items{padding:4px}
-@media(prefers-reduced-motion:reduce){.drawer{animation:none;box-shadow:0 0 20px #4fc3ff88}.drawer.drawer .item{transition:none}}
 .drawer.drawer .perks .ic{color:#1d4ea8;background:#e1edff;border:1px solid #8cc0ff;box-shadow:0 0 12px #4fa3ff55}
 .drawer.drawer .cm-link{border:1.5px dashed #5fa8ff;box-shadow:0 0 14px #4fa3ff33}
 .drawer.drawer .d-foot .buy.big{box-shadow:0 0 0 2px #9fd6ff,0 0 22px #3f9bf0aa}
@@ -2854,10 +2851,58 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 .drawer .empty .empty-act a:hover{transform:translateY(-2px)}
 .drawer .empty .empty-act a.ghost:hover{background:#e8f1ff}
 .drawer .empty[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){.drawer .empty .empty-act a{transition:none}.drawer .empty .empty-act a:hover{transform:none}}
 
 /* ---------- ícone de recarga no botão "Ver recargas" ---------- */
 .hero .cta-row a.ghost.rec{display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .hero .cta-row a.ghost.rec::before,.hero .cta-row a.ghost.rec::after{display:none}
 .hero .cta-row a.ghost.rec .ic{flex:none;width:26px;height:26px;margin:0;color:#fff;filter:drop-shadow(0 0 5px #ffffff80)}
 @media(max-width:380px){.hero .cta-row a.ghost.rec{gap:7px}.hero .cta-row a.ghost.rec .ic{width:22px;height:22px}}
+
+/* ===================================================================
+   ANIMAÇÕES v6 — dentro e fora da loja, celular e computador
+   (funcionam também em celulares com "reduzir animações" ligado)
+   =================================================================== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ang-spin{to{--ang:360deg}}
+@keyframes fs-rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fs-in{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes fs-pulse{0%,100%{box-shadow:0 0 0 3px #4fa3ff1f,0 0 14px #4fa3ff40}50%{box-shadow:0 0 0 4px #4fa3ff40,0 0 28px #4fc3ff99}}
+@keyframes fs-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fs-ring{0%{box-shadow:0 18px 34px -14px #000c,0 0 0 0 #4fc3ffaa}100%{box-shadow:0 18px 34px -14px #000c,0 0 0 16px #4fc3ff00}}
+
+/* FORA da loja: faixa de categorias entra de baixo e os cartões pequenos respiram com luz */
+.wrap .cats>a{animation:fs-rise .7s cubic-bezier(.2,.8,.2,1) both}
+.wrap .cats>a:nth-child(2){animation-delay:.08s}
+.wrap .cats>a:nth-child(3){animation-delay:.16s}
+.wrap .cats>a:nth-child(4){animation-delay:.24s}
+.wrap .cats>a:nth-child(5){animation-delay:.32s}
+.wrap .cats>a:nth-child(6){animation-delay:.4s}
+.wrap .cats>a:nth-child(n+3){animation:fs-rise .7s cubic-bezier(.2,.8,.2,1) both,fs-pulse 3.4s ease-in-out 1s infinite}
+.wrap .cats>a:nth-child(4){animation-delay:.24s,1.4s}
+.wrap .cats>a:nth-child(5){animation-delay:.32s,1.8s}
+.wrap .cats>a:nth-child(6){animation-delay:.4s,2.2s}
+.wrap .cats a.feat .bub{animation:fs-float 4s ease-in-out infinite}
+.hero .tagline .pts p{animation:fs-rise .6s both}
+.hero .tagline .pts p:nth-child(2){animation-delay:.1s}
+.hero .tagline .pts p:nth-child(3){animation-delay:.2s}
+/* botão de compartilhar: onda de luz chamando atenção */
+/* cartões de produto: borda brilhante girando também no celular */
+#recargas .card::after,#streamings .card::after{animation-play-state:running}
+
+/* DENTRO da loja: itens, campos e QR entram em sequência */
+.drawer.open .items>.item{animation:fs-in .5s cubic-bezier(.2,.8,.2,1) both}
+.drawer.open .items>.item:nth-child(2){animation-delay:.07s}
+.drawer.open .items>.item:nth-child(3){animation-delay:.14s}
+.drawer.open .items>.item:nth-child(4){animation-delay:.21s}
+.drawer.open .items>.item:nth-child(n+5){animation-delay:.28s}
+.drawer.open .empty,.drawer.open .perks,.drawer.open .cm-link{animation:fs-rise .55s .1s both}
+.drawer.open .item,.drawer.open #viewForm,.drawer.open #viewPix .qr-wrap{animation-fill-mode:both}
+.drawer #viewForm:not([hidden])>*{animation:fs-rise .5s both}
+.drawer #viewForm:not([hidden])>*:nth-child(2){animation-delay:.07s}
+.drawer #viewForm:not([hidden])>*:nth-child(3){animation-delay:.14s}
+.drawer #viewForm:not([hidden])>*:nth-child(4){animation-delay:.21s}
+.drawer #viewForm:not([hidden])>*:nth-child(n+5){animation-delay:.28s}
+.drawer #viewPix:not([hidden]) .qr-wrap{animation:fs-rise .6s both,fs-pulse 3s ease-in-out .7s infinite}
+.drawer .d-foot .buy.big{background-size:220% 100%;animation:fs-sheen 3.4s ease-in-out infinite}
+@keyframes fs-sheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.drawer .stp li.on{animation:fs-pulse 2.6s ease-in-out infinite}
