@@ -2820,3 +2820,23 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 .drawer .stp li.past::before{background:#5ff0c2;color:#063d2a}
 @media(max-width:560px){.drawer .stp{padding:0 14px 16px}.drawer .stp li{gap:5px;font-size:11px;padding:0 3px}.drawer .stp li::before{width:19px;height:19px}}
 @media(max-width:339px){.drawer .stp li::before{display:none}}
+
+/* ---------- bordas brilhantes e acabamento do carrinho ---------- */
+/* contorno de luz ao redor do painel inteiro */
+.drawer{border:2px solid #4fc3ff;animation:cart-glow 3s ease-in-out infinite}
+@keyframes cart-glow{0%,100%{box-shadow:0 0 14px #4fc3ff66,0 0 34px #2f7fe655}50%{box-shadow:0 0 24px #4fc3ffcc,0 0 60px #2f7fe688}}
+.drawer.drawer .item,#viewForm,#viewPix .qr-wrap,.drawer.drawer .perks{border:1.5px solid #7fbcff;box-shadow:0 0 0 3px #4fa3ff1f,0 0 18px #4fa3ff40}
+.drawer.drawer .item{transition:box-shadow .25s,transform .25s}
+.drawer.drawer .item:hover{transform:translateY(-2px);box-shadow:0 0 0 3px #4fa3ff40,0 0 26px #4fa3ff80}
+.drawer .stp li.on{box-shadow:0 0 0 2px #7fd4ff,0 0 18px #7fd4ffcc}
+.drawer .d-head .d-x{border-color:#bfe6ff80;box-shadow:0 0 12px #7fd4ff66}
+.drawer .d-foot{border-top:2px solid #7fbcff;box-shadow:0 -8px 24px -12px #4fa3ff99}
+.drawer .d-save{border:1.5px solid #4fd8a4;box-shadow:0 0 14px #2fd39a55}
+.drawer .d-foot .buy.big{box-shadow:0 0 0 2px #9fd6ff,0 0 22px #3f9bf0aa}
+/* etiqueta do plano: sem o quadrado atrás */
+.drawer.drawer .item .info>*:has(>*){background:none!important;border:0!important;padding:0!important}
+.drawer .items{padding:4px}
+@media(prefers-reduced-motion:reduce){.drawer{animation:none;box-shadow:0 0 20px #4fc3ff88}.drawer.drawer .item{transition:none}}
+.drawer.drawer .perks .ic{color:#1d4ea8;background:#e1edff;border:1px solid #8cc0ff;box-shadow:0 0 12px #4fa3ff55}
+.drawer.drawer .cm-link{border:1.5px dashed #5fa8ff;box-shadow:0 0 14px #4fa3ff33}
+.drawer.drawer .d-foot .buy.big{box-shadow:0 0 0 2px #9fd6ff,0 0 22px #3f9bf0aa}
