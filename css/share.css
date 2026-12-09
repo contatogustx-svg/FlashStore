@@ -347,7 +347,7 @@ html.shr-lock{overflow:hidden}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .shr-fab,.shr-fab::before,.shr-fab::after,.shr-fab-fx::before,.shr-sp,.shr-fab-ic circle,.shr-ic circle,.shr-ic,.shr-ic::before,
+  .shr-fab::before,.shr-fab::after,.shr-fab-fx::before,.shr-sp,.shr-fab-ic circle,.shr-ic circle,.shr-ic,.shr-ic::before,
   .shr-hd h2,.shr-box,.shr-box::before,.shr-bd::before,.shr-bd::after,.shr-pm::after,.shr-n::after,.shr-conf{animation:none!important}
   .shr-sp,.shr-fab::before,.shr-fab::after,.shr-ic::before,.shr-conf,.shr-fx{display:none}
   .shr.on .shr-hd>div,.shr.on .shr-lb,.shr.on .shr-card,.shr.on .shr-pv,.shr.on .shr-sep,.shr.on .shr-n,.shr.on .shr-ft,.shr-tx.fx,.shr-n:hover .shr-i{animation:none!important}
@@ -370,4 +370,8 @@ html.shr-lock{overflow:hidden}
   .shr-fab{height:52px;padding:0 18px 0 6px;font-size:14px}
   .shr-fab.mini{padding:0 6px}
 }
-@media(prefers-reduced-motion:reduce){.shr-fab:hover,.shr-fab:hover .shr-fab-ic svg{transform:none;animation:none}}
+
+/* animação: onda de luz chamando atenção (também no celular) */
+@keyframes shr-ring{0%{box-shadow:0 18px 34px -14px #000c,0 0 0 0 #4fc3ffaa}100%{box-shadow:0 18px 34px -14px #000c,0 0 0 16px #4fc3ff00}}
+.shr-fab{animation:shr-ring 2.6s ease-out infinite}
+.shr-fab:hover{animation:none}
