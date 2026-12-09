@@ -2760,3 +2760,48 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
   .drawer .buy.big{min-height:52px}
 }
 @media(hover:none){.drawer .d-x:hover{background:#ffffff0d;border-color:#ffffff1f;color:#dbe6ff}.drawer .d-x:hover::before{transform:rotate(45deg)}.drawer .d-x:hover::after{transform:rotate(-45deg)}}
+
+/* ===================================================================
+   CARRINHO v5 — tema claro (combina com o botão branco) + tela do QR
+   =================================================================== */
+.drawer,.drawer .d-body{background:#eef2fb;color:#10244f}
+.drawer .d-head,.drawer .stp{background:#1d4ea8;color:#fff}
+.drawer .d-head :is(h2,h3,b,p,span),.drawer .stp li{color:#fff}
+.drawer .stp{border:0}
+.drawer .item,.drawer .perks,#viewForm,#viewPix .qr-wrap{background:#fff;border:1px solid #dbe3f4;box-shadow:0 12px 28px -22px #10244f}
+.drawer .item :is(.info b,.pr b,.qty b,.qty span){color:#10244f}
+.drawer .item::after{background:#e4eaf7}
+.drawer .item .tile{background-color:#101c3a}
+.drawer .item .qty{background:#eef2fb;border-color:#dbe3f4}
+.drawer .item :is(.qty button,.rm){background:#fff;border:1px solid #dbe3f4;color:#10244f}
+.drawer .item .info :is(span,small,em):not(.tile){background:#e8f0ff;border-color:#c5d7fb;color:#1d4ea8}
+.drawer .cm-link{background:#fff;border-color:#9db8ee;color:#1d4ea8}
+.drawer .perks li{color:#4a5a80}
+.drawer .perks li+li{border-color:#e4eaf7}
+.drawer .d-foot{background:#fff;border-top:1px solid #dbe3f4}
+.drawer .d-foot .sum :is(span,b){color:#10244f;background:none;-webkit-text-fill-color:currentColor}
+.drawer .d-save{background:#e5f8ef;border-color:#8fd9b6}
+.drawer .d-save :is(span,b){color:#0c6b47}
+.drawer .d-foot .safe{color:#5b6a8f}
+
+#viewForm{padding:20px;border-radius:22px}
+#viewForm label{color:#10244f}
+#viewForm input{background-color:#f5f7fd;border-color:#cfdaf0;color:#10244f}
+#viewForm input:focus{background-color:#fff;border-color:#2f7fe6}
+#viewForm :is(em,.back),#viewPix .back{color:#5b6a8f}
+#viewForm .sum,#viewPix .sum{background:#e5f8ef;border:1px solid #8fd9b6;border-radius:16px}
+#viewForm .sum :is(span,b),#viewPix .sum :is(span,b){color:#0c6b47;-webkit-text-fill-color:currentColor;background:none}
+#viewForm .buy.big{color:#fff;background:#0f9d68;border:0}
+
+/* tela do QR Code */
+#viewPix{text-align:center}
+#viewPix .sum{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;margin:12px 0}
+#viewPix .sum b{font-size:26px}
+#viewPix .qr-wrap{padding:22px 16px;border-radius:22px}
+#viewPix .qr{width:min(240px,100%);height:auto;aspect-ratio:1;margin:0 auto;padding:12px;box-sizing:border-box;background:#fff;border:3px solid #0f9d68;border-radius:18px}
+#viewPix .qr :is(svg,img){display:block;width:100%;height:100%}
+#viewPix .qr-wrap p{margin:14px 0 0;color:#10244f;font-weight:600}
+#viewPix label{display:block;margin:16px 0 10px;text-align:left;color:#10244f}
+#viewPix textarea{width:100%;box-sizing:border-box;margin-top:8px;background:#fff;color:#10244f;border:1px dashed #9db8ee;border-radius:14px}
+#viewPix .buy.big{width:100%;background:#0f9d68;color:#fff;border:0}
+#viewPix .status{justify-content:center;color:#8a5a00}
