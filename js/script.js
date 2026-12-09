@@ -847,3 +847,23 @@
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
 }
+
+/* animação do botão do carrinho quando a quantidade aumenta */
+(function () {
+    var btn = document.getElementById('cartBtn');
+    var count = document.getElementById('count');
+    if (!btn || !count || !window.MutationObserver) return;
+    var last = Number(count.textContent) || 0;
+    new MutationObserver(function () {
+        var now = Number(count.textContent) || 0;
+        if (now > last) {
+            btn.classList.remove('bump');
+            void btn.offsetWidth; // reinicia a animação
+            btn.classList.add('bump');
+        }
+        last = now;
+    }).observe(count, { childList: true, characterData: true, subtree: true });
+    btn.addEventListener('animationend', function (e) {
+        if (e.animationName === 'cart-bump') btn.classList.remove('bump');
+    });
+})();
