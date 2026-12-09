@@ -2693,23 +2693,6 @@ header .nav,header .nav.scrolled,header.scrolled .nav{align-items:center}
 .drawer .buy.big{box-shadow:inset 0 1px 0 #ffffff40,0 14px 28px -14px #3b8fff}
 @media(prefers-reduced-motion:reduce){.drawer .d-x,.drawer .d-x::before,.drawer .d-x::after{transition:none}}
 
-/* ---------- botão "Meu Carrinho" do topo (computador e celular) ---------- */
-header #cartBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;height:46px;min-width:46px;padding:0 10px 0 18px;margin-top:0;margin-bottom:0;overflow:visible;border-radius:14px;border:1px solid #6ec0ff66;background:linear-gradient(135deg,#2a74dc,#3f9bf0);box-shadow:inset 0 1px 0 #ffffff40,0 10px 22px -12px #3b8fff;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;transition:filter .2s,transform .15s}
-header #cartBtn::before,header #cartBtn::after{display:none}
-header #cartBtn:hover{filter:brightness(1.1)}
-header #cartBtn:active{transform:scale(.96)}
-header #cartBtn:focus-visible{outline:2px solid #4fc3ff;outline-offset:3px}
-header #cartBtn .ic{box-sizing:border-box;width:21px;height:21px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;filter:none;color:#fff}
-header #cartBtn .lbl{margin:0;padding:0;color:#fff}
-/* contador dentro do botão, sem ficar pendurado no canto */
-header #cartBtn i{position:static;display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin:0;border:0;border-radius:9px;background:#fff;color:#1b4fb0;box-shadow:none;font-style:normal;font-size:13px;font-weight:700;line-height:1}
-@media(max-width:760px){
-  header #cartBtn{width:46px;padding:0;gap:0}
-  header #cartBtn .lbl{display:none}
-  header #cartBtn .ic{width:23px;height:23px}
-  header #cartBtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;border:2px solid #060a14;background:#fff;font-size:11px}
-}
-
 /* ---------- logos dos produtos no carrinho: sempre encaixadas ---------- */
 .drawer .item .tile,.drawer .item .tile.logo{position:relative;display:grid;place-items:center;overflow:hidden;box-sizing:border-box;padding:0}
 .drawer .item .tile.logo img{position:absolute;inset:0;margin:auto;box-sizing:border-box;display:block;width:80%!important;height:62%!important;max-width:none!important;max-height:none!important;padding:0;object-fit:contain;object-position:center;transform:none!important}
@@ -2717,23 +2700,21 @@ header #cartBtn i{position:static;display:grid;place-items:center;min-width:26px
 /* Claro é redonda: precisa de largura e altura iguais para o aro não virar oval */
 .drawer .item .tile.logo[data-logo=claro] img{width:74%!important;height:74%!important;aspect-ratio:1/1;border-radius:50%}
 
-/* ---------- botão do carrinho: novas cores e contador redondo ---------- */
-header #cartBtn{height:48px;padding:0 8px 0 18px;border-radius:99px;border:1px solid #4fa3ff80;background:linear-gradient(180deg,#17285a,#0d1836);box-shadow:inset 0 1px 0 #ffffff1f,0 10px 24px -12px #000}
-header #cartBtn:hover{border-color:#4fc3ff;filter:brightness(1.15)}
-header #cartBtn .ic{color:#6cc8ff}
-header #cartBtn i{min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:linear-gradient(180deg,#ffd45c,#ffb020);color:#1c1300;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 #ffffff80}
+/* ---------- botão do carrinho (opção 3: branco) ---------- */
+header #cartBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:auto;height:46px;min-width:46px;margin-top:0;margin-bottom:0;padding:0 20px;overflow:visible;border:0;border-radius:12px;background:#fff;box-shadow:0 10px 22px -14px #000;color:#10244f;font-size:14.5px;font-weight:600;white-space:nowrap;transition:background .2s,transform .15s}
+header #cartBtn::before,header #cartBtn::after{display:none}
+header #cartBtn:hover{background:#e6efff}
+header #cartBtn:active{transform:scale(.96)}
+header #cartBtn:focus-visible{outline:2px solid #4fc3ff;outline-offset:3px}
+header #cartBtn .ic{box-sizing:border-box;width:21px;height:21px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;filter:none;color:#10244f}
+header #cartBtn .lbl{margin:0;padding:0;color:#10244f}
+header #cartBtn i{position:static;display:inline;min-width:0;height:auto;margin:0 0 0 -4px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#10244f;font-style:normal;font-size:14.5px;font-weight:600;line-height:1}
+header #cartBtn i::before{content:"("}
+header #cartBtn i::after{content:")"}
 @media(max-width:760px){
-  header #cartBtn{width:48px;padding:0;border-radius:50%}
-  header #cartBtn i{top:-4px;right:-5px;min-width:22px;height:22px;padding:0 5px;border:2px solid #060a14;background:linear-gradient(180deg,#ffd45c,#ffb020);font-size:11.5px}
-}
-
-/* ---------- botão do carrinho: ícone em destaque + contador separado ---------- */
-header #cartBtn{height:52px;gap:12px;padding:0 18px 0 6px;border-radius:16px;border:1px solid #6ea8ff3d;background:#0f1b3dcc;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #ffffff14,0 12px 26px -16px #000;font-size:14.5px;letter-spacing:.1px}
-header #cartBtn:hover{border-color:#6cc8ff99;background:#15244f;filter:none}
-header #cartBtn .ic{width:40px;height:40px;padding:10px;border-radius:12px;background:linear-gradient(135deg,#2a74dc,#4fc3ff);color:#fff;box-shadow:0 6px 14px -6px #3b9dff}
-header #cartBtn i{min-width:30px;height:26px;padding:0 0 0 12px;border:0;border-left:1px solid #ffffff26;border-radius:0;background:none;color:#7fd4ff;box-shadow:none;font-size:18px;font-weight:700}
-@media(max-width:760px){
-  header #cartBtn{width:48px;height:48px;padding:0;gap:0;border:0;border-radius:15px;background:linear-gradient(135deg,#2a74dc,#4fc3ff);box-shadow:inset 0 1px 0 #ffffff59,0 10px 20px -10px #3b9dff}
-  header #cartBtn .ic{width:24px;height:24px;padding:0;background:none;box-shadow:none}
-  header #cartBtn i{top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border:2px solid #0a1022;border-radius:99px;background:#fff;color:#14418f;font-size:12px}
+  header #cartBtn{width:46px;padding:0;gap:0}
+  header #cartBtn .lbl{display:none}
+  header #cartBtn .ic{width:23px;height:23px}
+  header #cartBtn i{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;min-width:21px;height:21px;margin:0;padding:0 5px;border:2px solid #0a1228;border-radius:99px;background:#2f7fe6;color:#fff;font-size:11px}
+  header #cartBtn i::before,header #cartBtn i::after{content:none}
 }
