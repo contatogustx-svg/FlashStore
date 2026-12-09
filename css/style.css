@@ -2855,3 +2855,9 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 .drawer .empty .empty-act a.ghost:hover{background:#e8f1ff}
 .drawer .empty[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.drawer .empty .empty-act a{transition:none}.drawer .empty .empty-act a:hover{transform:none}}
+
+/* ---------- ícone de recarga no botão "Ver recargas" ---------- */
+.hero .cta-row a.ghost.rec{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.hero .cta-row a.ghost.rec::before,.hero .cta-row a.ghost.rec::after{display:none}
+.hero .cta-row a.ghost.rec .ic{flex:none;width:26px;height:26px;margin:0;color:#fff;filter:drop-shadow(0 0 5px #ffffff80)}
+@media(max-width:380px){.hero .cta-row a.ghost.rec{gap:7px}.hero .cta-row a.ghost.rec .ic{width:22px;height:22px}}
