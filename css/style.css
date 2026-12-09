@@ -2805,3 +2805,18 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 #viewPix textarea{width:100%;box-sizing:border-box;margin-top:8px;background:#fff;color:#10244f;border:1px dashed #9db8ee;border-radius:14px}
 #viewPix .buy.big{width:100%;background:#0f9d68;color:#fff;border:0}
 #viewPix .status{justify-content:center;color:#8a5a00}
+
+/* ---------- topo do carrinho: acabamento ---------- */
+.drawer .d-head{background:radial-gradient(90% 160% at 100% 0,#3f8cf0,transparent 65%),#1d4ea8;padding-bottom:20px}
+.drawer .d-head .d-ico,.drawer .d-head>span:first-child,.drawer .d-head>div>span:first-child:has(svg){background:#fff!important;color:#1d4ea8!important;box-shadow:0 10px 20px -12px #000a}
+.drawer .d-head p,.drawer .d-head small{color:#cfe0ff}
+/* etapas dentro de uma faixa arredondada */
+.drawer .stp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;padding:0 28px 20px;background:#1d4ea8}
+.drawer .stp li{justify-content:center;gap:8px;min-height:40px;padding:0 6px;border:0;border-radius:12px;background:#ffffff14;color:#cfe0ff;font-weight:600;white-space:nowrap}
+.drawer .stp li::before{flex:none;width:22px;height:22px;background:#ffffff26;color:#fff}
+.drawer .stp li.on{background:#fff;color:#14418f;box-shadow:0 10px 20px -12px #000a}
+.drawer .stp li.on::before{background:#1d4ea8;color:#fff}
+.drawer .stp li.past{background:#ffffff26;color:#fff}
+.drawer .stp li.past::before{background:#5ff0c2;color:#063d2a}
+@media(max-width:560px){.drawer .stp{padding:0 14px 16px}.drawer .stp li{gap:5px;font-size:11px;padding:0 3px}.drawer .stp li::before{width:19px;height:19px}}
+@media(max-width:339px){.drawer .stp li::before{display:none}}
