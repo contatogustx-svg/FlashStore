@@ -2729,3 +2729,34 @@ header #cartBtn.bump i{animation:cart-pop .6s ease}
 @keyframes cart-bump{35%{transform:scale(1.1);box-shadow:0 0 0 6px #4fa3ff55}70%{transform:scale(.97)}}
 @keyframes cart-pop{40%{scale:1.45}}
 @media(prefers-reduced-motion:reduce){header #cartBtn,header #cartBtn *{animation:none!important}header #cartBtn:hover{transform:none}}
+
+/* ===================================================================
+   FORMULÁRIO E RESUMO v4 — compacto, com ícones e verde Pix
+   =================================================================== */
+#viewForm .sum{padding:16px 20px;margin-bottom:22px;border:1px solid #2fd3a855;background:linear-gradient(135deg,#0f3b3a,#101c3a 75%)}
+#viewForm .sum span{color:#bfeede}
+#viewForm .sum b{color:#5ff0c2;font-size:28px}
+#viewForm label{display:block;margin-bottom:16px;font-size:13.5px;font-weight:600;color:#dbe6ff}
+#viewForm input{width:100%;box-sizing:border-box;min-height:52px;margin-top:8px;padding:0 16px 0 48px;font-weight:500;background:#121d3d no-repeat 16px 50%/20px 20px;border:1px solid #6ea8ff33}
+#fName{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%237fb8ff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2012a4%204%200%201%200%200-8%204%204%200%200%200%200%208zM4%2021c1-4%204-6%208-6s7%202%208%206%27/%3E%3C/svg%3E")!important}
+#fPhone{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%237fb8ff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%204h4l2%205-3%202a12%2012%200%200%200%205%205l2-3%205%202v4a2%202%200%200%201-2%202A16%2016%200%200%201%203%206a2%202%200%200%201%202-2z%27/%3E%3C/svg%3E")!important}
+#fNote{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%237fb8ff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%205h16v12H9l-5%204z%27/%3E%3C/svg%3E")!important}
+#viewForm input::placeholder{color:#7f90b8;font-weight:400}
+#viewForm input:focus{background-color:#16254d;border-color:#4fc3ff}
+#viewForm em{display:block;margin-top:7px;font-weight:400}
+#viewForm .buy.big{margin-top:8px;color:#032a1e;background:linear-gradient(135deg,#27c999,#5ff0c2);border-color:#8ff5d4;box-shadow:0 14px 28px -14px #2fd3a8}
+#viewForm .buy.big:disabled{opacity:.65}
+#viewForm .back{margin-top:8px}
+/* carrinho: itens e rodapé mais compactos, para caber mais na tela */
+.drawer .item{padding:16px}
+.drawer .item .qty,.drawer .item .rm{margin-top:14px}
+.drawer .item::after{margin-top:7px}
+.drawer .d-foot{padding-top:14px;gap:10px}
+@media(max-width:560px){
+  #viewForm .sum{padding:14px 16px;margin-bottom:18px}
+  #viewForm .sum b{font-size:24px}
+  #viewForm input{font-size:16px}
+  .drawer .d-foot .sum b{font-size:26px}
+  .drawer .buy.big{min-height:52px}
+}
+@media(hover:none){.drawer .d-x:hover{background:#ffffff0d;border-color:#ffffff1f;color:#dbe6ff}.drawer .d-x:hover::before{transform:rotate(45deg)}.drawer .d-x:hover::after{transform:rotate(-45deg)}}
