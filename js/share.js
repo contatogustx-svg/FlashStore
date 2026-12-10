@@ -105,13 +105,35 @@
     clearTimeout(copiado._t); copiado._t = setTimeout(function () { b.classList.remove('ok'); b.innerHTML = ICON.copy + '<span>Copiar</span>'; }, 2200);
   }
 
+
+  /* Instagram: o site não consegue abrir a tela de postar do app, então usamos o menu de compartilhar
+     do celular (lá o Instagram mostra Feed, Story e Mensagens). Sem isso, copiamos o texto e abrimos o Instagram. */
+  function escolhaInsta() {
+    var box = els.root.querySelector('.shr-ig');
+    if (box) { box.hidden = !box.hidden; if (!box.hidden) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+  function instaEnviar(modo) {
+    var t = currentText(), u = pageUrl();
+    function plano() {
+      copy(t + '\n' + u).then(function () { vibra(14); toast(modo === 'dm' ? 'Texto copiado. Cole numa conversa do Instagram.' : 'Texto copiado. Cole na legenda do seu post.'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
+      setTimeout(function () { abrir(modo === 'dm' ? 'https://www.instagram.com/direct/inbox/' : 'https://www.instagram.com/'); }, 700);
+    }
+    if (!navigator.share) { plano(); return; }
+    // Feed: manda a imagem do banner junto, para o Instagram oferecer "Feed"/"Story"
+    var pronto = modo === 'feed' && window.fetch && window.File
+      ? fetch('/img/og-flashstore.jpg').then(function (r) { return r.blob(); }).then(function (b) { return new File([b], 'flash-store.jpg', { type: 'image/jpeg' }); }).catch(function () { return null; })
+      : Promise.resolve(null);
+    pronto.then(function (f) {
+      var dados = { title: NOME, text: t, url: u };
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) dados = { title: NOME, text: t + '\n' + u, files: [f] };
+      return navigator.share(dados);
+    }).catch(function (e) { if (!e || e.name !== 'AbortError') plano(); });
+  }
+
   function onRede(r) {
     var t = currentText(), u = pageUrl();
     if (r.link) { copy(u).then(function () { copiado(); }, function () { toast('Não foi possível copiar. Copie o endereço do navegador.'); }); return; }
-    if (r.copia) {
-      copy(t + '\n' + u).then(function () { vibra(14); toast('Texto copiado. Cole no Instagram.'); }, function () { toast('Copie o texto acima e cole no Instagram.'); });
-      setTimeout(function () { abrir('https://www.instagram.com/'); }, 700); return;
-    }
+    if (r.copia) { escolhaInsta(); return; }
     if (r.id === 'email') { location.href = r.url(t, u); return; }
     abrir(r.url(t, u));
   }
@@ -165,6 +187,7 @@
           '<div class="shr-pb"><strong class="shr-pt"></strong><div class="shr-pr"><span class="shr-pu"></span><button type="button" class="shr-cp" data-cp>' + ICON.copy + '<span>Copiar</span></button></div></div></div>' +
         '<div class="shr-sep">Enviar por</div>' +
         '<div class="shr-grid">' + tiles + '</div>' +
+        '<div class="shr-ig" hidden><button type="button" data-ig="feed"><b>Feed ou Story</b><small>Posta o banner da loja</small></button><button type="button" data-ig="dm"><b>Mensagem (Direct)</b><small>Envia para um contato</small></button></div>' +
         '<p class="shr-ft">Você pode editar a mensagem antes de enviar.</p>' +
         '<div class="shr-toast" role="status"></div>' +
       '</div>';
@@ -185,6 +208,7 @@
       if (e.target.closest('[data-x]')) { fecharModal(); return; }
       if (e.target.closest('[data-cp]')) { copy(pageUrl()).then(copiado, function () { toast('Não foi possível copiar. Copie o endereço do navegador.'); }); return; }
       if (e.target.closest('.shr-sh')) { var sh = e.target.closest('.shr-sh'); sh.classList.add('spin'); setTimeout(function () { sh.classList.remove('spin'); }, 500); setTexto(state.i + 1); return; }
+      var ig = e.target.closest('[data-ig]'); if (ig) { instaEnviar(ig.dataset.ig); return; }
       var b = e.target.closest('.shr-n'); if (!b) return;
       var id = b.dataset.r;
       if (id === 'native') {
