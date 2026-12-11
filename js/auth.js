@@ -4,7 +4,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile
+  sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile,
+  EmailAuthProvider, reauthenticateWithCredential, updatePassword
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getDatabase, ref, get, set, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
@@ -429,16 +430,79 @@ function initSite() {
     sync();
   }
 
-  /* atalho: alterar senha (manda o link de redefinição para o e-mail da conta) */
+  /* atalho: alterar senha — troca a senha atual por uma nova; quem não lembra pode receber o link por e-mail */
   const rp = $('accReset');
-  if (rp) rp.addEventListener('click', async () => {
-    const u = ok ? auth.currentUser : null;
-    if (!u || !u.email) { say('Entre na sua conta primeiro.'); return; }
-    rp.disabled = true;
-    try { await sendPasswordResetEmail(auth, u.email); say('Enviamos o link para criar uma nova senha no seu e-mail.'); }
-    catch (e) { say(errMsg(e)); }
-    rp.disabled = false;
-  });
+  if (rp) {
+    const sub = rp.querySelector('small'); if (sub) sub.textContent = 'Troque a senha atual por uma nova';
+    const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
+    const box = document.createElement('div');
+    box.className = 'pw'; box.hidden = true;
+    box.innerHTML = '<div class="pw-bd" data-pwx></div><form class="pw-box" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwT" novalidate>' +
+      '<button type="button" class="pw-x" data-pwx aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="pw-hd"><span class="pw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><h2 id="pwT">Alterar senha</h2><p>Digite a senha atual e escolha uma nova.</p></div></div>' +
+      field('pwOld', 'Senha atual', 'current-password') + field('pwNew', 'Nova senha', 'new-password') +
+      '<div class="pw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="pw-hint" id="pwHint">Use 8 ou mais caracteres, com letras e números.</p>' +
+      field('pwNew2', 'Repita a nova senha', 'new-password') +
+      '<p class="pw-err" id="pwErr" role="alert" hidden></p>' +
+      '<button class="pw-save" id="pwSave" type="submit">Salvar nova senha</button>' +
+      '<div class="pw-or"><span>não lembra a senha atual?</span></div>' +
+      '<button class="pw-forgot" id="pwForgot" type="button">Esqueci a senha — enviar link por e-mail</button></form>';
+    document.body.appendChild(box);
+    const form = box.querySelector('#pwForm'), err = $('pwErr'), hintEl = $('pwHint'), save = $('pwSave'), bars = box.querySelectorAll('.pw-bar i');
+    const fail = (m) => { err.textContent = m; err.hidden = !m; };
+    const close = () => { box.classList.remove('on'); document.documentElement.classList.remove('pw-lock'); setTimeout(() => { box.hidden = true; }, 250); };
+    const open = () => {
+      const u = ok ? auth.currentUser : null;
+      if (!u || !u.email) { say('Entre na sua conta primeiro.'); return; }
+      form.reset(); fail(''); bars.forEach((b) => b.className = ''); hintEl.textContent = 'Use 8 ou mais caracteres, com letras e números.';
+      box.querySelectorAll('input').forEach((i) => { i.type = 'password'; });
+      box.hidden = false; document.documentElement.classList.add('pw-lock');
+      requestAnimationFrame(() => box.classList.add('on'));
+      setTimeout(() => $('pwOld').focus({ preventScroll: true }), 120);
+    };
+    rp.addEventListener('click', open);
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('[data-pwx]')) { close(); return; }
+      const eye = e.target.closest('[data-eye]');
+      if (eye) { const i = $(eye.dataset.eye); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.classList.toggle('on', show); eye.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha'); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+    $('pwNew').addEventListener('input', () => {
+      const p = $('pwNew').value; let n = 0;
+      if (p.length >= 8) n++; if (/[A-Za-z]/.test(p) && /\d/.test(p)) n++; if (p.length >= 12) n++; if (/[^A-Za-z0-9]/.test(p) && p.length >= 8) n++;
+      bars.forEach((b, i) => { b.className = i < n ? 'on l' + n : ''; });
+      hintEl.textContent = !p ? 'Use 8 ou mais caracteres, com letras e números.' : n <= 1 ? 'Senha fraca' : n === 2 ? 'Senha boa' : 'Senha forte';
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); fail('');
+      const u = ok ? auth.currentUser : null;
+      if (!u || !u.email) { fail('Entre na sua conta primeiro.'); return; }
+      const oldP = $('pwOld').value, p1 = $('pwNew').value, p2 = $('pwNew2').value;
+      if (!oldP) { fail('Digite a sua senha atual.'); $('pwOld').focus(); return; }
+      if (p1.length < 8 || !/[A-Za-z]/.test(p1) || !/\d/.test(p1)) { fail('A nova senha precisa ter 8 ou mais caracteres, com letras e números.'); $('pwNew').focus(); return; }
+      if (p1 === oldP) { fail('A nova senha precisa ser diferente da atual.'); $('pwNew').focus(); return; }
+      if (p1 !== p2) { fail('As senhas novas não são iguais.'); $('pwNew2').focus(); return; }
+      save.disabled = true; save.textContent = 'Salvando…';
+      try {
+        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, oldP));
+        await updatePassword(u, p1);
+        say('Senha alterada com sucesso!'); close();
+      } catch (er) {
+        const c = er && er.code;
+        fail(c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/invalid-login-credentials' ? 'A senha atual está incorreta. Se não lembra, use o link por e-mail abaixo.' : c === 'auth/weak-password' ? 'Senha fraca. Use 8 ou mais caracteres.' : errMsg(er));
+      }
+      save.disabled = false; save.textContent = 'Salvar nova senha';
+    });
+    $('pwForgot').addEventListener('click', async () => {
+      const u = ok ? auth.currentUser : null;
+      if (!u || !u.email) { fail('Entre na sua conta primeiro.'); return; }
+      const b = $('pwForgot'); b.disabled = true;
+      try { await sendPasswordResetEmail(auth, u.email); fail(''); say('Enviamos o link para criar uma nova senha em ' + u.email); close(); }
+      catch (er) { fail(errMsg(er)); }
+      b.disabled = false;
+    });
+  }
 }
 
 /* ---------------- início ---------------- */
