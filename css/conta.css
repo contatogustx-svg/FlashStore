@@ -437,7 +437,7 @@
 .pw-f{display:grid;gap:7px;font-size:13px;font-weight:600;color:#dbe8ff}
 .pw-i{position:relative}
 .pw-i input{width:100%;box-sizing:border-box;min-height:52px;padding:0 52px 0 16px;border-radius:14px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:inherit;font-size:16px;font-weight:500;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
-.pw-i input:focus{border-color:#7fd4ff;background:#ffffff1f;box-shadow:0 0 0 4px #4fc3ff33}
+.pw-i input:focus{border-color:#7fd4ff;background-color:#ffffff1f;box-shadow:0 0 0 4px #4fc3ff33}
 .pw-eye{position:absolute;right:6px;top:50%;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border:0;border-radius:10px;background:none;color:#b9d2ff;cursor:pointer}
 .pw-eye svg{width:20px;height:20px}
 .pw-eye.on{color:#7fd4ff;background:#ffffff1a}
@@ -481,3 +481,14 @@
 .pw-or{margin:4px 0}
 .pw-forgot{min-height:52px;border-radius:18px;font-size:14px}
 @media(max-width:480px){.pw-box{padding:28px 18px 22px;gap:16px}.pw-hd{padding-bottom:16px}.pw-ic{width:52px;height:52px}.pw-hd h2{font-size:22px}.pw-i input{min-height:54px}}
+
+/* correção: o ícone do campo não pode se repetir (nem em foco, nem com preenchimento automático) */
+.pw-i input,.pw-i input:focus,.pw-i input:-webkit-autofill{background-repeat:no-repeat!important;background-size:20px 20px!important;background-position:16px 50%!important}
+.pw-i input::placeholder{color:#a9c4f5;font-weight:400;letter-spacing:0}
+.pw-i input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 100px #1b2f7a,0 0 0 4px #4fc3ff33;caret-color:#fff}
+/* abaixo: acabamento extra */
+.pw-f:focus-within>span{color:#8fd8ff}
+.pw-i:focus-within input{transform:translateY(-1px)}
+.pw-eye:hover{background:#ffffff1f;color:#fff}
+.pw-forgot::before{content:"✉";margin-right:8px;opacity:.85}
+.pw-save{background:linear-gradient(180deg,#fff,#e4eeff)}
