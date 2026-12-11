@@ -447,7 +447,7 @@ function initSite() {
       '<p class="pw-err" id="pwErr" role="alert" hidden></p>' +
       '<button class="pw-save" id="pwSave" type="submit">Salvar nova senha</button>' +
       '<div class="pw-or"><span>não lembra a senha atual?</span></div>' +
-      '<button class="pw-forgot" id="pwForgot" type="button">Esqueci a senha — enviar link</button></form>';
+      '<button class="pw-forgot" id="pwForgot" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>Esqueci a senha — enviar link</span></button></form>';
     document.body.appendChild(box);
     const form = box.querySelector('#pwForm'), err = $('pwErr'), hintEl = $('pwHint'), save = $('pwSave'), bars = box.querySelectorAll('.pw-bar i');
     const fail = (m) => { err.textContent = m; err.hidden = !m; };
