@@ -414,3 +414,45 @@
 .ct-head p,.ct-txt,.ct-who small{color:#d0def8}
 @media(max-width:420px){.ct-rv b{font-size:12px;letter-spacing:-.2px}.ct-info li{gap:8px;padding:12px 8px}.ct-ri{width:34px;height:34px}.ct-copy{width:36px;height:36px}}
 @media(max-width:420px){.ct-body{padding:20px 10px 22px}.ct-card{padding-left:12px;padding-right:12px}.ct-rv b{font-size:clamp(10.5px,3.15vw,12.5px)}}
+
+/* ===================================================================
+   ALTERAR SENHA — janela
+   =================================================================== */
+.pw-lock{overflow:hidden}
+.pw{position:fixed;inset:0;z-index:2600;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+.pw[hidden]{display:none}
+.pw.on{opacity:1}
+.pw-bd{position:absolute;inset:0;background:#030818d9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pw-box{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;gap:14px;padding:30px 28px 26px;border:2px solid transparent;border-radius:28px;color:#fff;
+  background:radial-gradient(70% 45% at 0 0,#6a46e888,transparent 70%),radial-gradient(60% 45% at 100% 100%,#1fa0f088,transparent 72%),linear-gradient(160deg,#142a78,#0b1745 60%,#091034) padding-box,conic-gradient(from var(--ang),#4fa3ff44,#4fc3ff 18%,#9a7dff 36%,#4fa3ff44 55%,#2fd3a8 78%,#4fa3ff44) border-box;
+  box-shadow:0 0 40px #4fa3ff55,0 40px 80px -20px #000;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:ang-spin 7s linear infinite}
+.pw.on .pw-box{transform:none}
+.pw-x{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff3d;background:#ffffff1a;color:#fff;cursor:pointer}
+.pw-x svg{width:18px;height:18px}
+.pw-hd{display:flex;align-items:center;gap:14px;padding-right:44px}
+.pw-ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:#fff;color:#1d4ea8;box-shadow:0 0 0 4px #4fa3ff33,0 0 22px #4fa3ffaa}
+.pw-ic svg{width:26px;height:26px}
+.pw-hd h2{margin:0;font-size:22px;font-style:italic;letter-spacing:-.3px}
+.pw-hd p{margin:3px 0 0;font-size:13px;color:#d0def8}
+.pw-f{display:grid;gap:7px;font-size:13px;font-weight:600;color:#dbe8ff}
+.pw-i{position:relative}
+.pw-i input{width:100%;box-sizing:border-box;min-height:52px;padding:0 52px 0 16px;border-radius:14px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:inherit;font-size:16px;font-weight:500;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
+.pw-i input:focus{border-color:#7fd4ff;background:#ffffff1f;box-shadow:0 0 0 4px #4fc3ff33}
+.pw-eye{position:absolute;right:6px;top:50%;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border:0;border-radius:10px;background:none;color:#b9d2ff;cursor:pointer}
+.pw-eye svg{width:20px;height:20px}
+.pw-eye.on{color:#7fd4ff;background:#ffffff1a}
+.pw-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:-4px}
+.pw-bar i{height:5px;border-radius:9px;background:#ffffff26;transition:background .25s}
+.pw-bar i.on.l1{background:#ff6b8a}.pw-bar i.on.l2{background:#ffb84d}.pw-bar i.on.l3{background:#7fe0a0}.pw-bar i.on.l4{background:#2fd3a8}
+.pw-hint{margin:-6px 0 2px;font-size:12px;color:#b9d2ff}
+.pw-err{margin:0;padding:12px 14px;border-radius:14px;border:1px solid #ff6b8a88;background:#3a1022cc;color:#ffd0da;font-size:13.5px;line-height:1.45}
+.pw-err[hidden]{display:none}
+.pw-save{min-height:54px;border:0;border-radius:16px;background:#fff;color:#10244f;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 0 0 3px #4fa3ff40,0 14px 28px -14px #4fa3ffcc;transition:transform .2s,background .2s}
+.pw-save:hover{background:#e6efff;transform:translateY(-2px)}
+.pw-save:disabled{opacity:.7;cursor:wait;transform:none}
+.pw-or{display:flex;align-items:center;gap:12px;font-size:12px;color:#a9c4f5}
+.pw-or::before,.pw-or::after{content:"";flex:1;height:1px;background:#ffffff2e}
+.pw-forgot{min-height:50px;padding:0 14px;border-radius:16px;border:1.5px solid #ffffff66;background:#ffffff14;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+.pw-forgot:hover{background:#ffffff26;transform:translateY(-2px)}
+.pw-forgot:disabled{opacity:.7}
+@media(max-width:480px){.pw{padding:10px;align-items:end}.pw-box{padding:26px 18px 22px;border-radius:26px}}
