@@ -378,3 +378,39 @@
 .ct-pills li:hover,.ct-trust span:hover{transform:translateY(-2px);box-shadow:0 0 18px #4fa3ff80}
 @media(max-width:560px){#conta .sec-t h2{font-size:26px}.ct-avatar::before{inset:-11px}}
 @media(max-width:420px){.ct-rv b{font-size:12.5px}.ct-info li{padding:12px 10px}.ct-ri{width:38px;height:38px}}
+
+/* ===================================================================
+   MINHA CONTA v4 — sem pontinhos, fundos coloridos e vidro nos blocos
+   =================================================================== */
+.ct-card{--ring:conic-gradient(from var(--ang),#4fa3ff44,#4fc3ff 18%,#9a7dff 36%,#4fa3ff44 55%,#2fd3a8 78%,#4fa3ff44);
+  background:var(--fill) padding-box,var(--ring) border-box}
+.ct-card.ct-hero{--fill:
+  radial-gradient(70% 55% at 8% 0%,#6a46e8aa,transparent 70%),
+  radial-gradient(65% 55% at 100% 100%,#1fa0f0aa,transparent 72%),
+  linear-gradient(160deg,#142a78,#0b1745 60%,#091034)}
+.ct-card.ct-how{--fill:
+  radial-gradient(70% 50% at 100% 0%,#14b8a688,transparent 70%),
+  radial-gradient(60% 50% at 0% 100%,#3563dcaa,transparent 72%),
+  linear-gradient(160deg,#10286c,#0a1640 60%,#081030)}
+.ct-card.ct-profile{--fill:
+  radial-gradient(80% 45% at 50% 100%,#2a74dc88,transparent 70%),
+  linear-gradient(170deg,#132a74,#0a1640 55%,#081030)}
+.ct-card.ct-go{--fill:
+  radial-gradient(70% 45% at 100% 0%,#3d8bffaa,transparent 70%),
+  radial-gradient(60% 45% at 0% 100%,#7a4be088,transparent 72%),
+  linear-gradient(160deg,#122a72,#0a1640 58%,#081030)}
+.ct-card::before{background:radial-gradient(circle,#7fd4ff40,transparent 70%)}
+
+/* blocos internos em "vidro" */
+.ct-perks li,.ct-steps li,.ct-info li,.ct-tile,.ct-list{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #ffffff2e,0 12px 28px -18px #000}
+.ct-list{border-radius:22px}
+.ct-tile{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 40%,#ffffff12),color-mix(in srgb,var(--c) 12%,#ffffff08));border-color:color-mix(in srgb,var(--c) 75%,#fff 10%)}
+.ct-why,.ct-safe{background:linear-gradient(160deg,#2fd3a833,#2fd3a812);border:1px solid #2fd3a877;box-shadow:inset 0 1px 0 #ffffff22}
+.ct-pills li,.ct-trust span{background:#ffffff18;border:1px solid #ffffff38}
+.ct-row+.ct-row{border-top:1px solid #ffffff1c}
+.ct-copy{background:#ffffff1c;border-color:#ffffff40}
+.ct-hero .ct-btn:not(.pri){background:#ffffff1a;border:1.5px solid #ffffff66;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ct-eyebrow,.ct-group h4{color:#a9d4ff}
+.ct-head p,.ct-txt,.ct-who small{color:#d0def8}
+@media(max-width:420px){.ct-rv b{font-size:12px;letter-spacing:-.2px}.ct-info li{gap:8px;padding:12px 8px}.ct-ri{width:34px;height:34px}.ct-copy{width:36px;height:36px}}
+@media(max-width:420px){.ct-body{padding:20px 10px 22px}.ct-card{padding-left:12px;padding-right:12px}.ct-rv b{font-size:clamp(10.5px,3.15vw,12.5px)}}
