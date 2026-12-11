@@ -492,3 +492,14 @@
 .pw-eye:hover{background:#ffffff1f;color:#fff}
 .pw-forgot::before{content:"✉";margin-right:8px;opacity:.85}
 .pw-save{background:linear-gradient(180deg,#fff,#e4eeff)}
+
+/* ---------- pulso: Pix na hora / Entrega no WhatsApp / Compra segura ---------- */
+@keyframes ct-ping{0%{box-shadow:0 0 0 0 #4fc3ffcc,0 0 14px #4fa3ff66}70%{box-shadow:0 0 0 14px #4fc3ff00,0 0 22px #4fa3ff99}100%{box-shadow:0 0 0 0 #4fc3ff00,0 0 14px #4fa3ff66}}
+@keyframes ct-breathe{0%,100%{border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffffff2e,0 12px 28px -18px #000}50%{border-color:#7fd4ffaa;box-shadow:inset 0 1px 0 #ffffff2e,0 0 24px #4fc3ff55,0 12px 28px -18px #000}}
+.ct-perks li{animation:ct-breathe 3s ease-in-out infinite}
+.ct-perks li span{animation:ct-ping 2.4s ease-out infinite}
+.ct-perks li:nth-child(2),.ct-perks li:nth-child(2) span{animation-delay:.8s}
+.ct-perks li:nth-child(3),.ct-perks li:nth-child(3) span{animation-delay:1.6s}
+.ct-perks li span svg{animation:fs-float 3s ease-in-out infinite}
+.ct-perks li:nth-child(2) span svg{animation-delay:.8s}
+.ct-perks li:nth-child(3) span svg{animation-delay:1.6s}
