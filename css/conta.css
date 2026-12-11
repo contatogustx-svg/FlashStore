@@ -503,3 +503,17 @@
 .ct-perks li span svg{animation:fs-float 3s ease-in-out infinite}
 .ct-perks li:nth-child(2) span svg{animation-delay:.8s}
 .ct-perks li:nth-child(3) span svg{animation-delay:1.6s}
+
+/* ---------- janela de senha: sem tremedeira no celular ---------- */
+/* 1) enquanto a janela está aberta, a página de trás para de animar */
+html.pw-lock body>*:not(.pw) *,html.pw-lock body>*:not(.pw) *::before,html.pw-lock body>*:not(.pw) *::after{animation-play-state:paused!important}
+html.pw-lock,html.pw-lock body{overscroll-behavior:none}
+/* 2) fundo sólido, sem desfoque (o desfoque sobre áreas animadas faz o celular piscar) */
+.pw-bd{-webkit-backdrop-filter:none;backdrop-filter:none;background:#030818f2}
+.pw-box{animation:none;--ang:40deg;-webkit-backdrop-filter:none;backdrop-filter:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;will-change:auto}
+.pw-box *{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 3) a janela começa no topo e rola por dentro: o cabeçalho nunca fica cortado */
+.pw{align-items:start;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.pw-box{max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);margin:auto 0}
+@media(max-width:480px){.pw{align-items:start}.pw-box{margin:0 auto;gap:14px}}
+@media(max-height:760px){.pw-box{padding-top:22px;gap:12px}.pw-hd{padding-bottom:12px}.pw-ic{width:46px;height:46px}.pw-i input{min-height:50px}.pw-save{min-height:52px}.pw-forgot{min-height:48px}}
