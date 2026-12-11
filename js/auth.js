@@ -435,14 +435,14 @@ function initSite() {
   if (rp) {
     const sub = rp.querySelector('small'); if (sub) sub.textContent = 'Troque a senha atual por uma nova';
     const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-    const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
+    const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i" data-k="' + (id === 'pwOld' ? 'old' : 'new') + '"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
     const box = document.createElement('div');
     box.className = 'pw'; box.hidden = true;
     box.innerHTML = '<div class="pw-bd" data-pwx></div><form class="pw-box" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwT" novalidate>' +
       '<button type="button" class="pw-x" data-pwx aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<div class="pw-hd"><span class="pw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><h2 id="pwT">Alterar senha</h2><p>Digite a senha atual e escolha uma nova.</p></div></div>' +
       field('pwOld', 'Senha atual', 'current-password') + field('pwNew', 'Nova senha', 'new-password') +
-      '<div class="pw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="pw-hint" id="pwHint">Use 8 ou mais caracteres, com letras e números.</p>' +
+      '<div class="pw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="pw-hint" id="pwHint">Escolha uma senha forte</p><ul class="pw-rules" id="pwRules"><li data-r="len">8+ caracteres</li><li data-r="mix">Letras e números</li><li data-r="long">12+ (mais forte)</li></ul>' +
       field('pwNew2', 'Repita a nova senha', 'new-password') +
       '<p class="pw-err" id="pwErr" role="alert" hidden></p>' +
       '<button class="pw-save" id="pwSave" type="submit">Salvar nova senha</button>' +
@@ -455,7 +455,7 @@ function initSite() {
     const open = () => {
       const u = ok ? auth.currentUser : null;
       if (!u || !u.email) { say('Entre na sua conta primeiro.'); return; }
-      form.reset(); fail(''); bars.forEach((b) => b.className = ''); hintEl.textContent = 'Use 8 ou mais caracteres, com letras e números.';
+      form.reset(); fail(''); bars.forEach((b) => b.className = ''); hintEl.textContent = 'Escolha uma senha forte'; box.querySelectorAll('#pwRules li').forEach((li) => li.classList.remove('ok'));
       box.querySelectorAll('input').forEach((i) => { i.type = 'password'; });
       box.hidden = false; document.documentElement.classList.add('pw-lock');
       requestAnimationFrame(() => box.classList.add('on'));
@@ -472,7 +472,9 @@ function initSite() {
       const p = $('pwNew').value; let n = 0;
       if (p.length >= 8) n++; if (/[A-Za-z]/.test(p) && /\d/.test(p)) n++; if (p.length >= 12) n++; if (/[^A-Za-z0-9]/.test(p) && p.length >= 8) n++;
       bars.forEach((b, i) => { b.className = i < n ? 'on l' + n : ''; });
-      hintEl.textContent = !p ? 'Use 8 ou mais caracteres, com letras e números.' : n <= 1 ? 'Senha fraca' : n === 2 ? 'Senha boa' : 'Senha forte';
+      hintEl.textContent = !p ? 'Escolha uma senha forte' : n <= 1 ? 'Senha fraca' : n === 2 ? 'Senha boa' : 'Senha forte';
+      const okR = { len: p.length >= 8, mix: /[A-Za-z]/.test(p) && /\d/.test(p), long: p.length >= 12 };
+      box.querySelectorAll('#pwRules li').forEach((li) => li.classList.toggle('ok', !!okR[li.dataset.r]));
     });
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); fail('');
