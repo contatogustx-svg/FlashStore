@@ -459,7 +459,7 @@ function initSite() {
       box.querySelectorAll('input').forEach((i) => { i.type = 'password'; });
       box.hidden = false; document.documentElement.classList.add('pw-lock');
       requestAnimationFrame(() => box.classList.add('on'));
-      setTimeout(() => $('pwOld').focus({ preventScroll: true }), 120);
+      if (!window.matchMedia('(pointer:coarse)').matches) setTimeout(() => $('pwOld').focus({ preventScroll: true }), 120); /* no celular o teclado só abre quando a pessoa toca no campo (evita a tela pular) */
     };
     rp.addEventListener('click', open);
     box.addEventListener('click', (e) => {
