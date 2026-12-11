@@ -328,3 +328,53 @@
 }
 @media(max-width:560px){.ct-rv b{font-size:13.5px;letter-spacing:-.1px}.ct-info li{gap:10px;padding:12px}.ct-perks li b,.ct-perks li small{text-align:left}}
 @media(prefers-reduced-motion:reduce){.ct-card,.ct-avatar{animation-duration:.01s;animation-iteration-count:1}}
+
+/* ===================================================================
+   MINHA CONTA v3 — borda de luz girando, brilho nos botões, detalhes
+   =================================================================== */
+.ct-card{border:2px solid transparent;
+  background:
+    radial-gradient(#ffffff12 1px,transparent 1.3px) 0 0/24px 24px padding-box,
+    linear-gradient(165deg,#12286a 0%,#0b1536 58%,#080f26 100%) padding-box,
+    conic-gradient(from var(--ang),#4fa3ff33,#4fc3ff 18%,#8a7dff 36%,#4fa3ff33 55%,#2fd3a8 78%,#4fa3ff33) border-box;
+  animation:ct-rise .65s cubic-bezier(.2,.8,.2,1) both,ct-glow 4s ease-in-out 1s infinite,ang-spin 7s linear infinite}
+.ct-grid>.ct-card:nth-child(2){animation-delay:.1s,1.2s,0s}
+.ct-grid>.ct-card:nth-child(3){animation-delay:.2s,1.4s,0s}
+.ct-profile{background:
+    linear-gradient(165deg,#12286a 0%,#0b1536 58%,#080f26 100%) padding-box,
+    conic-gradient(from var(--ang),#4fa3ff33,#4fc3ff 18%,#8a7dff 36%,#4fa3ff33 55%,#2fd3a8 78%,#4fa3ff33) border-box}
+
+/* título da página */
+#conta .sec-t h2{font-size:32px;letter-spacing:-.4px;background:linear-gradient(90deg,#fff 30%,#8fd0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#conta .sec-t .bub{box-shadow:0 0 0 4px #4fa3ff26,0 0 24px #4fa3ffaa}
+
+/* botão principal com brilho que passa */
+.ct-btn.pri{position:relative;overflow:hidden}
+.ct-hero .ct-btn.pri::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#4fa3ff66 50%,transparent 70%);transform:translateX(-120%);animation:ct-shine 3.6s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes ct-shine{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+
+/* foto com anel de luz girando */
+.ct-avatar{position:relative;overflow:visible}
+.ct-avatar::before{content:"";position:absolute;inset:-14px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 50%,#7fd4ff 80%,#fff 92%,transparent);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+  animation:ang-spin 3s linear infinite}
+.ct-cover{background-size:200% 200%,200% 200%,200% 200%;animation:ct-aurora 9s ease-in-out infinite}
+@keyframes ct-aurora{0%,100%{background-position:0 0,100% 0,0 0}50%{background-position:100% 100%,0 100%,100% 0}}
+
+/* selo "e-mail confirmado" respirando */
+.acc-badge{animation:ct-badge 2.6s ease-in-out infinite}
+@keyframes ct-badge{0%,100%{box-shadow:0 0 0 0 #2fd3a855}50%{box-shadow:0 0 0 6px #2fd3a800,0 0 16px #2fd3a866}}
+
+/* detalhes de movimento */
+.ct-tile .ct-ti{animation:fs-float 4s ease-in-out infinite}
+.ct-tile:nth-child(2) .ct-ti{animation-delay:.6s}
+.ct-row .ct-ar,.ct-tile .ct-ar{transition:transform .25s}
+.ct-row:hover .ct-ar,.ct-tile:hover .ct-ar{transform:translateX(5px)}
+.ct-steps b{animation:ct-badge 3s ease-in-out infinite}
+.ct-steps li:nth-child(2) b{animation-delay:.5s}
+.ct-steps li:nth-child(3) b{animation-delay:1s}
+.ct-pills li,.ct-trust span{transition:transform .2s,box-shadow .2s}
+.ct-pills li:hover,.ct-trust span:hover{transform:translateY(-2px);box-shadow:0 0 18px #4fa3ff80}
+@media(max-width:560px){#conta .sec-t h2{font-size:26px}.ct-avatar::before{inset:-11px}}
+@media(max-width:420px){.ct-rv b{font-size:12.5px}.ct-info li{padding:12px 10px}.ct-ri{width:38px;height:38px}}
