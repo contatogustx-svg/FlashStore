@@ -435,7 +435,7 @@ function initSite() {
   if (rp) {
     const sub = rp.querySelector('small'); if (sub) sub.textContent = 'Troque a senha atual por uma nova';
     const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-    const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i" data-k="' + (id === 'pwOld' ? 'old' : 'new') + '"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
+    const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i" data-k="' + (id === 'pwOld' ? 'old' : 'new') + '"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" placeholder="' + (id === 'pwOld' ? 'Digite sua senha atual' : id === 'pwNew' ? 'Crie uma nova senha' : 'Repita a nova senha') + '" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
     const box = document.createElement('div');
     box.className = 'pw'; box.hidden = true;
     box.innerHTML = '<div class="pw-bd" data-pwx></div><form class="pw-box" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwT" novalidate>' +
@@ -447,7 +447,7 @@ function initSite() {
       '<p class="pw-err" id="pwErr" role="alert" hidden></p>' +
       '<button class="pw-save" id="pwSave" type="submit">Salvar nova senha</button>' +
       '<div class="pw-or"><span>não lembra a senha atual?</span></div>' +
-      '<button class="pw-forgot" id="pwForgot" type="button">Esqueci a senha — enviar link por e-mail</button></form>';
+      '<button class="pw-forgot" id="pwForgot" type="button">Esqueci a senha — enviar link</button></form>';
     document.body.appendChild(box);
     const form = box.querySelector('#pwForm'), err = $('pwErr'), hintEl = $('pwHint'), save = $('pwSave'), bars = box.querySelectorAll('.pw-bar i');
     const fail = (m) => { err.textContent = m; err.hidden = !m; };
