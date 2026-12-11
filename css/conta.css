@@ -517,3 +517,15 @@ html.pw-lock,html.pw-lock body{overscroll-behavior:none}
 .pw-box{max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);margin:auto 0}
 @media(max-width:480px){.pw{align-items:start}.pw-box{margin:0 auto;gap:14px}}
 @media(max-height:760px){.pw-box{padding-top:22px;gap:12px}.pw-hd{padding-bottom:12px}.pw-ic{width:46px;height:46px}.pw-i input{min-height:50px}.pw-save{min-height:52px}.pw-forgot{min-height:48px}}
+
+/* ---------- botão "Salvar nova senha" brilhando + ícone do e-mail ---------- */
+@keyframes pw-glow{0%,100%{box-shadow:0 0 0 3px #4fa3ff55,0 0 18px #4fc3ff88,0 14px 30px -14px #4fa3ff}50%{box-shadow:0 0 0 5px #7fd4ff88,0 0 34px #7fd4ffdd,0 14px 30px -12px #4fc3ff}}
+@keyframes pw-shine{0%{transform:translateX(-130%) skewX(-18deg)}50%,100%{transform:translateX(230%) skewX(-18deg)}}
+.pw-save{position:relative;overflow:hidden;isolation:isolate;animation:pw-glow 2.4s ease-in-out infinite}
+.pw-save::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,#4fa3ff66 45%,#7fd4ff99 55%,transparent);transform:translateX(-130%) skewX(-18deg);animation:pw-shine 3.2s ease-in-out infinite;pointer-events:none}
+.pw-save:disabled{animation:none}
+.pw-save:disabled::after{display:none}
+.pw-forgot::before{content:none}
+.pw-forgot{display:flex;align-items:center;justify-content:center;gap:10px}
+.pw-forgot svg{flex:none;width:19px;height:19px;color:#9fd2ff}
+.pw-forgot span{min-width:0}
