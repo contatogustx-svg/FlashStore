@@ -1,0 +1,158 @@
+/* ===================================================================
+   FlashStore · visual-pro.css  (v1)
+   Acabamento geral do site (computador e celular).
+
+   >>> Usa SOMENTE as cores que o site já tem (azuis, violeta, verde do
+       WhatsApp, âmbar). Nenhuma cor nova. <<<
+
+   Carregar POR ÚLTIMO (depois de hero-v7.css).
+   Para desfazer tudo: remova a linha <link> que chama este arquivo.
+   =================================================================== */
+
+/* ---------- 1) Detalhes gerais ---------- */
+html{scrollbar-color:#2a3f80 #060a14;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#060a14}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2a3f80,#1e2c52);border-radius:99px;border:2px solid #060a14}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#2a74dc,#2f7fe0)}
+::selection{background:#2a74dc80;color:#fff}
+:focus-visible{outline:2px solid #4a9ceb;outline-offset:3px;border-radius:8px}
+
+/* ---------- 2) Fundo: mais profundidade (sem pontinhos) ---------- */
+/* névoa de luz fixa por cima das luzes que já existem */
+body[data-page="site"]{
+  background-color:#060a14;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% 0,#152a6055,transparent 70%),
+    radial-gradient(ellipse 50% 35% at 100% 55%,#12214a55,transparent),
+    radial-gradient(ellipse 45% 30% at 0 85%,#4a2cb01f,transparent);
+  background-attachment:fixed,scroll,scroll;
+}
+/* faixa de luz que separa o topo do conteúdo */
+main{position:relative}
+main::before{
+  content:"";position:absolute;left:50%;top:0;width:min(1100px,92%);height:1px;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,transparent,#2f7fe055,#9cc8ff66,#2f7fe055,transparent);
+}
+
+/* ---------- 3) Títulos das seções ---------- */
+.sec h2{background:linear-gradient(180deg,#fff 30%,#bccaee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.1em}
+.sec .bub.sm{
+  width:46px;height:46px;border-radius:14px;color:#fff;border:0;
+  background:linear-gradient(145deg,#2a74dc,#3d8bff 60%,#46a0f0);
+  box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px #ffffff1a,0 10px 24px -6px #2a74dc99;
+}
+#streamings .sec .bub.sm{background:linear-gradient(145deg,#2a74dc,#38bdf8);box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px #ffffff1a,0 10px 24px -6px #38bdf899}
+.sec .bub .ic{filter:drop-shadow(0 0 6px #ffffffaa)}
+
+/* botão "Ver todas": pílula com brilho */
+.all{
+  border-radius:99px;padding:9px 18px;background:linear-gradient(180deg,#ffffff0d,#ffffff04);
+  border-color:#ffffff1f;box-shadow:inset 0 1px 0 #ffffff10;transition:.25s;
+}
+.all .ic{transition:transform .25s}
+.all:hover{background:#111d44;border-color:#4a9ceb;box-shadow:0 10px 26px -10px #2a74dc99}
+.all:hover .ic{transform:translateX(4px)}
+
+/* ---------- 4) Botões principais ---------- */
+.cta,.buy{position:relative;overflow:hidden}
+.cta{box-shadow:0 14px 30px -10px #2a74dcaa,inset 0 1px 0 #ffffff44}
+.cta::after,.buy::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);transition:left .6s ease;
+}
+@media(hover:hover){.cta:hover::after,.buy:hover::after{left:130%}}
+
+/* ---------- 5) "Como funciona": linha do tempo ligada ---------- */
+.how{position:relative;margin-bottom:64px}
+.how h2{
+  display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:26px;font-weight:800;letter-spacing:-.3px;
+  background:linear-gradient(180deg,#fff 30%,#bccaee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.how h2::before{
+  content:"";flex:none;width:6px;height:26px;border-radius:99px;
+  background:linear-gradient(180deg,#7fd8ff,#2a74dc);box-shadow:0 0 16px #4fa8ff88;
+}
+.steps{position:relative;gap:18px}
+.step{
+  position:relative;padding:24px 22px 22px;border-radius:20px;border:1px solid #1e2c52;overflow:hidden;
+  background:radial-gradient(120% 90% at 0 0,#2a74dc1f,transparent 60%),linear-gradient(180deg,#0e1a3d,#09112a);
+  box-shadow:inset 0 1px 0 #ffffff12,0 16px 36px -14px #000000b0;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.step::before{
+  content:"";position:absolute;left:18%;right:18%;top:0;height:2px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,#46a0f0,transparent);opacity:.8;
+}
+.step b{
+  width:42px;height:42px;margin-bottom:16px;border-radius:14px;font-size:18px;font-weight:700;color:#fff;
+  background:linear-gradient(145deg,#2a74dc,#3d8bff 60%,#46a0f0);
+  box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px #ffffff1f,0 10px 22px -6px #2a74dccc;
+}
+.step h4{font-size:17px;font-weight:600;color:#fff}
+.step p{line-height:1.55;color:#a9b7de}
+@media(hover:hover){
+  .step:hover{transform:translateY(-5px);border-color:#3c5cb4;box-shadow:inset 0 1px 0 #ffffff1a,0 22px 44px -14px #000000d0,0 0 30px -8px #2a74dc66}
+}
+/* conector entre os passos (só no computador) */
+@media(min-width:761px){
+  .step:not(:last-child)::after{
+    content:"";position:absolute;top:45px;right:-19px;width:20px;height:2px;z-index:2;
+    background:linear-gradient(90deg,#2a74dc,#7fd8ff);box-shadow:0 0 10px #4fa8ff88;
+  }
+}
+@media(max-width:760px){
+  .how{margin-bottom:46px}
+  .how h2{font-size:22px;margin-bottom:16px}
+  .steps{gap:12px}
+  /* no celular: número ao lado do texto, mais compacto */
+  .step{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:16px}
+  .step b{grid-row:1/3;margin:0;width:40px;height:40px}
+  .step h4{margin:0}
+  .step p{grid-column:2;font-size:13.5px}
+}
+
+/* ---------- 6) Faixa "Precisa de ajuda" ---------- */
+.help{
+  position:relative;overflow:hidden;isolation:isolate;border:0;
+  background:
+    radial-gradient(40% 120% at 0 50%,#2a74dc33,transparent 70%),
+    radial-gradient(35% 120% at 100% 50%,#4a2cb030,transparent 70%),
+    linear-gradient(90deg,#0f1c4a,#0a1230);
+}
+.help::before,.help::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none}
+.help::before{top:0;background:linear-gradient(90deg,transparent,#2f7fe0 25%,#9cc8ff 50%,#2f7fe0 75%,transparent);box-shadow:0 0 22px 1px #2f7fe088}
+.help::after{bottom:0;background:linear-gradient(90deg,transparent,#1e2c52 30%,#1e2c52 70%,transparent)}
+.help h3{font-weight:800;letter-spacing:-.3px;background:linear-gradient(180deg,#fff 30%,#bccaee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.help p{color:#a9b7de;line-height:1.6}
+.help .wa{min-height:58px;border-radius:16px;background:linear-gradient(180deg,#34e078,#1fbf5e);box-shadow:0 14px 30px -10px #25d36690,inset 0 1px 0 #ffffff55}
+.help .wa:active{transform:scale(.98)}
+@media(max-width:560px){
+  .help-in{padding-top:34px;padding-bottom:34px}
+  .help .wa{width:100%;justify-content:center}
+}
+
+/* ---------- 7) Botão flutuante do WhatsApp ---------- */
+.wfloat{
+  background:linear-gradient(180deg,#34e078,#1fbf5e);
+  box-shadow:0 12px 28px -6px #25d366aa,0 0 0 1px #ffffff22,inset 0 1px 0 #ffffff55;
+}
+.wfloat::before{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 0 #25d36680;animation:wfPulse 2.8s ease-out infinite;
+}
+@keyframes wfPulse{0%{box-shadow:0 0 0 0 #25d36688}70%,100%{box-shadow:0 0 0 18px #25d36600}}
+@media(prefers-reduced-motion:reduce){.wfloat::before{animation:none}.cta::after,.buy::after{display:none}}
+
+/* ---------- 8) Rodapé: separação mais limpa ---------- */
+footer.sf{margin-top:0}
+footer h5{letter-spacing:1px}
+footer ul a:hover{color:#a6d8ff}
+
+/* ---------- 9) Celular: respiro e leitura ---------- */
+@media(max-width:560px){
+  .sec{gap:10px}
+  .sec .bub.sm{width:42px;height:42px;border-radius:13px}
+  .sec h2{font-size:21px}
+  .sec p{font-size:13px;line-height:1.45}
+}
