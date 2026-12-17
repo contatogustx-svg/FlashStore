@@ -130,7 +130,7 @@ body[data-page="site"]::after{
 
 /* ---------- 12. Seção "Revenda" (mesma paleta: âmbar, azul-marinho e verde do WhatsApp) ---------- */
 /* fundo: o brilho âmbar fica concentrado no canto (sem "sujar" o azul com marrom-acinzentado)
-   e ganha um brilho azul/roxo do lado oposto + pontinhos bem sutis de textura */
+   e ganha um brilho azul/roxo do lado oposto (sem pontinhos) */
 .resale-in{
   background:
     radial-gradient(34% 62% at 0 0,color-mix(in srgb,var(--c) 24%,transparent),transparent),
@@ -138,12 +138,6 @@ body[data-page="site"]::after{
     radial-gradient(38% 55% at 100% 0,#4a2cb030,transparent 70%),
     linear-gradient(160deg,#0f1a42,#070c1e);
   box-shadow:0 28px 70px -22px #000c,inset 0 1px 0 #ffffff14;
-}
-.resale-in::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(#ffffff12 1px,transparent 1.3px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(110deg,#000,transparent 65%);
-  mask-image:linear-gradient(110deg,#000,transparent 65%);
 }
 
 /* título com traço de destaque âmbar e texto mais legível */
@@ -200,4 +194,82 @@ body[data-page="site"]::after{
 /* ---------- 10. Quem prefere menos movimento ---------- */
 @media(prefers-reduced-motion:reduce){
   .buy:active,.cta:active,.ghost:active,.all:active,.cart:active,.cats a:active,.ft-top:active{transform:none}
+}
+
+
+/* ===================================================================
+   REVENDA v3: sem pontinhos, borda de luz girando (igual aos cards),
+   título com destaque, painel de tabela mais rico e celular refeito
+   =================================================================== */
+.resale-in{
+  background:
+    radial-gradient(42% 70% at 0 0,color-mix(in srgb,var(--c) 22%,transparent),transparent),
+    radial-gradient(60% 90% at 100% 100%,#2a74dc3d,transparent 70%),
+    radial-gradient(40% 60% at 100% 0,#5a35d02e,transparent 70%),
+    linear-gradient(160deg,#0f1a42,#070c1e);
+}
+/* borda de luz passando */
+.resale-in::after{
+  content:"";position:absolute;inset:0;z-index:3;padding:2px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--a),#0000 0 58%,color-mix(in srgb,var(--c) 75%,#fff) 78%,#fff 86%,color-mix(in srgb,var(--c) 75%,#fff) 93%,#0000 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:spin 7s linear infinite;opacity:.9;
+}
+@media(prefers-reduced-motion:reduce){.resale-in::after{animation:none}}
+
+/* título: palavra-chave em degradê dourado */
+.resale-main h2{max-width:none}
+.resale-main h2 .hl{
+  background:linear-gradient(95deg,#ffd48a,var(--c) 60%,#ffb347);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.resale-main h2::before{box-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+
+/* vantagens: cada uma em uma pílula discreta */
+.resale-list{gap:10px}
+.resale-list li{
+  width:fit-content;max-width:100%;padding:8px 16px 8px 9px;border-radius:99px;font-size:14.5px;
+  background:linear-gradient(90deg,#ffffff0d,#ffffff04);border:1px solid #ffffff12;
+}
+
+/* botão do WhatsApp: brilho que varre */
+.resale .wa{position:relative;overflow:hidden}
+.resale .wa::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);
+  animation:resaleShine 4.5s ease-in-out infinite;
+}
+@keyframes resaleShine{0%,55%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.resale .wa::after{animation:none;display:none}}
+
+/* painel da tabela: halo atrás + cabeçalho com divisória */
+.resale-table{position:relative;padding:14px;background:linear-gradient(180deg,#ffffff14,#ffffff05)}
+.resale-table::before{
+  content:"";position:absolute;inset:-30px;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 16%,transparent),transparent);
+}
+.rt-head{margin-bottom:2px;padding:6px 6px 16px;border-bottom:1px solid #ffffff12}
+.resale .rt-row{position:relative;margin-top:10px;overflow:hidden}
+.resale .rt-row::before{
+  content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:0 4px 4px 0;
+  background:var(--c);opacity:0;transition:opacity .2s ease;
+}
+@media(hover:hover){.resale .rt-row:hover::before{opacity:1}}
+.resale .rt-lg{background:#ffffff12;border-color:#ffffff1f}
+
+/* ---------- celular ---------- */
+@media(max-width:900px){
+  .resale-in{gap:24px;padding:28px 18px 18px}
+  .resale-main{text-align:left}
+  .resale-main h2{font-size:clamp(25px,7.4vw,32px)}
+  .resale-list li{width:100%;font-size:14px}
+  .resale .wa{min-height:62px;justify-content:center;border-radius:18px}
+  .resale-table{padding:10px}
+  .resale-table::before{inset:-10px}
+}
+@media(max-width:420px){
+  .resale-in{padding:24px 14px 14px}
+  .rt-head span{font-size:10px;padding:3px 8px}
+  .resale .rt-row{gap:10px;padding:10px 12px 10px 10px}
 }
