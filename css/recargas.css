@@ -66,6 +66,13 @@
   text-transform:uppercase;color:#ffffffeb;
 }
 
+.rc-brand img{display:block;height:var(--lh,52px);width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.rc-vivo{--lh:54px}
+.rc-tim{--lh:48px}
+.rc-claro{--lh:74px}
+.rc-claro .rc-brand img{border-radius:50%;box-shadow:0 0 0 3px #ffffffeb,0 8px 20px #0006;margin:3px 0}
+.rc-brand{display:flex;align-items:center;min-height:80px}
+
 /* ---------- valores ---------- */
 .rc-amts{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
