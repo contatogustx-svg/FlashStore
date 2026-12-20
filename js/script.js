@@ -71,7 +71,7 @@
       var chip = document.createElement('span'); chip.className = 'chip';
       chip.textContent = it.value ? 'Recarga de ' + brl(it.value) : (it.kind || 'Assinatura mensal');
       kind.appendChild(chip);
-      if (it.value && it.value > it.price) { var off = document.createElement('span'); off.className = 'off'; off.textContent = Math.round((it.value - it.price) / it.value * 100) + '% OFF'; kind.appendChild(off); }
+      if (it.value && it.value > it.price) { var off = document.createElement('span'); off.className = 'off'; off.textContent = Math.floor((it.value - it.price) / it.value * 100 + 1e-9) + '% OFF'; kind.appendChild(off); }
       if (it.qty > 1) { var each = document.createElement('em'); each.textContent = brl(it.price) + ' cada'; kind.appendChild(each); }
       info.append(name, kind);
       var pr = document.createElement('span'); pr.className = 'pr';
@@ -132,13 +132,13 @@
   drawer.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', closeDrawer); });
   drawer.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { view(b.dataset.back); }); });
 
-  document.querySelectorAll('.buy[data-item], .buy[data-multi]').forEach(function (btn) {
+  document.querySelectorAll('.buy[data-item], .buy[data-multi], .rc-buy[data-item]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var card = btn.closest('.card');
+      var card = btn.closest('.card, .rc-card');
       /* card com opções (ex.: Tela privada / Conta completa): usa a opção marcada */
       var src = btn.hasAttribute('data-multi') ? card.querySelector('.opt.on') : btn;
       if (!src) return;
-      var chip = card && card.querySelector('.amt.on');
+      var chip = card && card.querySelector('.amt.on, .rc-amt.on');
       var price = chip ? parseFloat(chip.dataset.p) : parseFloat(src.dataset.price);
       var name = src.dataset.item + (chip ? ' – R$ ' + chip.dataset.v : '');
       var found = cart.filter(function (i) { return i.id === src.dataset.id && i.name === name; })[0];
@@ -409,7 +409,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  var els = document.querySelectorAll('.card, .step, .panel');
+  var els = document.querySelectorAll('.card, .step, .panel, .rc-card, .rc-steps li');
   els.forEach(function (el, i) { el.classList.add('reveal'); el.style.setProperty('--d', (i % 6) * 60 + 'ms'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
@@ -866,4 +866,26 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     btn.addEventListener('animationend', function (e) {
         if (e.animationName === 'cart-bump') btn.classList.remove('bump');
     });
+})();
+
+/* recargas: valor escolhido muda preço, desconto e economia (o desconto é arredondado para baixo) */
+(function () {
+  function money(n) { return 'R$ ' + Number(n).toFixed(2).replace('.', ','); }
+  document.querySelectorAll('.rc-amts').forEach(function (g) {
+    var box = g.parentNode.querySelector('.rc-price');
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('.rc-amt');
+      if (!b || !g.contains(b) || b.classList.contains('on')) return;
+      g.querySelectorAll('.rc-amt').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+      if (!box || !b.dataset.p) return;
+      var v = Number(b.dataset.v), p = Number(b.dataset.p), q = p.toFixed(2).split('.');
+      box.querySelector('.rc-now .rc-int').textContent = q[0];
+      box.querySelector('.rc-now .rc-dec').textContent = ',' + q[1];
+      box.querySelector('.rc-p-val s').innerHTML = '<span class="rc-sr">de </span>' + money(v);
+      box.querySelector('.rc-off').textContent = Math.floor((v - p) / v * 100 + 1e-9) + '% OFF';
+      box.querySelector('.rc-save b').textContent = money(v - p);
+      box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+    });
+  });
 })();
