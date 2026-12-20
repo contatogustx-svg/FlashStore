@@ -152,8 +152,8 @@
 
 /* ---------- computador: o painel ocupa a tela toda (como na imagem) ---------- */
 @media(min-width:981px){
-  body main>.wrap:has(.fd:not([hidden])){max-width:none;width:100%;padding:0}
-  body:not([data-tab="inicio"]) main>.wrap:has(.fd:not([hidden])){padding-top:0}
+  body[data-tab="conta"] main>.wrap:has(.fd:not([hidden])){max-width:none;width:100%;padding:0}
+  body[data-tab="conta"] main>.wrap:has(.fd:not([hidden])){padding-top:0}
   #conta:has(.fd:not([hidden])){margin-bottom:0}
   #conta .fd:not([hidden]){border-radius:0;border-left:0;border-right:0;box-shadow:none;min-height:calc(100vh - 74px)}
   .fd-main{padding:40px clamp(32px,5vw,96px) 48px}
