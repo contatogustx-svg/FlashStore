@@ -1,0 +1,97 @@
+/* ===================================================================
+   Flash Store · recargas-selector.css (v1)
+   Seletor único de recargas: operadora → número → valor, com o resumo
+   de compra ao lado (desktop) ou numa barra fixa embaixo (celular).
+   Carregar DEPOIS de style.css. Para desfazer, remova o <link> e volte
+   o bloco <div class="rsel"> do index.html para os 3 cards antigos.
+   =================================================================== */
+
+#recargas .rsel{
+  --bt:#7b2fe0;--b1:#8b3df0;--b2:#5a1fb8;
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);column-gap:40px;row-gap:22px;
+  max-width:1040px;margin:0 auto;padding:30px;
+  border:1px solid var(--line);border-radius:22px;background:var(--panel);
+}
+/* o JS troca [hidden] e o display:contents deixa os filhos na grade principal */
+#recargas .rsel-main,#recargas .rsel-panels,#recargas .rsel-panel{display:contents}
+#recargas .rsel-panel[hidden]{display:none}
+#recargas .rsel-panel.vivo{--bt:#7b2fe0;--b1:#8b3df0;--b2:#5a1fb8}
+#recargas .rsel-panel.claro{--bt:#cf2535;--b1:#ea3340;--b2:#b01723}
+#recargas .rsel-panel.tim{--bt:#2c63f0;--b1:#3b78ff;--b2:#1a44b8}
+
+#recargas .rsel-head{grid-area:1/1}
+#recargas .rsel-step{grid-area:2/1;display:grid;gap:8px;min-width:0}
+#recargas .rsel-field{grid-area:3/1}
+#recargas .rsel-vals{grid-area:4/1;display:grid;gap:8px;min-width:0}
+#recargas .rsel-sum{grid-area:1/2/5/3;align-self:start}
+
+#recargas .rsel .lbl{font-size:13px;font-weight:600;color:#c3cce3;margin:0}
+
+/* selos */
+#recargas .rsel-perks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+#recargas .rsel-perks li{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;color:#cfe0ff;background:#2f7fe01f;border:1px solid #2f7fe040}
+
+/* abas de operadora */
+#recargas .rsel-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#recargas .rsel-tab{--bt:#7b2fe0;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 12px;
+  border-radius:14px;border:1px solid #ffffff1c;background:#ffffff0a;color:#e6ebf8;font:600 15px Poppins,sans-serif;cursor:pointer;
+  transition:border-color .2s,background .2s,transform .15s}
+#recargas .rsel-tab.vivo{--bt:#7b2fe0}#recargas .rsel-tab.claro{--bt:#cf2535}#recargas .rsel-tab.tim{--bt:#2c63f0}
+#recargas .rsel-tab img{height:22px;width:auto;max-width:56px;object-fit:contain;flex:none}
+#recargas .rsel-tab.claro img{height:28px}
+#recargas .rsel-tab:hover{border-color:var(--bt);background:#ffffff12}
+#recargas .rsel-tab:active{transform:scale(.97)}
+#recargas .rsel-tab.on{border-color:var(--bt);background:color-mix(in srgb,var(--bt) 24%,#0d1426);box-shadow:inset 0 -3px 0 var(--bt);color:#fff}
+
+/* número do celular */
+#recargas .rsel-field input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border-radius:14px;border:1px solid #ffffff24;
+  background:#ffffff0a;color:#fff;font:500 16px Poppins,sans-serif;letter-spacing:.2px}
+#recargas .rsel-field input::placeholder{color:#8e9ac0}
+#recargas .rsel-field input:focus-visible{outline:2px solid #7fb4ff;outline-offset:2px;border-color:#7fb4ff}
+#recargas .rsel-field input.bad{border-color:#ff7b8a}
+#recargas .rsel-msg{margin:0;font-size:13px;color:#ffa3ae}
+#recargas .rsel-msg[hidden]{display:none}
+
+/* valores */
+#recargas .rsel .amts{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:60px;gap:10px;align-content:start;min-height:130px;margin:0}
+#recargas .rsel .amt{font:800 20px/60px Poppins,sans-serif;border-radius:14px;min-height:44px}
+#recargas .rsel .amt::before{font-size:11px}
+#recargas .rsel .amt:hover{border-color:var(--bt)}
+#recargas .rsel .amt.on{border-color:transparent;background:linear-gradient(135deg,var(--bt),var(--b2));color:#fff;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--bt) 40%,transparent),inset 0 1px 0 #ffffff44}
+#recargas .rsel .amt:focus-visible,#recargas .rsel-tab:focus-visible,#recargas .rsel .buy:focus-visible{outline:2px solid #bfe0ff;outline-offset:3px}
+
+/* resumo da compra */
+#recargas .rsel-sum{position:sticky;top:90px;display:grid;gap:14px;padding:24px;border-radius:20px;border:1px solid var(--line);background:#0a1124}
+#recargas .rsel-sum-t{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+#recargas .rsel-lines{display:grid;gap:8px;margin:0}
+#recargas .rsel-lines div{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+#recargas .rsel-lines dt{color:var(--muted)}
+#recargas .rsel-lines dd{margin:0;font-weight:700;color:#fff}
+#recargas .rsel .price-box{margin:0;padding:14px 16px;border-top:1px solid #ffffff14}
+#recargas .rsel .pb-main b{font-size:34px}
+#recargas .rsel .pb-save{margin:0}
+#recargas .rsel .buy{margin:0;min-height:52px;padding:14px;font-size:16px;font-weight:700;border-radius:14px;color:#fff;
+  background:linear-gradient(135deg,var(--bt),var(--b2));box-shadow:0 10px 26px color-mix(in srgb,var(--bt) 38%,transparent)}
+#recargas .rsel-note{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+
+/* celular e tablet */
+@media(max-width:900px){
+  #recargas .rsel{grid-template-columns:minmax(0,1fr);max-width:560px;padding:18px;row-gap:18px;border-radius:18px}
+  #recargas .rsel-head,#recargas .rsel-step,#recargas .rsel-field,#recargas .rsel-vals,#recargas .rsel-sum{grid-area:auto}
+  #recargas .rsel .amts{grid-template-columns:repeat(3,1fr);grid-auto-rows:56px;min-height:0}
+  #recargas .rsel .amt{line-height:56px}
+  /* barra fixa embaixo: total no Pix + botão sempre à mão */
+  #recargas .rsel-sum{position:sticky;top:auto;bottom:10px;z-index:5;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;
+    padding:12px;border-radius:18px;box-shadow:0 -10px 30px #000000b3,0 0 0 1px #2f7fe033}
+  #recargas .rsel-sum-t,#recargas .rsel-lines,#recargas .rsel-note,#recargas .rsel .pb-save{display:none}
+  #recargas .rsel .price-box{border:0;padding:4px 6px;background:none;gap:6px}
+  #recargas .rsel .pb-row{flex-direction:column;align-items:flex-start;gap:4px}
+  #recargas .rsel .pb-side{justify-items:start;grid-auto-flow:column;gap:8px;align-items:center}
+  #recargas .rsel .pb-main b{font-size:26px}
+}
+@media(max-width:380px){
+  #recargas .rsel-tab{flex-direction:column;gap:4px;font-size:13px;min-height:64px}
+  #recargas .rsel .amts{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){#recargas .rsel *{transition:none!important}}
