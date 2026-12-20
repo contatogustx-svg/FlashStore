@@ -1,0 +1,209 @@
+/* =====================================================================
+   Flash Store · recargas.css (v1)
+   Seção "Recargas de celular": cards coloridos Vivo / Claro / TIM.
+   - Computador (>= 1024px): 3 cards lado a lado.
+   - Tablet e celular: 1 card por linha, botões grandes para o toque.
+   Usa só classes .rc-* (não depende do resto do CSS).
+   Carregar DEPOIS dos outros .css. Para desfazer: remova o <link>.
+   ===================================================================== */
+
+.rc-sec{
+  --rc-yellow:#ffd84d;
+  --rc-ink:#0b0c14;
+  margin:0 0 56px;
+}
+
+/* ---------- cabeçalho ---------- */
+.rc-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:16px 24px;flex-wrap:wrap;margin:0 0 26px;
+}
+.rc-head-t{min-width:0}
+.rc-head h2{
+  margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.08;
+  font-size:clamp(30px,4.6vw,46px);font-style:normal;color:#fff;
+}
+.rc-head p{margin:8px 0 0;color:var(--muted,#97a3c0);font-size:clamp(14px,1.5vw,17px);letter-spacing:.01em}
+.rc-pills{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.rc-pills li{
+  padding:10px 18px;border-radius:99px;white-space:nowrap;
+  border:1.5px solid #ffffff26;background:#ffffff0a;
+  font-weight:600;font-size:14px;line-height:1.2;color:#eef1fa;
+}
+
+/* ---------- grade ---------- */
+.rc-grid{
+  display:grid;grid-template-columns:1fr;gap:18px;
+  max-width:560px;margin:0 auto;
+}
+
+/* ---------- card ---------- */
+.rc-card{
+  --rc:#5b1fb8;           /* cor da operadora */
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:30px;background:var(--rc);color:#fff;
+  box-shadow:0 18px 40px -16px #000c,inset 0 1px 0 #ffffff26;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.rc-vivo{--rc:#5b1fb8}
+.rc-claro{--rc:#c91e26}
+.rc-tim{--rc:#1745bd}
+
+/* círculos decorativos do canto */
+.rc-card::before,.rc-card::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.rc-card::before{width:300px;height:300px;top:-96px;right:-96px;background:#ffffff1a}
+.rc-card::after{width:150px;height:150px;top:-14px;right:20px;background:#ffffff1f}
+
+.rc-in{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:26px 20px 20px}
+
+.rc-brand{
+  margin:0;font-size:clamp(38px,9vw,48px);font-weight:800;line-height:1;
+  letter-spacing:-.04em;color:#fff;
+}
+.rc-tl{margin:10px 0 0;font-size:15px;line-height:1.35;color:#ffffffe6}
+.rc-lbl{
+  margin:26px 0 12px;font-size:13px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#ffffffeb;
+}
+
+/* ---------- valores ---------- */
+.rc-amts{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:52px;gap:10px;align-content:start;
+  margin:0 0 20px;
+}
+.rc-amt{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  min-width:0;padding:0 4px;border-radius:16px;cursor:pointer;
+  border:1.5px solid #ffffff59;background:transparent;color:#fff;
+  font:700 16px/1 Poppins,system-ui,sans-serif;white-space:nowrap;
+  transition:background .18s,border-color .18s,color .18s,transform .12s,box-shadow .18s;
+}
+.rc-amt .ic{display:none;width:15px;height:15px;stroke-width:2.8}
+.rc-amt:hover{background:#ffffff24;border-color:#ffffffa6}
+.rc-amt:active{transform:scale(.96)}
+.rc-amt.on{
+  background:#fff;border-color:#fff;color:var(--rc);
+  box-shadow:0 8px 18px -6px #0007;
+}
+.rc-amt.on .ic{display:block}
+.rc-amt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rc-amt.on:focus-visible{outline-color:var(--rc-yellow)}
+
+/* ---------- ticket de preço ---------- */
+.rc-price{
+  --pad:20px;
+  position:relative;margin:auto 0 16px;padding:var(--pad);
+  border-radius:24px;background:#fff;color:#1d2033;
+}
+.rc-p-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rc-p-lbl{font-size:15px;font-weight:500;color:#3b3f55}
+.rc-off{
+  padding:6px 12px;border-radius:99px;background:var(--rc-yellow);color:#3a2b00;
+  font-size:14px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+}
+.rc-p-val{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:2px 14px;margin:12px 0 0;
+}
+.rc-now{
+  display:inline-flex;align-items:baseline;color:var(--rc);
+  font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap;
+}
+.rc-now .rc-cur{font-size:26px;letter-spacing:-.02em;margin-right:6px}
+.rc-now .rc-int,.rc-now .rc-dec{font-size:clamp(46px,13vw,56px)}
+.rc-p-val s{margin-left:auto;font-size:15px;font-weight:500;color:#6b6f85;white-space:nowrap}
+
+/* divisória tracejada com os "furos" do ticket */
+.rc-save{
+  position:relative;margin:16px 0 0;padding-top:16px;
+  border-top:2px dashed #d4d7e3;
+  font-size:15px;font-weight:600;color:#006b45;
+}
+.rc-save b{font-weight:800}
+.rc-save::before,.rc-save::after{
+  content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;
+  background:var(--rc);
+}
+.rc-save::before{left:calc(-1 * var(--pad) - 11px)}
+.rc-save::after{right:calc(-1 * var(--pad) - 11px)}
+
+.rc-price.pop .rc-now{animation:rcpop .28s ease}
+@keyframes rcpop{0%{transform:scale(.94);opacity:.55}100%{transform:none;opacity:1}}
+
+/* ---------- botão ---------- */
+.rc-buy{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:58px;padding:0 18px;border:0;border-radius:18px;cursor:pointer;
+  background:var(--rc-ink);color:#fff;
+  font:700 17px/1 Poppins,system-ui,sans-serif;letter-spacing:.005em;
+  box-shadow:0 10px 22px -10px #000c,inset 0 1px 0 #ffffff1f;
+  transition:transform .15s,background .2s,box-shadow .2s;
+}
+.rc-buy:hover{background:#000}
+.rc-buy:active{transform:scale(.985)}
+.rc-buy:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- passos ---------- */
+.rc-steps{
+  display:grid;grid-template-columns:1fr;gap:12px;
+  max-width:560px;margin:22px auto 0;padding:0;list-style:none;
+}
+.rc-steps li{
+  display:flex;align-items:flex-start;gap:14px;padding:16px 18px;
+  border:1.5px solid #ffffff1f;border-radius:20px;background:#ffffff08;
+}
+.rc-n{
+  flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:var(--rc-yellow);color:#241b00;font-size:18px;font-weight:800;
+}
+.rc-steps h4{margin:0;font-size:17px;font-weight:700;color:#fff;line-height:1.3}
+.rc-steps p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#97a3c0)}
+
+/* link "Ver todas" só aparece na página inicial; passos só na aba Recargas */
+.rc-all{
+  display:none;align-items:center;justify-content:center;gap:8px;
+  margin:20px auto 0;width:fit-content;padding:12px 22px;border-radius:99px;
+  border:1.5px solid #ffffff2e;font-weight:600;font-size:14px;color:#fff;
+}
+.rc-all:hover{background:#ffffff14}
+body[data-tab="inicio"] .rc-all{display:flex}
+body[data-tab="inicio"] .rc-steps{display:none}
+body[data-tab="recargas"] .how{display:none}  /* os passos agora ficam junto dos cards */
+
+/* ---------- celular pequeno ---------- */
+@media(max-width:420px){
+  .rc-sec{margin-bottom:44px}
+  .rc-head{margin-bottom:20px}
+  .rc-pills{gap:8px}
+  .rc-pills li{padding:8px 13px;font-size:13px}
+  .rc-card{border-radius:26px}
+  .rc-in{padding:22px 16px 16px}
+  .rc-amts{gap:8px;grid-auto-rows:50px}
+  .rc-amt{font-size:15px;gap:4px}
+  .rc-price{--pad:16px;border-radius:20px}
+  .rc-now .rc-cur{font-size:22px}
+  .rc-steps li{padding:14px 15px}
+}
+
+/* ---------- computador ---------- */
+@media(min-width:1024px){
+  .rc-head{margin-bottom:32px}
+  .rc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none}
+  .rc-in{padding:30px 26px 26px}
+  .rc-amts{gap:12px;grid-auto-rows:54px}
+  .rc-amt{font-size:17px}
+  .rc-price{--pad:22px}
+  .rc-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;margin-top:28px}
+  .rc-steps li{padding:20px 22px}
+}
+@media(min-width:1024px) and (hover:hover){
+  .rc-card:hover{transform:translateY(-6px);box-shadow:0 30px 56px -18px #000d,inset 0 1px 0 #ffffff33}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .rc-card,.rc-amt,.rc-buy{transition:none}
+  .rc-price.pop .rc-now{animation:none}
+}
