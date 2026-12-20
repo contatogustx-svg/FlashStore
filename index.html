@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="css/brands.css?v=1">
 <link rel="stylesheet" href="css/share.css?v=34">
 <link rel="stylesheet" href="css/conta.css?v=12">
+<link rel="stylesheet" href="css/conta-painel.css?v=1">
 <link rel="stylesheet" href="css/melhorias.css?v=4">
 <link rel="stylesheet" href="css/hero-v7.css?v=3">
 <link rel="stylesheet" href="css/visual-pro.css?v=1">
@@ -367,52 +368,86 @@
 </div>
 </div>
 
-<!-- ===== LOGADO ===== -->
-<div class="ct-card ct-profile" id="accUser" hidden>
-<div class="ct-cover" aria-hidden="true"></div>
-<div class="ct-id">
-<span class="ct-avatar" id="accAvatar">F</span>
-<div class="ct-who"><small>Bem-vindo(a)</small><h3 id="accName">Cliente</h3>
-<div class="ct-chips"><span class="acc-badge wait" id="accStatus">E-mail confirmado</span><span class="ct-since" id="accSince" hidden></span></div></div>
+<!-- ===== LOGADO: painel da conta ===== -->
+<div class="fd" id="accUser" hidden>
+
+<aside class="fd-side">
+<a class="fd-brand" href="/" aria-label="Flash Store"><span class="fd-logo">F</span><b>Flash Store</b></a>
+
+<div class="fd-me">
+<span class="fd-avatar" id="accAvatar">F</span>
+<div><b id="accNameSide">Cliente</b><small id="accSince" hidden></small></div>
 </div>
-<div class="ct-body">
-<ul class="ct-info">
-<li><span class="ct-ri" style="--c:#3d8bff"><svg class="ic"><use href="#i-mail"/></svg></span><div class="ct-rv"><small>E-mail</small><b id="accMail"></b></div><button class="ct-copy" type="button" data-copy="accMail" data-msg="E-mail copiado!" aria-label="Copiar e-mail"><svg class="ic"><use href="#i-copy"/></svg></button></li>
-<li><span class="ct-ri" style="--c:#25d366"><svg class="ic fill"><use href="#i-wa"/></svg></span><div class="ct-rv"><small>WhatsApp</small><b id="accPhone"></b></div><button class="ct-copy" type="button" data-copy="accPhone" data-msg="WhatsApp copiado!" aria-label="Copiar WhatsApp"><svg class="ic"><use href="#i-copy"/></svg></button></li>
-</ul>
-<div class="ct-verify" id="accVerifyRow" hidden>
+
+<div class="fd-nav" role="navigation" aria-label="Menu da conta">
+<button class="fd-nl on" type="button" data-fd-top><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Visão geral</span></button>
+<a class="fd-nl" data-order href="https://wa.me/5568992423531" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Meus pedidos</span></a>
+<button class="fd-nl" type="button" data-cart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Carrinho</span><i class="fd-n" id="accCartN" hidden>0</i></button>
+<button class="fd-nl" type="button" data-pw><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Segurança</span></button>
+<a class="fd-nl" href="/suporte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>Suporte</span></a>
+</div>
+</aside>
+
+<main class="fd-main">
+<header class="fd-head">
+<div class="fd-hi">
+<small>Minha Conta</small>
+<h3>Olá, <span id="accName">Cliente</span></h3>
+<p>Escolha um atalho e finalize em poucos cliques.</p>
+</div>
+<div class="fd-hbtn">
+<span class="acc-badge wait" id="accStatus">E-mail confirmado</span>
+<button class="fd-cartbtn" type="button" data-cart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Meu carrinho</button>
+</div>
+</header>
+
+<div class="fd-verify" id="accVerifyRow" hidden>
 <p>Confirme seu e-mail para poder gerar o Pix. Enviamos um link para a sua caixa de entrada.</p>
-<div class="ct-vbtn"><button class="ct-btn sm" id="accResend" type="button">Reenviar e-mail</button><button class="ct-btn sm pri" id="accRefresh" type="button">Já confirmei</button></div>
-</div>
-<p class="ct-safe"><svg class="ic"><use href="#i-shield"/></svg><span><b>Conta protegida</b>Seus dados ficam seguros e o pedido chega direto no seu WhatsApp.</span></p>
-<button class="ct-out" id="accLogout" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Sair da conta</button>
-</div>
+<div><button class="fd-sm" id="accResend" type="button">Reenviar e-mail</button><button class="fd-sm pri" id="accRefresh" type="button">Já confirmei</button></div>
 </div>
 
-<div class="ct-card ct-go" id="accQuick" hidden>
-<div class="ct-head"><span class="ct-eyebrow">Atalhos</span><h3>O que você quer fazer?</h3><p>Escolha um atalho e finalize em poucos cliques.</p></div>
+<div class="fd-quick">
+<a class="fd-q blue" href="/recargas">
+<span class="fd-qi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+<span class="fd-qt"><b>Recarregar celular</b><small>Vivo, Claro e TIM com desconto</small></span>
+<i class="fd-go" aria-hidden="true">›</i>
+</a>
+<a class="fd-q purple" href="/streamings">
+<span class="fd-qi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+<span class="fd-qt"><b>Assinar streaming</b><small>Netflix, Disney+, Prime e mais</small></span>
+<i class="fd-go" aria-hidden="true">›</i>
+</a>
+</div>
 
-<div class="ct-group"><h4>Comprar</h4>
-<div class="ct-big">
-<a class="ct-tile" href="/recargas" style="--c:#3d8bff"><span class="ct-ti"><svg class="ic"><use href="#i-phone"/></svg></span><b>Recarregar celular</b><small>Vivo, Claro e TIM com desconto</small><i class="ct-ar" aria-hidden="true"></i></a>
-<a class="ct-tile" href="/streamings" style="--c:#38bdf8"><span class="ct-ti"><svg class="ic"><use href="#i-tv"/></svg></span><b>Assinar streaming</b><small>Netflix, Disney+, Prime e mais</small><i class="ct-ar" aria-hidden="true"></i></a>
-</div></div>
+<div class="fd-cols">
+<section class="fd-card fd-data">
+<h4>Dados da conta</h4>
+<ul>
+<li><span class="fd-ri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><div><small>E-mail</small><b id="accMail"></b></div></li>
+<li><span class="fd-ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><div><small>WhatsApp</small><b id="accPhone">—</b></div><button class="fd-pill" id="accEditPhone" type="button">Editar</button></li>
+<li><span class="fd-ri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><small>Senha</small><b class="dots" aria-label="Senha oculta">••••••••</b></div><button class="fd-pill" type="button" data-pw>Alterar</button></li>
+</ul>
+</section>
 
-<div class="ct-group"><h4>Meus pedidos</h4>
-<div class="ct-list">
-<button class="ct-row" type="button" id="accCart" style="--c:#a78bfa"><span class="ct-ti"><svg class="ic"><use href="#i-cart"/></svg></span><span class="ct-tt"><b>Meu carrinho</b><small>Ver itens e finalizar</small></span><i class="ct-n" id="accCartN" hidden>0</i><i class="ct-ar" aria-hidden="true"></i></button>
-<a class="ct-row" id="accOrder" href="https://wa.me/5568992423531" target="_blank" rel="noopener" style="--c:#6d8bff"><span class="ct-ti"><svg class="ic"><use href="#i-orders"/></svg></span><span class="ct-tt"><b>Acompanhar pedido</b><small>Fale com a gente sobre seu pedido</small></span><i class="ct-ar" aria-hidden="true"></i></a>
-<button class="ct-row" type="button" id="accReset" style="--c:#7c8cff"><span class="ct-ti"><svg class="ic"><use href="#i-lock"/></svg></span><span class="ct-tt"><b>Alterar senha</b><small>Troque a senha atual por uma nova</small></span><i class="ct-ar" aria-hidden="true"></i></button>
-</div></div>
+<div class="fd-right">
+<section class="fd-card fd-orders">
+<h4>Meus pedidos</h4>
+<p>Acompanhe um pedido ou tire dúvidas com o atendimento.</p>
+<a class="fd-dark" data-order href="https://wa.me/5568992423531" target="_blank" rel="noopener">Acompanhar pedido</a>
+</section>
+<a class="fd-help" href="/suporte">
+<span class="fd-qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span>
+<span class="fd-qt"><b>Falar com o suporte</b><small>Atendimento humano no WhatsApp</small></span>
+</a>
+</div>
+</div>
+</main>
 
-<div class="ct-group"><h4>Ajuda e mais</h4>
-<div class="ct-list">
-<a class="ct-row" href="/suporte" style="--c:#22c55e"><span class="ct-ti"><svg class="ic"><use href="#i-headset"/></svg></span><span class="ct-tt"><b>Falar com o suporte</b><small>Atendimento humano no WhatsApp</small></span><i class="ct-ar" aria-hidden="true"></i></a>
-<a class="ct-row" href="https://chat.whatsapp.com/CN9mEHEJbriBNVHDq09OuQ?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" style="--c:#25d366"><span class="ct-ti"><svg class="ic"><use href="#i-users"/></svg></span><span class="ct-tt"><b>Grupo no WhatsApp</b><small>Ofertas e novidades em primeira mão</small></span><i class="ct-ar" aria-hidden="true"></i></a>
-<a class="ct-row" href="https://wa.me/5568992423531?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20da%20Flash%20Store.%20Pode%20me%20passar%20os%20valores%3F" target="_blank" rel="noopener" style="--c:#f5b942"><span class="ct-ti"><svg class="ic"><use href="#i-store"/></svg></span><span class="ct-tt"><b>Seja revendedor</b><small>Valores especiais para revender</small></span><i class="ct-ar" aria-hidden="true"></i></a>
-</div></div>
+<div class="fd-foot">
+<p class="fd-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span><b>Conta protegida</b>Pedidos entregues direto no seu WhatsApp.</span></p>
+<button class="fd-out" id="accLogout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Sair da conta</button>
+</div>
 
-<div class="ct-trust"><span><svg class="ic"><use href="#i-bolt"/></svg>Pix em segundos</span><span><svg class="ic"><use href="#i-wa"/></svg>Entrega no WhatsApp</span><span><svg class="ic"><use href="#i-shield"/></svg>Compra segura</span></div>
 </div>
 
 </div>
@@ -557,7 +592,7 @@
 <script src="js/config.js" defer></script>
 <script src="js/vendor/qrcode.js" defer></script>
 <script src="js/script.js?v=26" defer></script>
-<script type="module" src="js/auth.js?v=12"></script>
+<script type="module" src="js/auth.js?v=13"></script>
 <script src="js/share.js?v=34" defer></script>
 <script src="js/splash.js?v=8" defer></script>
 <script src="js/hero-fx.js?v=1" defer></script>
