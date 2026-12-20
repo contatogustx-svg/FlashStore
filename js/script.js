@@ -743,8 +743,9 @@
   });
 })();
 
-/* streamings: seletor de planos (alternador + preço em destaque).
-   Monta o visual por cima das opções .opt, que continuam mandando em tudo. */
+/* streamings: seletor de planos (alternador + ticket de preço).
+   Monta o visual por cima das opções .opt, que continuam mandando em tudo
+   (carrinho, botão "Assinar agora" e carrossel do destaque leem a .opt.on). */
 (function () {
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
   function txt(root, sel) { var n = root.querySelector(sel); return n ? n.textContent.trim() : ''; }
@@ -755,17 +756,26 @@
     var items = opts ? Array.prototype.slice.call(opts.querySelectorAll('.opt')) : [];
     if (items.length < 2) return;
 
-    var plan = el('div', 'plan');
-    var seg = el('div', 'seg');
+    var plan = el('div', 'st-plan');
+    var seg = el('div', 'st-seg');
     seg.setAttribute('role', 'radiogroup');
     seg.setAttribute('aria-label', opts.getAttribute('aria-label') || 'Escolha seu plano');
     seg.style.setProperty('--n', items.length);
-    var pp = el('div', 'pp'); pp.setAttribute('aria-live', 'polite');
-    var main = el('div', 'pp-main'), tags = el('div', 'pp-tags');
-    pp.appendChild(main); pp.appendChild(tags);
+
+    /* ticket: parte de cima (preço) + parte de baixo (outras opções) */
+    var tk = el('div', 'st-tk');
+    var up = el('div', 'st-up'), low = el('div', 'st-low');
+    up.setAttribute('aria-live', 'polite');
+    var head = el('div', 'st-head');
+    var badge = el('span', 'st-badge');
+    head.appendChild(el('span', 'st-lbl', 'Pagando no Pix'));
+    head.appendChild(badge);
+    var price = el('div', 'st-price');
+    up.appendChild(head); up.appendChild(price);
+    tk.appendChild(up); tk.appendChild(low);
 
     var btns = items.map(function (o, k) {
-      var b = el('button', 'seg-b', txt(o, '.o-txt b'));
+      var b = el('button', 'st-seg-b', txt(o, '.o-txt b'));
       b.type = 'button'; b.setAttribute('role', 'radio');
       b.addEventListener('click', function () { o.click(); });
       b.addEventListener('keydown', function (e) {
@@ -779,10 +789,9 @@
       return b;
     });
 
-    /* Spotify: "1 mês / 2 meses / 3 meses" => mostra o equivalente por mês e a economia */
+    /* Spotify: "1 mês / 2 meses / 3 meses" => selo com o prazo */
     var months = items.map(function (o) { var m = /^(\d+)\s*m[eê]s/i.exec(txt(o, '.o-txt b')); return m ? +m[1] : 0; });
     var byMonths = months.every(function (m) { return m > 0; });
-    var base = byMonths ? parseFloat(items[months.indexOf(Math.min.apply(null, months))].getAttribute('data-price')) / Math.min.apply(null, months) : 0;
 
     var last = -1;
     function render() {
@@ -791,30 +800,37 @@
       seg.style.setProperty('--i', idx);
       btns.forEach(function (b, k) { b.setAttribute('aria-checked', k === idx ? 'true' : 'false'); b.tabIndex = k === idx ? 0 : -1; });
 
-      var o = items[idx], price = parseFloat(o.getAttribute('data-price'));
-      main.textContent = '';
-      main.appendChild(el('span', 'pp-cur', txt(o, '.cur') || 'R$'));
-      main.appendChild(el('span', 'pp-int', txt(o, '.int')));
-      main.appendChild(el('span', 'pp-dec', txt(o, '.dec')));
-      var per = txt(o, '.o-per'); if (per) main.appendChild(el('span', 'pp-per', per));
+      var o = items[idx];
 
-      tags.textContent = '';
+      /* selo amarelo */
       var sub = txt(o, '.o-txt i');
-      if (sub) tags.appendChild(el('span', 'pp-tag', sub));
-      if (byMonths && !isNaN(price)) {
-        var n = months[idx];
-        if (n === 1) tags.appendChild(el('span', 'pp-tag', 'Acesso por 1 mês'));
-        else {
-          tags.appendChild(el('span', 'pp-tag', 'R$ ' + money(price / n) + '/mês'));
-          var save = base * n - price;
-          if (save > 0.005) tags.appendChild(el('span', 'pp-tag save', 'Economiza R$ ' + money(save)));
-        }
-      }
-      if (last !== -1 && last !== idx) { pp.classList.remove('swap'); void pp.offsetWidth; pp.classList.add('swap'); }
+      if (byMonths) sub = months[idx] === 1 ? 'Acesso por 1 mês' : 'Acesso por ' + months[idx] + ' meses';
+      badge.textContent = sub || txt(o, '.o-txt b');
+
+      /* preço grande (as classes reais do HTML são rc-int / rc-dec) */
+      price.textContent = '';
+      price.appendChild(el('span', 'st-cur', txt(o, '.cur') || 'R$'));
+      price.appendChild(el('span', 'st-int', txt(o, '.rc-int')));
+      price.appendChild(el('span', 'st-dec', txt(o, '.rc-dec')));
+      var per = txt(o, '.o-per'); if (per) price.appendChild(el('span', 'st-per', per));
+
+      /* linha de baixo: as outras opções (clicando, troca o plano) */
+      low.textContent = '';
+      items.forEach(function (x, k) {
+        if (k === idx) return;
+        var b = el('button', 'st-alt');
+        b.type = 'button';
+        b.appendChild(el('span', null, txt(x, '.o-txt b')));
+        b.appendChild(el('b', null, 'R$ ' + money(parseFloat(x.getAttribute('data-price')))));
+        b.addEventListener('click', function () { x.click(); });
+        low.appendChild(b);
+      });
+
+      if (last !== -1 && last !== idx) { up.classList.remove('swap'); void up.offsetWidth; up.classList.add('swap'); }
       last = idx;
     }
 
-    plan.appendChild(seg); plan.appendChild(pp);
+    plan.appendChild(seg); plan.appendChild(tk);
     opts.parentNode.insertBefore(plan, opts);
     card.classList.add('has-plan');
     render();
