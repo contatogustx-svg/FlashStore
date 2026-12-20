@@ -354,6 +354,9 @@ function initSite() {
   function renderAccount() {
     const guest = $('accGuest'), box = $('accUser');
     if (!guest || !box) return;
+    const load = $('accLoad'), whyEl = $('accWhy');
+    if (load) load.hidden = !!state.ready;
+    if (!state.ready) { guest.hidden = true; box.hidden = true; if (whyEl) whyEl.hidden = true; return; }   /* ainda verificando o login: não mostra a tela de visitante */
     const u = state.user;
     guest.hidden = !!u; box.hidden = !u;
     const why = $('accWhy'), quick = $('accQuick');
@@ -383,6 +386,8 @@ function initSite() {
     document.querySelectorAll('[data-order]').forEach((a) => { a.href = orderHref; });
   }
   window.addEventListener('flashauth:change', renderAccount);
+  /* segurança: se o Firebase demorar demais (ou falhar), mostra a tela de visitante em vez de ficar carregando */
+  setTimeout(() => { if (!state.ready) { state.ready = true; emit(); } }, 8000);
 
   if (!ok) { state.ready = true; emit(); return; }
 
