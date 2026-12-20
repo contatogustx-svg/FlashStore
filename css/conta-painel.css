@@ -158,3 +158,9 @@
   #conta .fd:not([hidden]){border-radius:0;border-left:0;border-right:0;box-shadow:none;min-height:calc(100vh - 74px)}
   .fd-main{padding:40px clamp(32px,5vw,96px) 48px}
 }
+
+/* ---------- conta logada: sem "Precisa de ajuda" e sem rodapé ---------- */
+body[data-tab="conta"]:has(.fd:not([hidden])) .help,
+body[data-tab="conta"]:has(.fd:not([hidden])) footer.sf,
+body[data-tab="conta"]:has(.fd:not([hidden])) .ft-top{display:none!important}
+body[data-tab="conta"]:has(.fd:not([hidden])) main{padding-bottom:0}
