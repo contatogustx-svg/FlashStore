@@ -71,7 +71,6 @@
       var chip = document.createElement('span'); chip.className = 'chip';
       chip.textContent = it.value ? 'Recarga de ' + brl(it.value) : (it.kind || 'Assinatura mensal');
       kind.appendChild(chip);
-      if (it.phone) { var ph = document.createElement('span'); ph.className = 'chip'; ph.textContent = it.phone; kind.appendChild(ph); }
       if (it.value && it.value > it.price) { var off = document.createElement('span'); off.className = 'off'; off.textContent = Math.round((it.value - it.price) / it.value * 100) + '% OFF'; kind.appendChild(off); }
       if (it.qty > 1) { var each = document.createElement('em'); each.textContent = brl(it.price) + ' cada'; kind.appendChild(each); }
       info.append(name, kind);
@@ -135,18 +134,15 @@
 
   document.querySelectorAll('.buy[data-item], .buy[data-multi]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var card = btn.closest('.card, .rsel-panel');
+      var card = btn.closest('.card');
       /* card com opções (ex.: Tela privada / Conta completa): usa a opção marcada */
       var src = btn.hasAttribute('data-multi') ? card.querySelector('.opt.on') : btn;
       if (!src) return;
       var chip = card && card.querySelector('.amt.on');
-      /* recarga: o número do celular é conferido antes de ir para o carrinho */
-      var R = window.FlashRecarga, phone = '';
-      if (chip && R) { if (!R.check()) return; phone = R.phone(); }
       var price = chip ? parseFloat(chip.dataset.p) : parseFloat(src.dataset.price);
       var name = src.dataset.item + (chip ? ' – R$ ' + chip.dataset.v : '');
-      var found = cart.filter(function (i) { return i.id === src.dataset.id && i.name === name && (i.phone || '') === phone; })[0];
-      if (found) found.qty += 1; else cart.push({ id: src.dataset.id, value: chip ? parseFloat(chip.dataset.v) : null, name: name, kind: src.dataset.kind || '', price: price, qty: 1, phone: phone });
+      var found = cart.filter(function (i) { return i.id === src.dataset.id && i.name === name; })[0];
+      if (found) found.qty += 1; else cart.push({ id: src.dataset.id, value: chip ? parseFloat(chip.dataset.v) : null, name: name, kind: src.dataset.kind || '', price: price, qty: 1 });
       save(); render();
       cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
       openDrawer();
@@ -176,17 +172,6 @@
     if (!$('fName').value && p.name) $('fName').value = p.name;
     if (!$('fPhone').value && p.phone) $('fPhone').value = fmtPhone(p.phone);
   }
-  /* preenche "Observação" com o número de cada recarga (só se a pessoa não escreveu nada) */
-  function fillNote() {
-    var n = $('fNote'); if (!n) return;
-    if (n.value.trim() && n.dataset.auto !== '1') return;
-    var rs = cart.filter(function (i) { return i.value && i.phone; });
-    var txt = '';
-    if (rs.length === 1) txt = 'Recarga no número ' + rs[0].phone;
-    else if (rs.length > 1) txt = rs.map(function (i) { return String(i.name).split(' – ')[0].replace('Recarga ', '') + ' R$' + i.value + ': ' + i.phone; }).join('; ');
-    n.value = txt.slice(0, n.maxLength > 0 ? n.maxLength : 120); n.dataset.auto = txt ? '1' : '0';
-  }
-  if ($('fNote')) $('fNote').addEventListener('input', function () { this.dataset.auto = '0'; });
   function showGate(kind) {
     var A = window.FlashAuth || {};
     var verify = kind === 'verify', nocfg = kind === 'nocfg';
@@ -209,7 +194,7 @@
     if (g === 'missing') { say('Não foi possível carregar o login. Recarregue a página.'); return; }
     if (g === 'wait') { say('Carregando sua conta…'); return; }
     if (g !== 'ok') { showGate(g); return; }
-    view('form'); prefill(); fillNote(); $('fName').focus();
+    view('form'); prefill(); $('fName').focus();
   }
   $('toCheckout').addEventListener('click', goCheckout);
   $('authResend').addEventListener('click', function () {
@@ -397,11 +382,9 @@
       if (!b) return;
       g.querySelectorAll('.amt').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
       b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-      var scope = g.closest('.rsel-panel') || g.parentNode;
-      var box = scope.querySelector('.price-box');
+      var box = g.parentNode.querySelector('.price-box');
       if (!box || !b.dataset.p) return;
       var v = Number(b.dataset.v), p = Number(b.dataset.p);
-      var cred = scope.querySelector('.rsel-cred'); if (cred) cred.textContent = 'R$ ' + v;
       box.querySelector('.pb-main b').innerHTML = moneyHTML(p);
       box.querySelector('.pb-side s').textContent = money(v);
       box.querySelector('.pb-side em').textContent = Math.round((v - p) / v * 100) + '% OFF';
@@ -883,65 +866,4 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     btn.addEventListener('animationend', function (e) {
         if (e.animationName === 'cart-bump') btn.classList.remove('bump');
     });
-})();
-
-/* seletor único de recargas: abas de operadora, número do celular e validação */
-(function () {
-  var root = document.getElementById('rsel');
-  if (!root) return;
-  var REQUIRE_PHONE = true; /* false = número opcional (como era antes, só na observação do pedido) */
-  var KEY = 'fs-recarga-phone';
-  var tabs = [].slice.call(root.querySelectorAll('.rsel-tab'));
-  var panels = [].slice.call(root.querySelectorAll('.rsel-panel'));
-  var input = document.getElementById('rPhone');
-  var msg = document.getElementById('rPhoneMsg');
-
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function (p) { p.hidden = p.id !== 'rp-' + tab.dataset.op; });
-    root.dataset.op = tab.dataset.op;
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t); });
-    t.addEventListener('keydown', function (e) {
-      var k = e.key, j = -1;
-      if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % tabs.length;
-      else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i + tabs.length - 1) % tabs.length;
-      else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1;
-      if (j < 0) return;
-      e.preventDefault(); select(tabs[j], true);
-    });
-  });
-  select(tabs[0]);
-
-  function digits(v) { return String(v || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11); }
-  function fmt(v) {
-    var d = digits(v);
-    if (d.length <= 2) return d ? '(' + d : '';
-    var cut = d.length > 10 ? 7 : 6;
-    return '(' + d.slice(0, 2) + ') ' + d.slice(2, cut) + (d.length > cut ? '-' + d.slice(cut) : '');
-  }
-  function valid() { var d = digits(input.value); return d.length >= 10 && /^[1-9][1-9]/.test(d); }
-  function clearErr() { input.classList.remove('bad'); input.removeAttribute('aria-invalid'); msg.hidden = true; }
-  function showErr(t) { msg.textContent = t; msg.hidden = false; input.classList.add('bad'); input.setAttribute('aria-invalid', 'true'); }
-
-  try { var saved = localStorage.getItem(KEY); if (saved) input.value = fmt(saved); } catch (e) {}
-  input.addEventListener('input', function () {
-    input.value = fmt(input.value); clearErr();
-    try { localStorage.setItem(KEY, digits(input.value)); } catch (e) {}
-  });
-
-  window.FlashRecarga = {
-    phone: function () { return valid() ? fmt(input.value) : ''; },
-    check: function () {
-      if (!REQUIRE_PHONE && !input.value.trim()) return true;
-      if (valid()) { clearErr(); return true; }
-      showErr(input.value.trim() ? 'Confira o número: informe DDD + celular, ex.: (68) 99999-9999.' : 'Informe o número com DDD que vai receber a recarga.');
-      input.focus(); return false;
-    }
-  };
 })();
