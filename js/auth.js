@@ -365,6 +365,7 @@ function initSite() {
     const p = state.profile || {};
     const nm = p.name || u.displayName || 'Cliente';
     $('accName').textContent = nm;
+    const side = $('accNameSide'); if (side) side.textContent = nm;
     $('accAvatar').textContent = nm.trim().charAt(0).toUpperCase() || 'C';
     $('accMail').textContent = u.email || '';
     $('accPhone').textContent = p.phone ? showPhone(p.phone) : '—';
@@ -378,8 +379,8 @@ function initSite() {
       if (t && !isNaN(t)) { sn.textContent = 'Cliente desde ' + t.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); sn.hidden = false; }
       else sn.hidden = true;
     }
-    const ord = $('accOrder');
-    if (ord) ord.href = 'https://wa.me/5568992423531?text=' + encodeURIComponent('Olá! Quero acompanhar meu pedido na Flash Store.\nNome: ' + nm + '\nE-mail: ' + (u.email || ''));
+    const orderHref = 'https://wa.me/5568992423531?text=' + encodeURIComponent('Olá! Quero acompanhar meu pedido na Flash Store.\nNome: ' + nm + '\nE-mail: ' + (u.email || ''));
+    document.querySelectorAll('[data-order]').forEach((a) => { a.href = orderHref; });
   }
   window.addEventListener('flashauth:change', renderAccount);
 
@@ -422,18 +423,70 @@ function initSite() {
   }));
 
   /* atalho: abrir o carrinho (e mostrar quantos itens tem) */
-  const cartTile = $('accCart'), cartBtn = $('cartBtn'), cnt = $('count'), cn = $('accCartN');
-  if (cartTile && cartBtn) cartTile.addEventListener('click', () => cartBtn.click());
+  const cartBtn = $('cartBtn'), cnt = $('count'), cn = $('accCartN');
+  if (cartBtn) document.querySelectorAll('[data-cart]').forEach((b) => b.addEventListener('click', () => cartBtn.click()));
+
+  /* menu lateral: "Visão geral" volta para o topo do painel */
+  document.querySelectorAll('[data-fd-top]').forEach((b) => b.addEventListener('click', () => {
+    const box = $('accUser'); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   if (cnt && cn) {
     const sync = () => { const v = parseInt(cnt.textContent, 10) || 0; cn.textContent = v; cn.hidden = !v; };
     new MutationObserver(sync).observe(cnt, { childList: true, characterData: true, subtree: true });
     sync();
   }
 
+
+  /* editar o número de WhatsApp (botão "Editar" em Dados da conta) */
+  const ep = $('accEditPhone');
+  if (ep) {
+    const pbox = document.createElement('div');
+    pbox.className = 'pw'; pbox.hidden = true;
+    pbox.innerHTML = '<div class="pw-bd" data-phx></div><form class="pw-box" id="phForm" role="dialog" aria-modal="true" aria-labelledby="phT" novalidate>' +
+      '<button type="button" class="pw-x" data-phx aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="pw-hd"><span class="pw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><div><h2 id="phT">Editar WhatsApp</h2><p>Seus pedidos são entregues neste número.</p></div></div>' +
+      '<label class="pw-f" for="phNew"><span>Novo WhatsApp com DDD</span><div class="pw-i"><input id="phNew" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="(68) 99999-9999" required></div></label>' +
+      '<p class="pw-err" id="phErr" role="alert" hidden></p>' +
+      '<button class="pw-save" id="phSave" type="submit">Salvar número</button></form>';
+    document.body.appendChild(pbox);
+    const pf = pbox.querySelector('#phForm'), pin = $('phNew'), perr = $('phErr'), psave = $('phSave');
+    const pfail = (m) => { perr.textContent = m; perr.hidden = !m; };
+    const pclose = () => { pbox.classList.remove('on'); document.documentElement.classList.remove('pw-lock'); setTimeout(() => { pbox.hidden = true; }, 250); };
+    ep.addEventListener('click', () => {
+      const u = ok ? auth.currentUser : null;
+      if (!u) { say('Entre na sua conta primeiro.'); return; }
+      pfail('');
+      pin.value = state.profile && state.profile.phone ? showPhone(state.profile.phone) : '';
+      pbox.hidden = false; document.documentElement.classList.add('pw-lock');
+      requestAnimationFrame(() => pbox.classList.add('on'));
+      if (!window.matchMedia('(pointer:coarse)').matches) setTimeout(() => pin.focus({ preventScroll: true }), 120);
+    });
+    pbox.addEventListener('click', (e) => { if (e.target.closest('[data-phx]')) pclose(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pbox.hidden) pclose(); });
+    pin.addEventListener('input', () => { pin.value = maskPhone(pin.value); });
+    pf.addEventListener('submit', async (e) => {
+      e.preventDefault(); pfail('');
+      const u = ok ? auth.currentUser : null;
+      if (!u) { pfail('Entre na sua conta primeiro.'); return; }
+      const digits = phoneDigits(pin.value);
+      if (!digits) { pfail('Informe um WhatsApp válido com DDD.'); pin.focus(); return; }
+      psave.disabled = true; psave.textContent = 'Salvando…';
+      try {
+        await set(ref(db, 'users/' + u.uid + '/phone'), digits);
+        state.profile = Object.assign({}, state.profile || {}, { phone: digits });
+        emit(); say('WhatsApp atualizado!'); pclose();
+      } catch (er) {
+        console.error('WhatsApp:', er);
+        pfail('Não foi possível salvar agora. Tente novamente em instantes.');
+      }
+      psave.disabled = false; psave.textContent = 'Salvar número';
+    });
+  }
+
   /* atalho: alterar senha — troca a senha atual por uma nova; quem não lembra pode receber o link por e-mail */
-  const rp = $('accReset');
+  const pwBtns = document.querySelectorAll('[data-pw]');
+  const rp = pwBtns[0];
   if (rp) {
-    const sub = rp.querySelector('small'); if (sub) sub.textContent = 'Troque a senha atual por uma nova';
     const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i" data-k="' + (id === 'pwOld' ? 'old' : 'new') + '"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" placeholder="' + (id === 'pwOld' ? 'Digite sua senha atual' : id === 'pwNew' ? 'Crie uma nova senha' : 'Repita a nova senha') + '" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
     const box = document.createElement('div');
@@ -461,7 +514,7 @@ function initSite() {
       requestAnimationFrame(() => box.classList.add('on'));
       if (!window.matchMedia('(pointer:coarse)').matches) setTimeout(() => $('pwOld').focus({ preventScroll: true }), 120); /* no celular o teclado só abre quando a pessoa toca no campo (evita a tela pular) */
     };
-    rp.addEventListener('click', open);
+    pwBtns.forEach((b) => b.addEventListener('click', open));
     box.addEventListener('click', (e) => {
       if (e.target.closest('[data-pwx]')) { close(); return; }
       const eye = e.target.closest('[data-eye]');
