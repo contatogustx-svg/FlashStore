@@ -416,82 +416,85 @@
 @media(max-width:420px){.ct-body{padding:20px 10px 22px}.ct-card{padding-left:12px;padding-right:12px}.ct-rv b{font-size:clamp(10.5px,3.15vw,12.5px)}}
 
 /* ===================================================================
-   ALTERAR SENHA — janela
+   ALTERAR SENHA — janela (visual claro, combina com o painel "Minha Conta")
+   Também vale para a janela "Editar WhatsApp", que usa as mesmas classes pw-*.
+   Computador: cartão no centro. Celular: cartão largo no topo, rola por dentro
+   (assim o teclado não esconde o cabeçalho nem faz a tela pular).
    =================================================================== */
 .pw-lock{overflow:hidden}
-.pw{position:fixed;inset:0;z-index:2600;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+.pw{--pw-ink:#0f172a;--pw-txt:#3b4560;--pw-mut:#5b6580;--pw-line:#e3e9f5;--pw-fld:#c3cadf;--pw-blue:#2f4fd8;--pw-blue-d:#1e3ba8;--pw-soft:#e8edfd;--pw-ok:#0b7a4b;--pw-bad:#c62840;
+  position:fixed;inset:0;z-index:2600;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .22s;font-family:Poppins,system-ui,sans-serif}
 .pw[hidden]{display:none}
 .pw.on{opacity:1}
-.pw-bd{position:absolute;inset:0;background:#030818d9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.pw-box{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;gap:14px;padding:30px 28px 26px;border:2px solid transparent;border-radius:28px;color:#fff;
-  background:radial-gradient(70% 45% at 0 0,#6a46e888,transparent 70%),radial-gradient(60% 45% at 100% 100%,#1fa0f088,transparent 72%),linear-gradient(160deg,#142a78,#0b1745 60%,#091034) padding-box,conic-gradient(from var(--ang),#4fa3ff44,#4fc3ff 18%,#9a7dff 36%,#4fa3ff44 55%,#2fd3a8 78%,#4fa3ff44) border-box;
-  box-shadow:0 0 40px #4fa3ff55,0 40px 80px -20px #000;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:ang-spin 7s linear infinite}
+.pw-bd{position:absolute;inset:0;background:#0b1226d9}
+.pw-box{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:grid;gap:18px;box-sizing:border-box;padding:30px 28px 24px;border-radius:24px;background:#fff;color:var(--pw-txt);
+  box-shadow:0 30px 80px -20px #0b1226cc,0 0 0 1px #ffffff22;transform:translateY(18px) scale(.985);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .pw.on .pw-box{transform:none}
-.pw-x{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff3d;background:#ffffff1a;color:#fff;cursor:pointer}
+.pw-box *{box-sizing:border-box}
+.pw-x{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:0;background:#f0f4fc;color:var(--pw-ink);cursor:pointer;transition:background .2s}
+.pw-x:hover{background:var(--pw-soft)}
 .pw-x svg{width:18px;height:18px}
-.pw-hd{display:flex;align-items:center;gap:14px;padding-right:44px}
-.pw-ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:#fff;color:#1d4ea8;box-shadow:0 0 0 4px #4fa3ff33,0 0 22px #4fa3ffaa}
+.pw-hd{display:flex;align-items:center;gap:14px;padding:0 52px 18px 0;border-bottom:1px solid var(--pw-line)}
+.pw-ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:var(--pw-soft);color:var(--pw-blue)}
 .pw-ic svg{width:26px;height:26px}
-.pw-hd h2{margin:0;font-size:22px;font-style:italic;letter-spacing:-.3px}
-.pw-hd p{margin:3px 0 0;font-size:13px;color:#d0def8}
-.pw-f{display:grid;gap:7px;font-size:13px;font-weight:600;color:#dbe8ff}
+.pw-hd h2{margin:0;font-size:22px;line-height:1.25;font-weight:700;font-style:normal;letter-spacing:-.3px;color:var(--pw-ink)}
+.pw-hd p{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--pw-mut)}
+.pw-f{display:grid;gap:8px;font-size:13.5px;font-weight:600;color:var(--pw-ink)}
 .pw-i{position:relative}
-.pw-i input{width:100%;box-sizing:border-box;min-height:52px;padding:0 52px 0 16px;border-radius:14px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:inherit;font-size:16px;font-weight:500;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
-.pw-i input:focus{border-color:#7fd4ff;background-color:#ffffff1f;box-shadow:0 0 0 4px #4fc3ff33}
-.pw-eye{position:absolute;right:6px;top:50%;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border:0;border-radius:10px;background:none;color:#b9d2ff;cursor:pointer}
-.pw-eye svg{width:20px;height:20px}
-.pw-eye.on{color:#7fd4ff;background:#ffffff1a}
-.pw-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:-4px}
-.pw-bar i{height:5px;border-radius:9px;background:#ffffff26;transition:background .25s}
-.pw-bar i.on.l1{background:#ff6b8a}.pw-bar i.on.l2{background:#ffb84d}.pw-bar i.on.l3{background:#7fe0a0}.pw-bar i.on.l4{background:#2fd3a8}
-.pw-hint{margin:-6px 0 2px;font-size:12px;color:#b9d2ff}
-.pw-err{margin:0;padding:12px 14px;border-radius:14px;border:1px solid #ff6b8a88;background:#3a1022cc;color:#ffd0da;font-size:13.5px;line-height:1.45}
+.pw-i input{width:100%;min-height:54px;padding:0 84px 0 16px;border-radius:14px;border:1.5px solid var(--pw-fld);background:#fff;color:var(--pw-ink);font:inherit;font-size:16px;font-weight:500;outline:0;transition:border-color .2s,box-shadow .2s}
+.pw-i input::placeholder{color:#6b7590;font-weight:400;letter-spacing:0}
+.pw-i input:focus{border-color:var(--pw-blue);box-shadow:0 0 0 3px #2f4fd82e}
+.pw-i input:-webkit-autofill{-webkit-text-fill-color:var(--pw-ink);box-shadow:inset 0 0 0 100px #fff,0 0 0 3px #2f4fd82e;caret-color:var(--pw-ink)}
+/* "Mostrar / Ocultar" em texto: mais claro do que só o ícone do olho */
+.pw-eye{position:absolute;right:6px;top:50%;min-width:44px;height:44px;margin-top:-22px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--pw-blue-d);font:600 13px Poppins,system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.pw-eye:hover{background:var(--pw-soft)}
+.pw-eye.on{color:var(--pw-blue-d)}
+/* força da senha */
+.pw-st{display:flex;align-items:center;gap:12px;margin-top:-6px}
+.pw-bar{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pw-bar i{height:6px;border-radius:9px;background:#dee2f0;transition:background .25s}
+.pw-bar i.on.l1{background:#e0364f}.pw-bar i.on.l2{background:#f0a020}.pw-bar i.on.l3{background:#34b36b}.pw-bar i.on.l4{background:#0f9d63}
+.pw-hint{min-width:78px;margin:0;text-align:right;font-size:12.5px;font-weight:600;color:var(--pw-mut)}
+.pw-hint[data-l="1"]{color:#b4233a}.pw-hint[data-l="2"]{color:#8f5400}.pw-hint[data-l="3"]{color:#1d7f4f}.pw-hint[data-l="4"]{color:var(--pw-ok)}
+.pw-rules{display:grid;gap:7px;margin:-6px 0 0;padding:0;list-style:none}
+.pw-rules li{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.4;color:var(--pw-mut);transition:color .2s}
+.pw-rules li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #9aa3c0;background:#fff center/11px 11px no-repeat;transition:background-color .2s,border-color .2s}
+.pw-rules li.ok{color:var(--pw-ink)}
+.pw-rules li.ok::before{border-color:var(--pw-ok);background-color:var(--pw-ok);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E")}
+/* "senhas coincidem" ao vivo */
+.pw-match{display:flex;align-items:center;gap:8px;margin:-8px 0 0;font-size:13px;font-weight:600;line-height:1.4}
+.pw-match[hidden]{display:none}
+.pw-match::before{content:"";flex:none;width:16px;height:16px;background:center/16px 16px no-repeat}
+.pw-match.ok{color:var(--pw-ok)}
+.pw-match.ok::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b7a4b%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E")}
+.pw-match.bad{color:var(--pw-bad)}
+.pw-match.bad::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c62840%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%206l12%2012M18%206L6%2018%27/%3E%3C/svg%3E")}
+.pw-err{margin:0;padding:12px 14px;border-radius:14px;border:1px solid #f1b5bf;background:#fdecef;color:#8c1d2e;font-size:13.5px;line-height:1.45}
 .pw-err[hidden]{display:none}
-.pw-save{min-height:54px;border:0;border-radius:16px;background:#fff;color:#10244f;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 0 0 3px #4fa3ff40,0 14px 28px -14px #4fa3ffcc;transition:transform .2s,background .2s}
-.pw-save:hover{background:#e6efff;transform:translateY(-2px)}
+/* botões */
+.pw-save{min-height:56px;border:0;border-radius:14px;background:var(--pw-ink);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+.pw-save:hover{background:#1c2a4a;transform:translateY(-1px)}
+.pw-save:focus-visible,.pw-forgot:focus-visible,.pw-eye:focus-visible,.pw-x:focus-visible{outline:2px solid var(--pw-blue);outline-offset:2px}
 .pw-save:disabled{opacity:.7;cursor:wait;transform:none}
-.pw-or{display:flex;align-items:center;gap:12px;font-size:12px;color:#a9c4f5}
-.pw-or::before,.pw-or::after{content:"";flex:1;height:1px;background:#ffffff2e}
-.pw-forgot{min-height:50px;padding:0 14px;border-radius:16px;border:1.5px solid #ffffff66;background:#ffffff14;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
-.pw-forgot:hover{background:#ffffff26;transform:translateY(-2px)}
+.pw-save .spin{display:none}
+.pw-forgot{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:-6px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--pw-blue-d);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pw-forgot:hover{background:var(--pw-soft)}
 .pw-forgot:disabled{opacity:.7}
-@media(max-width:480px){.pw{padding:10px;align-items:end}.pw-box{padding:26px 18px 22px;border-radius:26px}}
-
-/* ---------- janela de senha v2: mais espaço, ícones e regras ao vivo ---------- */
-.pw-box{gap:18px;padding:34px 30px 28px;border-radius:32px;box-shadow:0 0 0 6px #4fa3ff14,0 0 50px #4fa3ff66,0 50px 90px -24px #000}
-.pw-hd{gap:16px;padding:0 48px 20px 0;border-bottom:1px solid #ffffff26}
-.pw-ic{width:60px;height:60px;border-radius:18px}
-.pw-ic svg{width:30px;height:30px}
-.pw-hd h2{font-size:25px}
-.pw-hd p{font-size:13.5px;line-height:1.45}
-.pw-f{gap:9px;font-size:13.5px;letter-spacing:.2px}
-.pw-i input{min-height:56px;padding:0 56px 0 50px;border-radius:16px;background:#ffffff17 no-repeat 16px 50%/20px 20px;border:1.5px solid #ffffff3d;letter-spacing:.5px}
-.pw-i[data-k=old] input{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%239fcbff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274.5%27%20y%3D%2710.5%27%20width%3D%2715%27%20height%3D%2710%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M8%2010.5V8a4%204%200%200%201%208%200v2.5%27/%3E%3C/svg%3E")}
-.pw-i[data-k=new] input{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%239fcbff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2715%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M11%2012l9-9M16%207l3%203M14%209l2%202%27/%3E%3C/svg%3E")}
-.pw-i input:focus{border-color:#7fd4ff;box-shadow:0 0 0 4px #4fc3ff33,0 0 22px #4fc3ff55}
-.pw-bar{gap:7px;margin-top:-6px}
-.pw-bar i{height:6px}
-.pw-hint{margin:-8px 0 0;font-size:12.5px;font-weight:600;color:#dbe8ff}
-.pw-rules{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 2px;padding:0;list-style:none}
-.pw-rules li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff12;font-size:12px;color:#c4d6f7;transition:all .25s}
-.pw-rules li::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffffff40;transition:all .25s}
-.pw-rules li.ok{border-color:#2fd3a888;background:#2fd3a826;color:#b9f5e2}
-.pw-rules li.ok::before{background:#2fd3a8;box-shadow:0 0 10px #2fd3a8}
-.pw-save{min-height:58px;margin-top:4px;border-radius:18px;font-size:16px}
-.pw-or{margin:4px 0}
-.pw-forgot{min-height:52px;border-radius:18px;font-size:14px}
-@media(max-width:480px){.pw-box{padding:28px 18px 22px;gap:16px}.pw-hd{padding-bottom:16px}.pw-ic{width:52px;height:52px}.pw-hd h2{font-size:22px}.pw-i input{min-height:54px}}
-
-/* correção: o ícone do campo não pode se repetir (nem em foco, nem com preenchimento automático) */
-.pw-i input,.pw-i input:focus,.pw-i input:-webkit-autofill{background-repeat:no-repeat!important;background-size:20px 20px!important;background-position:16px 50%!important}
-.pw-i input::placeholder{color:#a9c4f5;font-weight:400;letter-spacing:0}
-.pw-i input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 100px #1b2f7a,0 0 0 4px #4fc3ff33;caret-color:#fff}
-/* abaixo: acabamento extra */
-.pw-f:focus-within>span{color:#8fd8ff}
-.pw-i:focus-within input{transform:translateY(-1px)}
-.pw-eye:hover{background:#ffffff1f;color:#fff}
-.pw-forgot::before{content:"✉";margin-right:8px;opacity:.85}
-.pw-save{background:linear-gradient(180deg,#fff,#e4eeff)}
+.pw-forgot svg{flex:none;width:18px;height:18px}
+.pw-forgot span{min-width:0}
+/* celular: cartão largo, começa no topo e rola por dentro */
+@media(max-width:560px){
+  .pw{align-items:start;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+  .pw-box{margin:0 auto;gap:16px;padding:24px 18px 18px;border-radius:22px}
+  .pw-hd{padding-bottom:14px}
+  .pw-hd h2{font-size:20px}
+}
+@media(max-height:760px){.pw-box{padding-top:22px;gap:14px}.pw-i input{min-height:50px}.pw-save{min-height:52px}}
+@media(prefers-reduced-motion:reduce){.pw,.pw-box,.pw-bar i{transition:none}.pw-box{transform:none}}
+/* enquanto a janela está aberta, a página de trás para de animar (evita piscar no celular) */
+html.pw-lock body>*:not(.pw) *,html.pw-lock body>*:not(.pw) *::before,html.pw-lock body>*:not(.pw) *::after{animation-play-state:paused!important}
+html.pw-lock,html.pw-lock body{overscroll-behavior:none}
 
 /* ---------- pulso: Pix na hora / Entrega no WhatsApp / Compra segura ---------- */
 @keyframes ct-ping{0%{box-shadow:0 0 0 0 #4fc3ffcc,0 0 14px #4fa3ff66}70%{box-shadow:0 0 0 14px #4fc3ff00,0 0 22px #4fa3ff99}100%{box-shadow:0 0 0 0 #4fc3ff00,0 0 14px #4fa3ff66}}
@@ -503,29 +506,3 @@
 .ct-perks li span svg{animation:fs-float 3s ease-in-out infinite}
 .ct-perks li:nth-child(2) span svg{animation-delay:.8s}
 .ct-perks li:nth-child(3) span svg{animation-delay:1.6s}
-
-/* ---------- janela de senha: sem tremedeira no celular ---------- */
-/* 1) enquanto a janela está aberta, a página de trás para de animar */
-html.pw-lock body>*:not(.pw) *,html.pw-lock body>*:not(.pw) *::before,html.pw-lock body>*:not(.pw) *::after{animation-play-state:paused!important}
-html.pw-lock,html.pw-lock body{overscroll-behavior:none}
-/* 2) fundo sólido, sem desfoque (o desfoque sobre áreas animadas faz o celular piscar) */
-.pw-bd{-webkit-backdrop-filter:none;backdrop-filter:none;background:#030818f2}
-.pw-box{animation:none;--ang:40deg;-webkit-backdrop-filter:none;backdrop-filter:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;will-change:auto}
-.pw-box *{-webkit-backdrop-filter:none;backdrop-filter:none}
-/* 3) a janela começa no topo e rola por dentro: o cabeçalho nunca fica cortado */
-.pw{align-items:start;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
-.pw-box{max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);margin:auto 0}
-@media(max-width:480px){.pw{align-items:start}.pw-box{margin:0 auto;gap:14px}}
-@media(max-height:760px){.pw-box{padding-top:22px;gap:12px}.pw-hd{padding-bottom:12px}.pw-ic{width:46px;height:46px}.pw-i input{min-height:50px}.pw-save{min-height:52px}.pw-forgot{min-height:48px}}
-
-/* ---------- botão "Salvar nova senha" brilhando + ícone do e-mail ---------- */
-@keyframes pw-glow{0%,100%{box-shadow:0 0 0 3px #4fa3ff55,0 0 18px #4fc3ff88,0 14px 30px -14px #4fa3ff}50%{box-shadow:0 0 0 5px #7fd4ff88,0 0 34px #7fd4ffdd,0 14px 30px -12px #4fc3ff}}
-@keyframes pw-shine{0%{transform:translateX(-130%) skewX(-18deg)}50%,100%{transform:translateX(230%) skewX(-18deg)}}
-.pw-save{position:relative;overflow:hidden;isolation:isolate;animation:pw-glow 2.4s ease-in-out infinite}
-.pw-save::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,#4fa3ff66 45%,#7fd4ff99 55%,transparent);transform:translateX(-130%) skewX(-18deg);animation:pw-shine 3.2s ease-in-out infinite;pointer-events:none}
-.pw-save:disabled{animation:none}
-.pw-save:disabled::after{display:none}
-.pw-forgot::before{content:none}
-.pw-forgot{display:flex;align-items:center;justify-content:center;gap:10px}
-.pw-forgot svg{flex:none;width:19px;height:19px;color:#9fd2ff}
-.pw-forgot span{min-width:0}
