@@ -488,33 +488,63 @@ function initSite() {
     });
   }
 
-  /* atalho: alterar senha — troca a senha atual por uma nova; quem não lembra pode receber o link por e-mail */
+  /* atalho: alterar senha — troca a senha atual por uma nova; quem não lembra pode receber o link por e-mail.
+     Os botões "Segurança" (menu) e "Alterar" (Dados da conta) abrem a mesma janela. */
   const pwBtns = document.querySelectorAll('[data-pw]');
-  const rp = pwBtns[0];
-  if (rp) {
-    const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-    const field = (id, label, auto) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i" data-k="' + (id === 'pwOld' ? 'old' : 'new') + '"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" placeholder="' + (id === 'pwOld' ? 'Digite sua senha atual' : id === 'pwNew' ? 'Crie uma nova senha' : 'Repita a nova senha') + '" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">' + EYE + '</button></div></label>';
+  if (pwBtns.length) {
+    const field = (id, label, auto, ph) => '<label class="pw-f" for="' + id + '"><span>' + label + '</span><div class="pw-i"><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="72" placeholder="' + ph + '" required><button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar senha">Mostrar</button></div></label>';
     const box = document.createElement('div');
     box.className = 'pw'; box.hidden = true;
     box.innerHTML = '<div class="pw-bd" data-pwx></div><form class="pw-box" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwT" novalidate>' +
       '<button type="button" class="pw-x" data-pwx aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-      '<div class="pw-hd"><span class="pw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><h2 id="pwT">Alterar senha</h2><p>Digite a senha atual e escolha uma nova.</p></div></div>' +
-      field('pwOld', 'Senha atual', 'current-password') + field('pwNew', 'Nova senha', 'new-password') +
-      '<div class="pw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="pw-hint" id="pwHint">Escolha uma senha forte</p><ul class="pw-rules" id="pwRules"><li data-r="len">8+ caracteres</li><li data-r="mix">Letras e números</li><li data-r="long">12+ (mais forte)</li></ul>' +
-      field('pwNew2', 'Repita a nova senha', 'new-password') +
+      '<div class="pw-hd"><span class="pw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><h2 id="pwT">Alterar senha</h2><p>Confirme a senha atual e escolha uma nova.</p></div></div>' +
+      field('pwOld', 'Senha atual', 'current-password', 'Digite sua senha atual') +
+      field('pwNew', 'Nova senha', 'new-password', 'Crie uma nova senha') +
+      '<div class="pw-st"><div class="pw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="pw-hint" id="pwHint" data-l="0" aria-live="polite">Força da senha</p></div>' +
+      '<ul class="pw-rules" id="pwRules"><li data-r="len">Pelo menos 8 caracteres</li><li data-r="mix">Letras e números</li><li data-r="long">12 ou mais caracteres (mais forte)</li><li data-r="sym">Um símbolo, como ! @ #</li></ul>' +
+      field('pwNew2', 'Repita a nova senha', 'new-password', 'Repita a nova senha') +
+      '<p class="pw-match" id="pwMatch" role="status" hidden></p>' +
       '<p class="pw-err" id="pwErr" role="alert" hidden></p>' +
       '<button class="pw-save" id="pwSave" type="submit">Salvar nova senha</button>' +
-      '<div class="pw-or"><span>não lembra a senha atual?</span></div>' +
-      '<button class="pw-forgot" id="pwForgot" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>Esqueci a senha — enviar link</span></button></form>';
+      '<button class="pw-forgot" id="pwForgot" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>Esqueci a senha atual — enviar link</span></button></form>';
     document.body.appendChild(box);
-    const form = box.querySelector('#pwForm'), err = $('pwErr'), hintEl = $('pwHint'), save = $('pwSave'), bars = box.querySelectorAll('.pw-bar i');
+    const form = box.querySelector('#pwForm'), err = $('pwErr'), hintEl = $('pwHint'), save = $('pwSave'), matchEl = $('pwMatch');
+    const bars = box.querySelectorAll('.pw-bar i'), ruleEls = box.querySelectorAll('#pwRules li');
+    const LEVEL = ['Força da senha', 'Fraca', 'Razoável', 'Boa', 'Forte'];
+    let opener = null;
     const fail = (m) => { err.textContent = m; err.hidden = !m; };
-    const close = () => { box.classList.remove('on'); document.documentElement.classList.remove('pw-lock'); setTimeout(() => { box.hidden = true; }, 250); };
-    const open = () => {
+
+    /* força da senha: 4 regras = 4 barras (cada regra cumprida acende uma barra) */
+    const meter = () => {
+      const p = $('pwNew').value;
+      const okR = { len: p.length >= 8, mix: /[A-Za-z]/.test(p) && /\d/.test(p), long: p.length >= 12, sym: /[^A-Za-z0-9]/.test(p) };
+      const n = Object.keys(okR).filter((k) => okR[k]).length;
+      const lvl = p ? Math.max(n, 1) : 0;
+      bars.forEach((b, i) => { b.className = i < lvl ? 'on l' + lvl : ''; });
+      hintEl.textContent = LEVEL[lvl]; hintEl.dataset.l = String(lvl);
+      ruleEls.forEach((li) => li.classList.toggle('ok', !!okR[li.dataset.r]));
+    };
+    /* aviso ao vivo: as duas senhas novas são iguais? */
+    const match = () => {
+      const a = $('pwNew').value, b = $('pwNew2').value;
+      if (!b) { matchEl.hidden = true; matchEl.className = 'pw-match'; matchEl.textContent = ''; return; }
+      const same = a === b;
+      matchEl.hidden = false; matchEl.className = 'pw-match ' + (same ? 'ok' : 'bad');
+      matchEl.textContent = same ? 'As senhas coincidem' : 'As senhas ainda não coincidem';
+    };
+
+    const close = () => {
+      box.classList.remove('on'); document.documentElement.classList.remove('pw-lock');
+      setTimeout(() => { box.hidden = true; }, 250);
+      if (opener && opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) {} }   /* devolve o foco ao botão que abriu */
+    };
+    const open = (ev) => {
       const u = ok ? auth.currentUser : null;
       if (!u || !u.email) { say('Entre na sua conta primeiro.'); return; }
-      form.reset(); fail(''); bars.forEach((b) => b.className = ''); hintEl.textContent = 'Escolha uma senha forte'; box.querySelectorAll('#pwRules li').forEach((li) => li.classList.remove('ok'));
+      opener = (ev && ev.currentTarget) || null;
+      form.reset(); fail(''); meter(); match();
       box.querySelectorAll('input').forEach((i) => { i.type = 'password'; });
+      box.querySelectorAll('.pw-eye').forEach((b) => { b.classList.remove('on'); b.textContent = 'Mostrar'; b.setAttribute('aria-label', 'Mostrar senha'); });
       box.hidden = false; document.documentElement.classList.add('pw-lock');
       requestAnimationFrame(() => box.classList.add('on'));
       if (!window.matchMedia('(pointer:coarse)').matches) setTimeout(() => $('pwOld').focus({ preventScroll: true }), 120); /* no celular o teclado só abre quando a pessoa toca no campo (evita a tela pular) */
@@ -523,17 +553,16 @@ function initSite() {
     box.addEventListener('click', (e) => {
       if (e.target.closest('[data-pwx]')) { close(); return; }
       const eye = e.target.closest('[data-eye]');
-      if (eye) { const i = $(eye.dataset.eye); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.classList.toggle('on', show); eye.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha'); }
+      if (eye) {
+        const i = $(eye.dataset.eye), show = i.type === 'password';
+        i.type = show ? 'text' : 'password';
+        eye.classList.toggle('on', show); eye.textContent = show ? 'Ocultar' : 'Mostrar';
+        eye.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+      }
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
-    $('pwNew').addEventListener('input', () => {
-      const p = $('pwNew').value; let n = 0;
-      if (p.length >= 8) n++; if (/[A-Za-z]/.test(p) && /\d/.test(p)) n++; if (p.length >= 12) n++; if (/[^A-Za-z0-9]/.test(p) && p.length >= 8) n++;
-      bars.forEach((b, i) => { b.className = i < n ? 'on l' + n : ''; });
-      hintEl.textContent = !p ? 'Escolha uma senha forte' : n <= 1 ? 'Senha fraca' : n === 2 ? 'Senha boa' : 'Senha forte';
-      const okR = { len: p.length >= 8, mix: /[A-Za-z]/.test(p) && /\d/.test(p), long: p.length >= 12 };
-      box.querySelectorAll('#pwRules li').forEach((li) => li.classList.toggle('ok', !!okR[li.dataset.r]));
-    });
+    $('pwNew').addEventListener('input', () => { meter(); match(); });
+    $('pwNew2').addEventListener('input', match);
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); fail('');
       const u = ok ? auth.currentUser : null;
