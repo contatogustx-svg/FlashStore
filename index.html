@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="css/brands.css?v=1">
 <link rel="stylesheet" href="css/share.css?v=34">
 <link rel="stylesheet" href="css/conta.css?v=12">
-<link rel="stylesheet" href="css/conta-painel.css?v=6">
+<link rel="stylesheet" href="css/conta-painel.css?v=7">
 <link rel="stylesheet" href="css/melhorias.css?v=4">
 <link rel="stylesheet" href="css/hero-v7.css?v=3">
 <link rel="stylesheet" href="css/visual-pro.css?v=1">
@@ -329,8 +329,11 @@
 <div class="sec"><div class="sec-t"><span class="bub sm"><svg class="ic"><use href="#i-user"/></svg></span><div><h2>Minha Conta</h2><p id="accSub">Entre ou crie sua conta para pagar com Pix e acompanhar seus pedidos.</p></div></div></div>
 <div class="ct-grid">
 
+<!-- ===== CARREGANDO (enquanto o login é verificado) ===== -->
+<div class="fd-load" id="accLoad" role="status" aria-live="polite"><i aria-hidden="true"></i>Carregando sua conta…</div>
+
 <!-- ===== VISITANTE ===== -->
-<div class="ct-card ct-hero" id="accGuest">
+<div class="ct-card ct-hero" id="accGuest" hidden>
 <div class="ct-top"><span class="ct-mark"><svg class="ic"><use href="#i-user"/></svg></span><span class="ct-tag"><i aria-hidden="true"></i>Área do cliente</span></div>
 <div class="ct-head"><h3>Entre ou crie sua conta</h3>
 <p class="ct-txt">Navegue e monte o carrinho à vontade. Para <b>gerar o Pix</b>, é só ter uma conta com o e-mail confirmado.</p></div>
@@ -351,7 +354,7 @@
 </ul>
 </div>
 
-<div class="ct-card ct-how" id="accWhy">
+<div class="ct-card ct-how" id="accWhy" hidden>
 <div class="ct-head"><span class="ct-eyebrow">Passo a passo</span><h3>Como funciona</h3><p>Do cadastro ao pedido no seu WhatsApp, em 3 passos.</p></div>
 <ol class="ct-steps">
 <li><b>1</b><div><strong>Crie sua conta</strong><span>Leva menos de um minuto.</span></div></li>
@@ -592,7 +595,8 @@
 <script src="js/config.js" defer></script>
 <script src="js/vendor/qrcode.js" defer></script>
 <script src="js/script.js?v=26" defer></script>
-<script type="module" src="js/auth.js?v=13"></script>
+<script type="module" src="js/auth.js?v=14"></script>
+<script>setTimeout(function(){var l=document.getElementById("accLoad"),g=document.getElementById("accGuest"),w=document.getElementById("accWhy"),u=document.getElementById("accUser");if(l&&!l.hidden&&u&&u.hidden){l.hidden=true;if(g)g.hidden=false;if(w)w.hidden=false}},10000)</script>
 <script src="js/share.js?v=34" defer></script>
 <script src="js/splash.js?v=8" defer></script>
 <script src="js/hero-fx.js?v=1" defer></script>
