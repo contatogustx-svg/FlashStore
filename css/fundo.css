@@ -7,3 +7,10 @@ body[data-page="site"] .hero::before,body[data-page="site"] .hero::after{display
 
 /* "Ver recargas": mesmo ícone de contorno do menu */
 body .hero .cta-row a.ghost.rec .ic{color:#4a63c8;filter:none;stroke:currentColor;fill:none}
+
+/* acabamento: luz suave da marca no topo, faixa de ajuda e rodapé no mesmo azul */
+body[data-page="site"]{background:radial-gradient(ellipse 900px 520px at 50% 0,#1d3a8a73,transparent 70%) no-repeat,linear-gradient(180deg,#0c1839 0,#0a1430 900px) no-repeat #0a1430}
+body[data-page="site"] section.help{background:#111f4a;border-block:1px solid #25397a}
+body[data-page="site"] section.help h3{color:#ffffff!important;-webkit-text-fill-color:#ffffff}
+body[data-page="site"] section.help p{color:#c3cdea}
+body[data-page="site"] footer{background:#070e24}
