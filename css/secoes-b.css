@@ -1,0 +1,45 @@
+/* ===== Opção B: grupo do WhatsApp, benefícios e faixa de ajuda ===== */
+
+/* --- Banner do grupo do WhatsApp --- */
+.grp{--g:#25d366;margin:0 0 48px}
+.grp-in{border:0;border-radius:26px;color:#fff;background:linear-gradient(135deg,#0a5e30,#0f8a45);box-shadow:0 18px 40px -16px rgba(13,107,54,.7)}
+.grp-in::before{content:"";left:auto;right:-90px;top:-130px;width:340px;height:340px;border-radius:50%;z-index:-1;background:none;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 48px rgba(255,255,255,.04),0 0 0 96px rgba(255,255,255,.03)}
+.grp-in::after{display:none}
+.grp-bub{color:#0d6b36;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 12px 24px -8px rgba(0,0,0,.3)}
+.grp-tx p{color:#e2fbe9}
+.grp-tags li{display:inline-flex;align-items:center;gap:7px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+.grp-tags li::before{content:"";width:6px;height:6px;border-radius:50%;background:#86efac}
+.grp-btn{color:#0a4f29;background:#fff;box-shadow:0 10px 22px -8px rgba(0,0,0,.35)}
+.grp-btn:hover{box-shadow:0 14px 26px -8px rgba(0,0,0,.4)}
+.grp-btn:focus-visible,.help .wa:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+
+/* --- Benefícios (Entrega, Compra Segura, Suporte, Clientes) --- */
+section.trust>div{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 22px 20px;background:#fff;border:1px solid #dbe4f3;border-radius:20px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+section.trust>div::before,section.trust>div::after{display:none}
+section.trust>div:hover{transform:translateY(-3px);border-color:#93b4f0;box-shadow:0 18px 34px -14px rgba(0,0,0,.7)}
+section.trust .bub{width:52px;height:52px;border-radius:14px;border:0;background:linear-gradient(145deg,#3b82f6,#1d4ed8);box-shadow:0 8px 16px -6px rgba(29,78,216,.6)}
+section.trust .bub .ic{width:24px;height:24px;filter:none}
+section.trust .tx p{font-size:15.5px;font-weight:600;line-height:1.3;color:#0b1633}
+section.trust .tx small{margin-top:4px;font-size:13px;line-height:1.4;color:#4b5a75}
+
+/* --- Faixa "Precisa de ajuda para escolher?" --- */
+section.help{background:linear-gradient(90deg,#fff,#f0fdf4);border-top:1px solid #cfe9d9;border-bottom:1px solid #cfe9d9}
+.help h3{color:#0b1633}
+.help p{color:#4b5a75}
+.help .wa{padding:14px 26px 14px 18px;border-radius:14px;color:#fff;background:#0d6b36;box-shadow:0 10px 22px -8px rgba(13,107,54,.6)}
+.help .wa:hover{filter:none;background:#0a5a2d}
+
+/* --- Celular --- */
+@media(max-width:560px){
+  .grp{margin-bottom:36px}
+  section.trust>div{gap:12px;padding:16px 14px}
+  section.trust .bub{width:44px;height:44px}
+  section.trust .bub .ic{width:21px;height:21px}
+  section.trust .tx p{font-size:14px}
+  section.trust .tx small{font-size:12px}
+  .help .wa{justify-content:center;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  section.trust>div,.grp-btn,.help .wa{transition:none}
+  section.trust>div:hover{transform:none}
+}
