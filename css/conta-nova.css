@@ -35,3 +35,8 @@
 body[data-page="site"]>header{background:#0a1430}
 #conta .ct-grid>.ct-perks li::before,#conta .ct-grid>.ct-perks li::after{display:none}
 #conta #accGuest .ct-btn.pri .ic{color:#fff;stroke:#fff;opacity:1;background:none}
+/* faixa de baixo: só o texto, centralizado, sem as caixas antigas */
+#conta .ct-grid>.ct-perks{align-items:center;padding:16px!important}
+#conta .ct-grid>.ct-perks li{min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;animation:none!important;transform:none!important;line-height:1.4}
+#conta .ct-grid>.ct-perks li *:not(b){display:none!important}
+#conta .ct-grid>.ct-perks li::before,#conta .ct-grid>.ct-perks li::after{content:none!important}
