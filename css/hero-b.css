@@ -19,7 +19,7 @@ body .hero .checks .ic{background:var(--b-dark);color:#fff;box-shadow:0 6px 12px
 /* --- Preço em cartão --- */
 body .hero .from-p{display:inline-block;width:fit-content;padding:14px 24px;border-radius:22px;background:var(--b-tint);border:1px solid var(--b-edge)}
 body .hero .from-p .fp-l{color:#4b5a75}
-body .hero .from-p .fp-v b{color:#0b1633;text-shadow:none;font-size:clamp(52px,5.8vw,84px)}
+body .hero .from-p .fp-v b{background:none;-webkit-text-fill-color:#0b1633;color:#0b1633;text-shadow:none;filter:none;font-size:clamp(52px,5.8vw,84px)}
 body .hero .from-p .fp-v small{color:#4b5a75}
 
 /* --- Botões --- */
@@ -61,3 +61,8 @@ body .hero .tagline .ic{background:var(--b-dark);color:#fff;box-shadow:0 4px 10p
   body .hero .from-p .fp-v b{font-size:clamp(52px,16vw,68px)}
   body .hero .checks{border-top:1px solid #e3eaf6}
 }
+
+/* raio quase invisível dentro do botão */
+body .hero .cta::before{display:none}
+/* telas estreitas: os selos quebram de linha em vez de serem cortados */
+@media(max-width:360px){body .hero .show .meta{flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}}
