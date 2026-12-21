@@ -47,3 +47,15 @@ header nav a.on .ic{filter:drop-shadow(0 0 6px #9db8ff)}
   50%{box-shadow:0 0 30px 6px rgba(79,124,255,.9),0 16px 36px rgba(0,0,0,.45)}
 }
 @media(prefers-reduced-motion:reduce){header nav{animation:none;box-shadow:0 0 22px 3px rgba(79,124,255,.7)}}
+
+/* borda com luz girando (para desfazer, apague daqui para baixo) */
+@property --nav-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+header nav{
+  border:3px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--nav-a),#2f6bff,#38e1ff,#fff,#38e1ff,#2f6bff,#7c5cff,#2f6bff) border-box;
+  animation:navGira 3.5s linear infinite;
+  box-shadow:0 0 18px 3px rgba(56,190,255,.75),0 0 40px 6px rgba(47,107,255,.5);
+}
+@keyframes navGira{to{--nav-a:360deg}}
+@media(prefers-reduced-motion:reduce){header nav{animation:none;box-shadow:0 0 18px 3px rgba(56,190,255,.75)}}
