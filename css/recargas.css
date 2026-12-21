@@ -214,3 +214,13 @@ body[data-tab="recargas"] .how{display:none}  /* os passos agora ficam junto dos
   .rc-card,.rc-amt,.rc-buy{transition:none}
   .rc-price.pop .rc-now{animation:none}
 }
+
+/* ---------- celular e tablet: cards lado a lado, deslizando com o dedo ---------- */
+@media(max-width:1023px){
+  .rc-grid{
+    display:flex;gap:14px;max-width:none;overflow-x:auto;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:12px;
+  }
+  .rc-card{flex:0 0 min(80%,340px);min-width:0;scroll-snap-align:start}
+  .rc-now .rc-int,.rc-now .rc-dec{font-size:44px}
+}
