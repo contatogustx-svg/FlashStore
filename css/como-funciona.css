@@ -1,29 +1,38 @@
-/* Como funciona: visual claro */
-body,body .pginfo.cf{background:#f5f7fb}
-body .pginfo.cf::before,body .pginfo.cf::after{display:none}
-.pginfo.cf :is(h1,h2,h3,summary){color:#101828!important;-webkit-text-fill-color:currentColor;text-shadow:none;font-style:normal}
-.pginfo.cf :is(p,li){color:#475467!important;text-shadow:none}
-.pginfo.cf .info-hero{background:#e5edff;border-radius:32px;padding-top:48px;padding-bottom:48px;margin-top:20px}
-.pginfo.cf .grad{background:none;-webkit-text-fill-color:#1d4ed8;color:#1d4ed8}
-.pginfo.cf .pill,.pginfo.cf .hchips li,.pginfo.cf .ptag{background:#fff;border:0;color:#1d4ed8!important;box-shadow:none}
-.pginfo.cf .ghost{background:transparent;border:2px solid #1d4ed8;color:#1d4ed8;box-shadow:none}
-.pginfo.cf .cta{background:#1d4ed8;color:#fff;box-shadow:none}
-.pginfo.cf .sec{border-color:#d0d5dd}
-.pginfo.cf .sec::after,.pginfo.cf .sec::before{display:none}
-.pginfo.cf :is(.pstep,.pcard,.panel.faq){background:#fff!important;border:0!important;border-radius:20px;box-shadow:0 8px 24px #10182812!important}
-.pginfo.cf :is(.pstep,.pcard)::before,.pginfo.cf :is(.pstep,.pcard)::after{display:none}
-.pginfo.cf .pc-h{background:none;border-color:#eaecf0}
-.pginfo.cf .pc-l li{background:none;border:0;border-top:1px solid #eaecf0;border-radius:0;box-shadow:none}
-.pginfo.cf .num{background:none;-webkit-text-fill-color:#1d4ed8;color:#1d4ed8;text-shadow:none}
-.pginfo.cf .faq details{background:#f9fafb;border:1px solid #eaecf0;box-shadow:none}
-.pginfo.cf .faq summary::before{color:#1d4ed8;background:#eff4ff;border-color:#c7d7fe}
-.pginfo.cf .cta-band{background:#1d4ed8;border:0;box-shadow:none}
-.pginfo.cf .cta-band :is(h2,h3,p){color:#fff!important}
-.pginfo.cf .cta-band .cta{background:#fff;color:#1d4ed8}
-.pginfo.cf .cta-band .ghost{border-color:#fff;color:#fff}
-.pginfo.cf .help h3{color:#101828}
-/* ajustes de contraste */
-.pginfo.cf .faq details[open],.pginfo.cf .faq details[open] summary{background:#eff4ff!important;box-shadow:none!important}
-.pginfo.cf .pcard .pc-h .ptag{background:#eff4ff!important;color:#1d4ed8!important;border:0}
-.pginfo.cf .help h3{color:#fff!important}
-.pginfo.cf .help p{color:#c7d2ee!important}
+/* Como funciona: opção A */
+body{background:#f5f7fb}
+body::before,body::after{display:none}
+.cfa{background:#f5f7fb;color:#101828}
+.cfa .a-wrap{max-width:1128px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-direction:column;gap:20px}
+.cfa .a-wrap :is(h1,h2,h3,p,ol,ul){margin:0;font-style:normal;text-shadow:none}
+.cfa .a-wrap :is(h1,h2,h3,summary){color:#101828;line-height:1.25}
+.cfa .a-hero{background:#e5edff;border-radius:32px;padding:56px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.cfa .a-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1}
+.cfa .a-hero p{font-size:18px;color:#344054;max-width:640px}
+.cfa .a-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cfa .a-b{padding:13px 24px;border-radius:20px;border:2px solid #1d4ed8;background:#1d4ed8;color:#fff;font-weight:700}
+.cfa .a-o{background:transparent;color:#1d4ed8}
+.cfa .a-wrap>h2{font-size:28px;margin-top:32px}
+.cfa .a-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.cfa .a-card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px #10182812}
+.cfa .a-n{display:flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:#1d4ed8;color:#fff;font-weight:700}
+.cfa .a-card h3{font-size:18px}
+.cfa .a-steps h3{margin:16px 0 6px}
+.cfa .a-card p{color:#475467;line-height:1.5}
+.cfa .a-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
+.cfa .a-two>article{align-self:stretch}
+.cfa .a-card .a-tag{color:#1d4ed8;font-weight:600;margin:4px 0 8px}
+.cfa .a-card ul{list-style:none;padding:0}
+.cfa .a-card ul li{display:flex;gap:10px;padding:12px 0;border-top:1px solid #eaecf0;color:#475467}
+.cfa .a-card ul li::before{content:"\2713";color:#047857;font-weight:700}
+.cfa .a-faq details{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px #10182812}
+.cfa .a-faq summary{cursor:pointer;font-weight:600}
+.cfa .a-faq details p{margin-top:10px;color:#475467;line-height:1.5}
+.cfa .a-cta{margin-top:32px;background:#1d4ed8;border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cfa .a-wrap .a-cta h2{color:#fff;font-size:26px}
+.cfa .a-cta .a-b{background:#fff;border-color:#fff;color:#1d4ed8}
+.cfa .a-cta .a-o{background:transparent;color:#fff}
+.cfa .help h3{color:#fff}
+.cfa .help p{color:#c7d2ee}
+
+/* topo escuro para o logo aparecer */
+body>header{background:#0a1128}
