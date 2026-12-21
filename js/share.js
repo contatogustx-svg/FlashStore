@@ -284,11 +284,12 @@
     }
 
     /* pílula no rodapé (ao lado de "Como funciona" e "Sobre nós") */
-    var mini = document.querySelector('.ft-mini');
+    var mini = document.querySelector('.fc-mini') || document.querySelector('.ft-mini');
     if (mini) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'shr-ft-btn';
-      b.innerHTML = ICON.share + '<span>Compartilhar</span>';
+      var novo = mini.classList.contains('fc-mini');
+      b.type = 'button'; b.className = novo ? 'fc-link' : 'shr-ft-btn';
+      b.innerHTML = novo ? '<span class="fc-tile">' + ICON.share + '</span><span>Compartilhar</span>' : ICON.share + '<span>Compartilhar</span>';
       b.addEventListener('click', abrirModal);
       mini.appendChild(b);
     }
