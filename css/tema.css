@@ -1,0 +1,18 @@
+/* Cores de fundo do site. Para desfazer, remova o <link> deste arquivo. */
+
+/* Página inicial: azul-royal, mais vivo que o azul quase preto */
+body:has(#viewForm){background:radial-gradient(ellipse 900px 600px at 15% 0,#2f6bff66,transparent 70%) no-repeat,radial-gradient(ellipse 700px 700px at 100% 700px,#14b8d633,transparent 70%) no-repeat,linear-gradient(180deg,#12245c 0,#0d1b47 1100px) no-repeat #0d1b47!important}
+body:has(#viewForm) footer{background:#0a1538}
+body:has(#viewForm)>header{background:#0f1f52}
+
+/* Como funciona e Sobre nós: claro, com um toque de azul no topo */
+body:has(.cfa){background:#f4f7ff}
+body:has(.cfa) .cfa{background:radial-gradient(ellipse 900px 520px at 0 0,#cfe0ff,transparent 70%) no-repeat,radial-gradient(ellipse 800px 600px at 100% 500px,#d3f4fa,transparent 70%) no-repeat #f4f7ff}
+body:has(.cfa) .cfa .a-hero{background:linear-gradient(135deg,#dbe7ff,#e3f6fc)}
+body:has(.cfa)>header{background:#0f1f52}
+
+/* Entrar e Criar conta: mesmo azul no topo e branco azulado no formulário */
+body:has(.auth-main){background:linear-gradient(160deg,#16307a,#0d1b47) fixed!important}
+body:has(.auth-main) .auth-col{background:linear-gradient(180deg,#eef4ff,#fff 320px)}
+body:has(.auth-main) .auth-tabs{background:#dfe9ff}
+body:has(.auth-main) .auth-col input{background:#fff}
