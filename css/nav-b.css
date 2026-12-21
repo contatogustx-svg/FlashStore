@@ -34,3 +34,16 @@ header nav a.on .ic{color:#9db8ff;filter:none}
   header nav{border-radius:22px;padding:6px}
   header nav a{border-radius:16px;padding:8px 2px}
 }
+
+/* brilho no menu (para desfazer, apague daqui para baixo) */
+header nav{border-color:#8fb0ff;animation:navBrilho 2.8s ease-in-out infinite}
+header nav a{transition:box-shadow .25s,background .25s}
+header nav a:hover{box-shadow:0 0 16px rgba(74,99,224,.45)}
+header nav a .ic{filter:drop-shadow(0 0 5px rgba(74,99,224,.75))}
+header nav a.on{box-shadow:0 0 0 2px #6d8cff,0 0 22px 4px rgba(79,124,255,.85)}
+header nav a.on .ic{filter:drop-shadow(0 0 6px #9db8ff)}
+@keyframes navBrilho{
+  0%,100%{box-shadow:0 0 12px 1px rgba(79,124,255,.55),0 16px 36px rgba(0,0,0,.45)}
+  50%{box-shadow:0 0 30px 6px rgba(79,124,255,.9),0 16px 36px rgba(0,0,0,.45)}
+}
+@media(prefers-reduced-motion:reduce){header nav{animation:none;box-shadow:0 0 22px 3px rgba(79,124,255,.7)}}
