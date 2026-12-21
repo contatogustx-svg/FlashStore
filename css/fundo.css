@@ -4,5 +4,6 @@ body[data-page="site"]{background:#0a1430}
 body[data-page="site"]::before{display:none}
 body[data-page="site"] .hero::before,body[data-page="site"] .hero::after{display:none}
 
-/* ícone de Recargas do menu: o mesmo do botão "Ver recargas" */
-body nav a .ic.ic-rec{width:24px;height:24px;stroke:none;fill:none;background:none;filter:none}
+
+/* "Ver recargas": mesmo ícone de contorno do menu */
+body .hero .cta-row a.ghost.rec .ic{color:#4a63c8;filter:none;stroke:currentColor;fill:none}
