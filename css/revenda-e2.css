@@ -1,0 +1,157 @@
+/* ===================================================================
+   REVENDA E2 — painel azul com texto + cartões coloridos em leque
+   Carregar por último (depois de footer-c.css). Tudo escopado em section.resale.
+   Celular primeiro; computador a partir de 901px.
+   =================================================================== */
+section.resale{--c:#f5b44a;margin:0 0 44px}
+
+section.resale .resale-in{display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:28px;overflow:hidden;isolation:isolate;background:#0a1030;box-shadow:0 24px 60px #0009}
+section.resale .resale-in::before,
+section.resale .resale-in::after,
+section.resale .resale-main h2::before,
+section.resale .resale-table::before,
+section.resale .rt-row::before{content:none;display:none}
+section.resale .resale-wm{display:none}
+
+/* ---------- painel azul (texto) ---------- */
+section.resale .resale-main{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:32px 22px 30px;text-align:left;overflow:hidden;
+  background:radial-gradient(circle at 0 0,#3b57e6 0,#2a42c2 55%,#2238a8 100%)}
+section.resale .resale-main::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 100% 0,transparent 0 129px,#ffffff24 129px 131px,transparent 131px 219px,#ffffff1a 219px 221px,transparent 221px)}
+section.resale .resale-main>*{position:relative}
+
+section.resale .rs-eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#ffffff24;border:1px solid #ffffff4d}
+section.resale .rs-eyebrow .ic{width:15px;height:15px;color:#ffd27a}
+
+section.resale .resale-main h2{margin:0;max-width:none;font-size:34px;font-weight:700;line-height:1.14;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+section.resale .resale-main h2 .hl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffd27a;-webkit-text-fill-color:#ffd27a}
+section.resale .resale-main>p{margin:0;max-width:none;font-size:14.5px;line-height:1.65;color:#e6ebff;text-wrap:pretty}
+
+section.resale .resale-list{display:flex;flex-direction:column;gap:9px;margin:0}
+section.resale .resale-list li{width:auto;max-width:none;padding:0;border:0;border-radius:0;background:none;gap:10px;font-size:14px;font-weight:500;color:#fff}
+section.resale .resale-list .ic{box-sizing:border-box;width:22px;height:22px;padding:5px;border-radius:50%;stroke-width:3;color:#2a1a00;background:#ffd27a;box-shadow:none}
+
+section.resale .rs-cta{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+section.resale .resale-main .wa{width:100%;min-height:64px;justify-content:flex-start;gap:14px;padding:0 20px 0 14px;border-radius:18px;color:#06240f;background:#25d366;box-shadow:0 14px 30px #04083280,inset 0 1px 0 #ffffff59}
+section.resale .resale-main .wa b{font-size:17px;font-weight:700}
+section.resale .resale-main .wa>span{font-size:12px;font-weight:500;line-height:1.25}
+section.resale .resale-main .wa .rs-go{width:18px;height:18px;margin-left:auto;flex:none;color:#06240f}
+section.resale .rs-link{align-self:center;font-size:13.5px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff80;white-space:nowrap}
+section.resale .rs-link:hover{text-decoration-color:#fff}
+
+section.resale .rs-facts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:12.5px;color:#e6ebff}
+section.resale .rs-facts span{display:inline-flex;align-items:center;gap:6px}
+section.resale .rs-facts .ic{width:15px;height:15px;color:#ffd27a}
+
+/* ---------- painel escuro (cartões) ---------- */
+section.resale .resale-table{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 16px 28px;border:0;border-radius:0;overflow:hidden;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  background:
+    radial-gradient(circle at 0 14%,#8a2fc066,transparent 40%),
+    radial-gradient(circle at 100% 58%,#e3061947,transparent 38%),
+    radial-gradient(circle at 0 100%,#2b6be066,transparent 40%),
+    radial-gradient(#ffffff12 1px,transparent 1.2px) 0 0/22px 22px,
+    #0a1030}
+
+section.resale .rt-head{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding:0;border:0;font-size:13.5px;color:#e6ebff}
+section.resale .rt-head b{font-size:13.5px;font-weight:600;white-space:nowrap}
+section.resale .rt-head .ic{box-sizing:content-box;width:16px;height:16px;padding:8px;border-radius:11px;color:#f5b44a;background:#f5b44a24;border:1px solid #f5b44a73}
+section.resale .rt-head span{display:inline-flex;margin-left:auto;padding:5px 12px;border-radius:99px;font-size:11.5px;font-weight:600;color:#ffd27a;background:#f5b44a1f;border:1px solid #f5b44a73;white-space:nowrap}
+
+section.resale .rt-row{position:relative;overflow:visible;box-sizing:border-box;width:calc(100% - 22px);margin:0;padding:14px 16px;gap:14px;border-radius:22px;color:#fff;border:1px solid #ffffff2e;
+  box-shadow:0 16px 32px #00000073,inset 0 1px 0 #ffffff38;transition:transform .25s ease}
+section.resale .rt-vivo{align-self:flex-start;background:linear-gradient(135deg,#7a22b0,#240f4a)}
+section.resale .rt-claro{align-self:flex-end;background:linear-gradient(135deg,#c4121f,#3a0a10)}
+section.resale .rt-tim{align-self:flex-start;background:linear-gradient(135deg,#1f5fd0,#0a1a40)}
+section.resale .rt-nflx{align-self:flex-end;background:linear-gradient(135deg,#46464c,#0d0d10)}
+
+section.resale .rt-lg{width:54px;height:54px;border-radius:16px;background:#070b208c;border:1px solid #ffffff29}
+section.resale .rt-lg img{width:40px;height:auto;max-width:none;max-height:none}
+section.resale .rt-claro .rt-lg img{width:38px}
+
+section.resale .rt-row>span{display:grid;gap:2px;flex:1;min-width:0;line-height:1.25;overflow:visible;white-space:normal}
+section.resale .rt-row>span b{font-size:15.5px;font-weight:600;color:#fff;white-space:normal;overflow:visible}
+section.resale .rt-row>span small{font-size:12px;font-weight:400;color:#ffffffc7;white-space:normal;overflow:visible}
+
+section.resale .rt-row em{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:600;color:#6ee7a0;background:#070b2099}
+section.resale .rt-row em::before{width:6px;height:6px;background:#25d366;box-shadow:none}
+
+@media(hover:hover){
+  section.resale .rt-row:hover{transform:translateY(-3px)}
+}
+
+/* ---------- computador ---------- */
+@media(min-width:901px){
+  section.resale .resale-in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+  section.resale .resale-main{justify-content:center;padding:48px 52px}
+  section.resale .resale-main::before{
+    background:radial-gradient(circle at 8% 112%,transparent 0 148px,#ffffff24 148px 150px,transparent 150px 248px,#ffffff1c 248px 250px,transparent 250px 348px,#ffffff14 348px 350px,transparent 350px)}
+  section.resale .resale-main h2{font-size:clamp(34px,3.6vw,46px)}
+  section.resale .resale-main>p{font-size:15px}
+  section.resale .resale-list li{font-size:14.5px}
+  section.resale .rs-cta{flex-direction:row;align-items:center;gap:18px;margin-top:8px}
+  section.resale .resale-main .wa{width:auto;flex:none;white-space:nowrap;min-height:62px}
+  section.resale .rs-link{align-self:auto}
+  section.resale .rs-facts{justify-content:flex-start;gap:14px;margin-top:4px;padding-top:16px;border-top:1px solid #ffffff33}
+
+  section.resale .resale-table{justify-content:center;gap:18px;padding:36px 40px}
+  section.resale .rt-head{margin-bottom:0}
+  section.resale .rt-row{width:min(420px,calc(100% - 88px));height:auto;padding:16px 18px;border-radius:24px}
+  section.resale .rt-lg{width:64px;height:64px;border-radius:18px}
+  section.resale .rt-lg img{width:46px}
+  section.resale .rt-claro .rt-lg img{width:44px}
+  section.resale .rt-row>span b{font-size:17px}
+  section.resale .rt-row>span small{font-size:12.5px}
+  section.resale .rt-row em{font-size:11.5px}
+  section.resale .rt-vivo,section.resale .rt-tim{transform:rotate(-2deg)}
+  section.resale .rt-claro,section.resale .rt-nflx{transform:rotate(2deg)}
+}
+@media(min-width:901px) and (hover:hover){
+  section.resale .rt-vivo:hover,section.resale .rt-tim:hover{transform:rotate(-2deg) translateY(-3px)}
+  section.resale .rt-claro:hover,section.resale .rt-nflx:hover{transform:rotate(2deg) translateY(-3px)}
+}
+
+/* ---------- celular: cartões mais compactos (nome em uma linha) ---------- */
+@media(max-width:560px){
+  section.resale .resale-table{padding:24px 12px 26px}
+  section.resale .rt-row{width:calc(100% - 14px);padding:12px;gap:12px}
+  section.resale .rt-lg{width:50px;height:50px;border-radius:14px}
+  section.resale .rt-lg img{width:36px}
+  section.resale .rt-claro .rt-lg img{width:34px}
+  section.resale .rt-row>span b{font-size:15px}
+  section.resale .rt-row>span small{font-size:11.5px}
+  section.resale .rt-row em{padding:4px 8px;gap:5px;font-size:10.5px}
+}
+
+/* a tabela nunca pode ficar mais larga que o cartão */
+section.resale .resale-table{min-width:0;width:100%;box-sizing:border-box}
+section.resale .rt-head b{min-width:0}
+
+/* ---------- notebook pequeno / tablet na horizontal ---------- */
+@media(min-width:901px) and (max-width:1100px){
+  section.resale .resale-main{padding:40px 36px}
+  section.resale .resale-table{padding:32px 24px}
+  section.resale .rt-row{width:calc(100% - 44px);padding:14px;gap:12px}
+  section.resale .rt-lg{width:56px;height:56px}
+  section.resale .rt-lg img{width:40px}
+  section.resale .rt-claro .rt-lg img{width:38px}
+  section.resale .rt-row>span b{font-size:15.5px}
+  section.resale .rt-row em{padding:4px 8px;gap:5px;font-size:10.5px}
+}
+
+/* ---------- celulares muito estreitos ---------- */
+@media(max-width:380px){
+  section.resale .rt-head{flex-wrap:wrap;row-gap:8px}
+  section.resale .resale-main{padding:28px 18px 26px}
+  section.resale .resale-main h2{font-size:30px}
+  section.resale .resale-table{padding:22px 10px 24px}
+  section.resale .rt-row{padding:11px 10px;gap:10px;width:calc(100% - 10px)}
+  section.resale .rt-lg{width:46px;height:46px}
+  section.resale .rt-row>span b{font-size:14.5px}
+  section.resale .rt-row em{font-size:0;gap:0;padding:7px}   /* só a bolinha verde, como já era */
+  section.resale .rt-row em::before{width:8px;height:8px}
+  section.resale .rt-head span{font-size:10.5px;padding:4px 9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  section.resale .rt-row{transition:none}
+}
