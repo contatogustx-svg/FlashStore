@@ -1,0 +1,5 @@
+/* Fundo azul-noite. Para desfazer, remova o <link> deste arquivo. */
+:root{--bg:#0a1430}
+body[data-page="site"]{background:#0a1430}
+body[data-page="site"]::before{display:none}
+body[data-page="site"] .hero::before,body[data-page="site"] .hero::after{display:none}
