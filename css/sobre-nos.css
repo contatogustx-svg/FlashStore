@@ -1,0 +1,20 @@
+/* Sobre nós: opção A (usa a base de como-funciona.css) */
+.sob .s-lead{font-size:18px;line-height:1.6;color:#475467}
+.sob .s-g3,.sob .s-g4,.sob .s-grid{display:grid;gap:16px}
+.sob .s-g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.sob .s-g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.sob .s-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.sob .s-logos{display:flex;flex-direction:column;gap:16px}
+.sob .s-l{display:flex;align-items:center;justify-content:center;height:76px;padding:14px;border-radius:16px;box-sizing:border-box}
+.sob .s-l img{max-width:100%;max-height:44px;width:auto;height:auto;filter:brightness(0) invert(1)}
+.sob .s-claro img{filter:none;border-radius:50%}
+.sob .s-netflix{background:#b20710}.sob .s-disney{background:#0c1c5c}.sob .s-prime{background:#05607a}
+.sob .s-hbo{background:#4b1d95}.sob .s-spotify{background:#0b6b33}.sob .s-paramount{background:#0047bb}
+.sob .s-vivo{background:#5b1fb8}.sob .s-claro{background:#c91e26}.sob .s-tim{background:#1745bd}
+.sob .s-ic{display:flex;width:48px;height:48px;margin-bottom:16px;border-radius:14px;background:#e5edff;align-items:center;justify-content:center}
+.sob .s-ic svg{width:24px;height:24px;fill:none;stroke:#1d4ed8;stroke-width:2;stroke-linejoin:round}
+.sob .a-card h3+p{margin-top:6px}
+.sob .a-wrap .a-cta p{color:#fff;line-height:1.7}
+.sob .a-cta p a{color:#fff}
+.sob .a-wrap .s-note{text-align:center;font-size:14px;color:#475467}
+.sob .s-claro img{box-shadow:0 0 0 3px #fff;max-height:48px}
