@@ -3,3 +3,6 @@
 body[data-page="site"]{background:#0a1430}
 body[data-page="site"]::before{display:none}
 body[data-page="site"] .hero::before,body[data-page="site"] .hero::after{display:none}
+
+/* ícone de Recargas do menu: o mesmo do botão "Ver recargas" */
+body nav a .ic.ic-rec{width:24px;height:24px;stroke:none;fill:none;background:none;filter:none}
