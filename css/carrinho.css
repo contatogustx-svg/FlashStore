@@ -1,0 +1,37 @@
+/* Carrinho: visual claro e limpo */
+.drawer.drawer,.drawer.drawer .d-body{background:#f5f7fb;color:#101828}
+.drawer.drawer .d-head{background:#f5f7fb;padding:20px 20px 14px}
+.drawer.drawer .d-head :is(h2,p){color:#101828}
+.drawer.drawer .d-head p{color:#475467}
+.drawer.drawer .d-head .d-x{background:#fff;color:#101828;border:1px solid #d0d5dd;box-shadow:none}
+
+/* etapas em círculos ligados por linha */
+.drawer.drawer .stp{display:flex;align-items:center;gap:8px;margin:0 20px;padding:14px;background:#fff;border:0;border-radius:16px}
+.drawer.drawer[data-step=done] .stp{display:none}
+.drawer.drawer .stp li{flex:none;display:flex;align-items:center;gap:6px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;animation:none;color:#475467;font-size:13px;font-weight:500;white-space:nowrap}
+.drawer.drawer .stp li+li{flex:1}
+.drawer.drawer .stp li+li::after{content:"";order:-1}
+.drawer.drawer .stp li+li::before{order:0}
+.drawer.drawer .stp li+li::after{flex:1;height:2px;margin-right:2px;background:#d0d5dd}
+.drawer.drawer .stp li::before{flex:none;width:28px;height:28px;background:#eaecf0;color:#475467;box-shadow:none;font-size:13px}
+.drawer.drawer .stp li.on{color:#101828;font-weight:700}
+.drawer.drawer .stp li.on::before{background:#1d4ed8;color:#fff;box-shadow:0 0 0 4px #dbe6ff}
+.drawer.drawer .stp li.past::before{background:#047857;color:#fff}
+
+.drawer.drawer .d-body{padding:16px 20px}
+.drawer.drawer .item,.drawer.drawer #viewForm,.drawer.drawer #viewPix .qr-wrap{border:0;box-shadow:0 4px 16px #10182814;border-radius:20px}
+.drawer.drawer .item .pr b{color:#1d4ed8}
+.drawer.drawer .item .chip{border:0;border-radius:999px;background:#eff4ff;color:#1d4ed8}
+.drawer.drawer .item .rm{color:#b42318}
+.drawer.drawer .cm-link{border:0;box-shadow:none;background:#eff4ff;color:#1d4ed8}
+.drawer.drawer .perks{display:block;padding:4px 16px;border:0;box-shadow:none;border-radius:16px;background:#fff}
+.drawer.drawer .perks[hidden]{display:none}
+.drawer.drawer .perks li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border:0;font-size:14px;text-align:left;color:#475467}
+.drawer.drawer .perks li+li{border-top:1px solid #eaecf0}
+.drawer.drawer .perks li b{color:#101828}
+.drawer.drawer .perks li:last-child b{color:#047857}
+
+.drawer.drawer .d-foot{border:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px #1018281a}
+.drawer.drawer[data-empty] .d-foot,.drawer.drawer .d-foot[hidden]{display:none}
+.drawer.drawer .d-foot .buy.big{min-height:56px;background:#1d4ed8;animation:none;box-shadow:0 6px 16px #1d4ed859}
+.drawer.drawer .d-foot .buy.big:disabled{opacity:.5}
