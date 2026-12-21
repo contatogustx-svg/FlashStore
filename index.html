@@ -66,6 +66,7 @@
 <link rel="stylesheet" href="css/hero-b.css?v=2">
 <link rel="stylesheet" href="css/fundo.css?v=4">
 <link rel="stylesheet" href="css/conta-nova.css?v=2">
+<link rel="stylesheet" href="css/carrinho.css?v=1">
 </head>
 <body data-page="site">
 <div id="splash" role="status" aria-label="Flash Store, recargas e streamings pagando menos">
@@ -606,7 +607,7 @@
 <div class="d-ttl"><span class="bub sm"><svg class="ic"><use href="#i-cart"/></svg></span><div><h2 id="drawerTitle">Meu carrinho</h2><p id="drawerSub">Nenhum item</p></div></div>
 <button type="button" class="d-x" id="drawerClose" aria-label="Fechar">&times;</button>
 </div>
-<ol class="stp" aria-label="Etapas da compra"><li data-s="cart">Carrinho</li><li data-s="form">Seus dados</li><li data-s="pix">Pix</li></ol>
+<ol class="stp" aria-label="Etapas da compra"><li data-s="cart">Carrinho</li><li data-s="form">Dados</li><li data-s="pix">Pix</li></ol>
 <div class="d-body">
 <div id="viewCart">
 <div class="empty" id="emptyMsg">
@@ -617,7 +618,7 @@
 </div>
 <ul class="items" id="itemsList"></ul>
 <a class="cm-link" id="cmLink" href="/recargas" data-close hidden><span>+</span>Continuar comprando</a>
-<ul class="perks" id="perks" hidden><li><svg class="ic"><use href="#i-shield"/></svg><span>Compra segura</span></li><li><svg class="ic fill"><use href="#i-wa"/></svg><span>Entrega no WhatsApp</span></li><li><svg class="ic"><use href="#i-clock"/></svg><span>Suporte 8h às 22h</span></li></ul>
+<ul class="perks" id="perks" hidden><li>Entrega<b>No seu WhatsApp</b></li><li>Suporte<b>8h às 22h</b></li><li>Compra<b>Segura, via Pix</b></li></ul>
 </div>
 <div id="viewAuth" hidden>
 <div class="empty">
@@ -660,9 +661,9 @@
 </div>
 <div class="d-foot" id="footCart">
 <div class="d-save" id="saveRow" hidden><span><svg class="ic"><use href="#i-check"/></svg>Você economiza</span><b id="saveVal">R$ 0,00</b></div>
-<div class="sum"><span>Total</span><b id="totalCart">R$ 0,00</b></div>
-<button class="buy big" id="toCheckout" type="button" disabled>Ir para o pagamento<svg class="ic"><use href="#i-arrow"/></svg></button>
-<p class="safe"><svg class="ic"><use href="#i-shield"/></svg>Pagamento seguro via Pix · conta necessária</p>
+<div class="sum"><span>Total a pagar</span><b id="totalCart">R$ 0,00</b></div>
+<button class="buy big" id="toCheckout" type="button" disabled>Continuar para o Pix<svg class="ic"><use href="#i-arrow"/></svg></button>
+<p class="safe"><svg class="ic"><use href="#i-shield"/></svg>É preciso ter uma conta para pagar</p>
 </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
