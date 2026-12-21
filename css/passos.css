@@ -11,3 +11,8 @@
 }
 .rc-steps li::before,.rc-steps li::after,.how .step::before,.how .step::after{content:none;display:none}
 .rc-steps p,.how .step p{max-width:none}
+
+/* espaço entre os cards de recarga e os passos */
+.rc-steps{margin:28px 0 8px}
+@media(min-width:760px){.rc-steps{margin:44px 0 12px}}
+.how{margin-top:12px}
