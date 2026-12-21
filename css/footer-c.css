@@ -1,0 +1,85 @@
+/* ===================================================================
+   RODAPÉ C — painel dividido (escuro à esquerda, cartão claro à direita)
+   Carregar por último, depois dos outros CSS.
+   =================================================================== */
+footer.fc{position:relative;overflow:visible;padding:56px 0 44px;background:#04070f}
+footer.fc::before,footer.fc::after{content:none;display:none}
+footer.fc ul{display:block;margin:0;padding:0;list-style:none;font-size:inherit;color:inherit}
+footer.fc li{margin:0 0 2px}
+footer.fc h3{margin:0}
+footer.fc .ic{width:18px;height:18px;flex:none}
+
+.fc-card{display:grid;grid-template-columns:400px minmax(0,1fr);overflow:hidden;border-radius:28px;background:#fff;color:#101a3c;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+
+/* --- painel escuro --- */
+.fc-left{--ink:#fff;--mute:#bac5e8;--ac:#9db8ff;--abg:rgba(255,255,255,.09);
+  box-sizing:border-box;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:#101a3c;color:#fff}
+.fc-logo{display:inline-block;margin-bottom:20px}
+.fc-logo img{display:block;height:72px;width:auto}
+.fc-tag{margin:0 0 8px;font-size:22px;font-weight:600;line-height:1.25;color:#fff}
+.fc-sub{margin:0;font-size:14px;line-height:1.65;color:#bac5e8}
+.fc-contact{display:flex;flex-direction:column;gap:16px}
+.fc-cta{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:#25d366;color:#06240f;text-decoration:none;transition:filter .2s}
+.fc-cta:hover{filter:brightness(1.07)}
+.fc-cta-ic{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:rgba(6,36,15,.12)}
+.fc-cta-ic .ic{width:22px;height:22px}
+.fc-cta-tx small{display:block;font-size:12px;font-weight:500;color:#06240f}
+.fc-cta-tx b{display:block;font-size:18px;font-weight:600;line-height:1.3;color:#06240f}
+.fc-cta-go{margin-left:auto}
+.fc-line{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;color:#fff;text-decoration:none}
+.fc-line .ft-status{margin-left:8px;vertical-align:middle}
+a.fc-line:hover .fc-tile{background:rgba(255,255,255,.18)}
+.fc-tile{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--abg);color:var(--ac);transition:background .2s}
+.fc-tile svg{width:18px;height:18px}
+
+/* --- cartão claro --- */
+.fc-right{--ink:#101a3c;--mute:#4a5675;--ac:#3550d8;--abg:#eaefff;--hov:#eef2ff;
+  box-sizing:border-box;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.fc-cols{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:32px;align-items:start}
+.fc-h{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#3550d8}
+.fc-h::after{content:"";flex:1;height:1px;background:#dde4f3}
+.fc-link{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;height:46px;padding:0 10px 0 5px;border:0;border-radius:12px;background:none;color:#101a3c;font:inherit;font-size:15px;font-weight:500;text-align:left;text-decoration:none;cursor:pointer;transition:background .2s}
+.fc-link:hover,.fc-link[aria-current="page"]{background:#eef2ff;color:#101a3c}
+.fc-link .fc-tile,.fc-link .ic{color:#3550d8}
+.fc-link .fc-tile{background:#eaefff}
+.fc-link .fc-tile .ic{color:#3550d8}
+.fc-mini{display:flex;flex-direction:column;gap:2px;margin:0;padding:0}
+
+.fc-pay{overflow:hidden;border:1px solid #dde4f3;border-radius:18px}
+.fc-pay-top{padding:14px 16px}
+.fc-pay-top small{display:block;margin-bottom:10px;font-size:12px;color:#4a5675}
+.fc-pay .ft-pix{padding:9px 16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #dde4f3}
+.fc-secure{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #dde4f3}
+.fc-secure .fc-tile{width:38px;height:38px;background:#e1f5ea;color:#0b7a47}
+.fc-secure b{display:block;font-size:15px;font-weight:600;line-height:1.3;color:#101a3c}
+.fc-secure small{display:block;font-size:12px;color:#4a5675}
+
+.fc-legal{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;border-top:1px solid #dde4f3;font-size:13px;color:#4a5675}
+.fc-legal-t{display:flex;flex-direction:column;gap:4px}
+.fc-top{display:inline-flex;align-items:center;flex:none;gap:8px;height:44px;padding:0 16px;border:1px solid #dde4f3;border-radius:99px;background:#fff;color:#101a3c;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s}
+.fc-top:hover{background:#eef2ff}
+.fc-top .ic{width:16px;height:16px;color:#3550d8}
+
+.fc-link:focus-visible,.fc-top:focus-visible{outline:2px solid #3550d8;outline-offset:2px}
+.fc-left a:focus-visible{outline:2px solid #9db8ff;outline-offset:3px;border-radius:12px}
+
+@media(max-width:1000px){
+  .fc-card{grid-template-columns:1fr}
+  .fc-left{padding:32px;gap:28px}
+  .fc-contact{max-width:460px}
+  .fc-right{padding:32px}
+  .fc-cols{grid-template-columns:1fr 1fr}
+  .fc-cols>:last-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+  footer.fc{padding:32px 0 28px}
+  .fc-card{border-radius:22px}
+  .fc-left,.fc-right{padding:24px}
+  .fc-tag{font-size:20px}
+  .fc-cols{grid-template-columns:1fr;gap:24px}
+  .fc-legal{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(prefers-reduced-motion:reduce){.fc-cta,.fc-link,.fc-tile,.fc-top{transition:none}}
+
+/* conta logada: sem rodapé (igual ao comportamento anterior) */
+body[data-tab="conta"]:has(.fd:not([hidden])) footer.fc{display:none!important}
